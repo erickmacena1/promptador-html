@@ -32,6 +32,13 @@ test('build gera os dois artefatos idênticos, sem recursos externos', async (t)
   assert.match(html, /class="icon theme-icon theme-icon-moon"/);
   assert.match(html, /class="icon theme-icon theme-icon-sun"/);
   assert.match(html, /\[data-theme='dark'\]/);
+  assert.match(html, /class="drag-handle"[^>]*draggable="true"/);
+  assert.match(html, /aria-label="Arraste para reordenar com o mouse"/);
+  assert.match(html, /class="icon-button collapse-button"[^>]*aria-expanded="true"/);
+  assert.match(html, /aria-label="Recolher sessão"/);
+  assert.match(html, /aria-label="Remover sessão"/);
+  assert.match(html, /is-drop-before/);
+  assert.match(html, /is-drop-after/);
   assert.match(html, /id="copy-button"[^>]*aria-describedby="copy-hint"[^>]*disabled/);
   assert.match(html, /Nada para copiar/);
   assert.match(html, /id="add-form"/);
@@ -43,7 +50,7 @@ test('build gera os dois artefatos idênticos, sem recursos externos', async (t)
   assert.match(html, /id="session-list"/);
   assert.match(html, /id="session-template"/);
   assert.match(html, /Escreva o conteúdo desta sessão…/);
-  assert.match(html, /id="toast"[^>]*aria-live="polite"/);
+  assert.match(html, /id="toast"[^>]*aria-live="polite"[^>]*aria-atomic="true"/);
   assert.doesNotMatch(html, /<!--\s*build:|\/build:/i);
   assert.doesNotMatch(html, /<script\s[^>]*src=|href="styles\.css"/i);
   assert.doesNotMatch(html, /\bhttps?:\/\//i);

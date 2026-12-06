@@ -8,6 +8,7 @@ const vm = require('node:vm');
 
 const {
   buildOutput,
+  computeDropIndex,
   isValidTitle,
   reorderById,
   resolveTheme,
@@ -187,6 +188,8 @@ test('uniqueTitles mantém a primeira grafia e ignora duplicatas e títulos vazi
     { title: 'A seguir' },
     { title: 'vaga 1' },
     { title: '  ' },
+    { title: '!!!' },
+    { title: '___' },
     { title: 42 },
     { title: 'A Seguir ' },
     { title: 'Descrição' },
@@ -260,6 +263,64 @@ test('reorderById lida com array vazio e entradas defensivas', () => {
   assert.notStrictEqual(result, sessions);
 });
 
+test('computeDropIndex calcula antes/depois do alvo para cima e para baixo', () => {
+  const sessions = [
+    { id: 'a', title: 'A' },
+    { id: 'b', title: 'B' },
+    { id: 'c', title: 'C' },
+    { id: 'd', title: 'D' },
+  ];
+  const cases = [
+    ['a', 'c', false, 1],
+    ['a', 'c', true, 2],
+    ['d', 'b', false, 1],
+    ['d', 'b', true, 2],
+    ['c', 'a', false, 0],
+    ['c', 'a', true, 1],
+    ['a', 'b', false, 0],
+    ['a', 'b', true, 1],
+    ['d', 'c', false, 2],
+    ['d', 'c', true, 3],
+  ];
+
+  for (const [draggedId, targetId, insertAfter, expected] of cases) {
+    const index = computeDropIndex(sessions, draggedId, targetId, insertAfter);
+
+    assert.equal(
+      index,
+      expected,
+      `${draggedId} ${insertAfter ? 'depois' : 'antes'} de ${targetId}`,
+    );
+  }
+
+  assert.deepEqual(ids(reorderById(sessions, 'a', computeDropIndex(sessions, 'a', 'c', true))), [
+    'b',
+    'c',
+    'a',
+    'd',
+  ]);
+  assert.deepEqual(ids(reorderById(sessions, 'd', computeDropIndex(sessions, 'd', 'b', false))), [
+    'a',
+    'd',
+    'b',
+    'c',
+  ]);
+});
+
+test('computeDropIndex retorna -1 para destino inválido ou igual à origem', () => {
+  const sessions = [
+    { id: 'a', title: 'A' },
+    { id: 'b', title: 'B' },
+  ];
+
+  assert.equal(computeDropIndex(sessions, 'a', 'a', false), -1);
+  assert.equal(computeDropIndex(sessions, 'a', 'a', true), -1);
+  assert.equal(computeDropIndex(sessions, 'a', 'inexistente', false), -1);
+  assert.equal(computeDropIndex(sessions, 'inexistente', 'b', true), -1);
+  assert.equal(computeDropIndex([], 'a', 'b', false), -1);
+  assert.equal(computeDropIndex(null, 'a', 'b', true), -1);
+});
+
 test('resolveTheme dá prioridade à escolha explícita e segue o sistema como fallback', () => {
   assert.equal(resolveTheme('light', true), 'light');
   assert.equal(resolveTheme('dark', false), 'dark');
@@ -279,5 +340,6 @@ test('domain expõe PromptadorDomain quando não há CommonJS (navegador)', () =
   assert.equal(typeof sandbox.PromptadorDomain, 'object');
   assert.equal(typeof sandbox.PromptadorDomain.slugify, 'function');
   assert.equal(typeof sandbox.PromptadorDomain.buildOutput, 'function');
+  assert.equal(typeof sandbox.PromptadorDomain.computeDropIndex, 'function');
   assert.equal(sandbox.PromptadorDomain.slugify('Vaga 1'), 'vaga_1');
 });

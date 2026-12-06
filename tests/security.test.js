@@ -21,6 +21,7 @@ const RULES = [
   { label: 'sendBeacon', pattern: /sendbeacon/i },
   { label: 'URL externa', pattern: /\bhttps?:\/\//i },
   { label: 'atributo de evento inline', pattern: /\son[a-z]+\s*=/i },
+  { label: 'atributo style inline', pattern: /\sstyle\s*=/i },
   { label: 'CSS @import', pattern: /@import/i },
   { label: 'CSS url(http...)', pattern: /url\(\s*['"]?https?:/i },
 ];

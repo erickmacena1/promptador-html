@@ -108,7 +108,7 @@
       }
 
       const title = session.title.trim();
-      if (title === '') {
+      if (!isValidTitle(title)) {
         continue;
       }
 
@@ -155,6 +155,39 @@
   }
 
   /**
+   * Calcula o índice final de `draggedId` ao soltar antes ou depois de `targetId`.
+   * Retorna -1 quando a entrada é inválida ou o destino é a própria sessão (RF-05).
+   *
+   * @param {unknown} sessions
+   * @param {unknown} draggedId
+   * @param {unknown} targetId
+   * @param {unknown} insertAfter
+   * @returns {number}
+   */
+  function computeDropIndex(sessions, draggedId, targetId, insertAfter) {
+    if (!Array.isArray(sessions)) {
+      return -1;
+    }
+
+    const draggedIndex = sessions.findIndex(
+      (session) => session !== null && typeof session === 'object' && session.id === draggedId,
+    );
+    const targetIndex = sessions.findIndex(
+      (session) => session !== null && typeof session === 'object' && session.id === targetId,
+    );
+
+    if (draggedIndex === -1 || targetIndex === -1 || draggedIndex === targetIndex) {
+      return -1;
+    }
+
+    if (insertAfter === true) {
+      return draggedIndex < targetIndex ? targetIndex : targetIndex + 1;
+    }
+
+    return draggedIndex < targetIndex ? targetIndex - 1 : targetIndex;
+  }
+
+  /**
    * Resolve o tema aplicado: a escolha explícita prevalece; caso contrário,
    * segue a preferência do sistema (RF-13, P-03).
    *
@@ -176,6 +209,7 @@
     buildOutput,
     uniqueTitles,
     reorderById,
+    computeDropIndex,
     resolveTheme,
   };
 });

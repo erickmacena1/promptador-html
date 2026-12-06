@@ -1,10 +1,18 @@
 (function () {
   'use strict';
 
-  const { buildOutput, isValidTitle, resolveTheme, slugify, uniqueTitles } =
-    globalThis.PromptadorDomain;
+  const {
+    buildOutput,
+    computeDropIndex,
+    isValidTitle,
+    reorderById,
+    resolveTheme,
+    slugify,
+    uniqueTitles,
+  } = globalThis.PromptadorDomain;
   const { loadState, saveState } = globalThis.PromptadorPersistence;
 
+  const DRAG_DATA_TYPE = 'text/plain';
   const TITLE_ERROR = 'Informe um título com pelo menos uma letra ou número.';
   const INVALID_TAG = 'título inválido';
   const COPY_SUCCESS = 'Copiado!';
@@ -37,6 +45,9 @@
   let toastTimer = 0;
   let saveTimer = 0;
   let storage = getLocalStorage();
+  let draggedSessionId = null;
+  let draggedCard = null;
+  let dropIndicator = null;
 
   function getLocalStorage() {
     try {
@@ -80,19 +91,28 @@
     );
   }
 
+  function persistState() {
+    if (!storage) {
+      storage = getLocalStorage();
+    }
+
+    if (storage && !saveState(storage, state)) {
+      showToast(SAVE_WARNING, WARNING_DURATION);
+    }
+  }
+
   function scheduleSave() {
     window.clearTimeout(saveTimer);
     saveTimer = window.setTimeout(() => {
       saveTimer = 0;
-
-      if (!storage) {
-        storage = getLocalStorage();
-      }
-
-      if (storage && !saveState(storage, state)) {
-        showToast(SAVE_WARNING, WARNING_DURATION);
-      }
+      persistState();
     }, AUTOSAVE_DELAY);
+  }
+
+  function saveNow() {
+    window.clearTimeout(saveTimer);
+    saveTimer = 0;
+    persistState();
   }
 
   function generateId() {
@@ -134,6 +154,99 @@
     titleSuggestions.replaceChildren(fragment);
   }
 
+  function closestCard(node) {
+    return node && typeof node.closest === 'function' ? node.closest('.session-card') : null;
+  }
+
+  function clearDropIndicator() {
+    if (dropIndicator) {
+      dropIndicator.card.classList.remove('is-drop-before', 'is-drop-after');
+      dropIndicator = null;
+    }
+  }
+
+  function setDropIndicator(card, placeAfter) {
+    if (dropIndicator && dropIndicator.card === card && dropIndicator.placeAfter === placeAfter) {
+      return;
+    }
+
+    clearDropIndicator();
+    card.classList.add(placeAfter ? 'is-drop-after' : 'is-drop-before');
+    dropIndicator = { card, placeAfter };
+  }
+
+  function clearDragState() {
+    clearDropIndicator();
+
+    if (draggedCard) {
+      draggedCard.classList.remove('is-dragging');
+    }
+
+    draggedSessionId = null;
+    draggedCard = null;
+  }
+
+  function reorderSessionCards() {
+    const cards = new Map();
+
+    for (const card of sessionList.children) {
+      cards.set(card.dataset.sessionId, card);
+    }
+
+    const fragment = document.createDocumentFragment();
+
+    for (const session of state.sessions) {
+      const card = cards.get(session.id);
+
+      if (card) {
+        fragment.append(card);
+      }
+    }
+
+    sessionList.append(fragment);
+  }
+
+  function resolveDropTarget(event) {
+    const card = closestCard(event.target);
+
+    if (card) {
+      const rect = card.getBoundingClientRect();
+      const placeAfter = event.clientY >= rect.top + rect.height / 2;
+
+      return { card, sessionId: card.dataset.sessionId, placeAfter };
+    }
+
+    const cards = sessionList.querySelectorAll('.session-card');
+
+    if (cards.length === 0) {
+      return null;
+    }
+
+    for (const candidate of cards) {
+      const rect = candidate.getBoundingClientRect();
+
+      if (event.clientY < rect.top + rect.height / 2) {
+        return { card: candidate, sessionId: candidate.dataset.sessionId, placeAfter: false };
+      }
+    }
+
+    const lastCard = cards[cards.length - 1];
+
+    return { card: lastCard, sessionId: lastCard.dataset.sessionId, placeAfter: true };
+  }
+
+  function getDraggedId(dataTransfer) {
+    if (!dataTransfer || typeof dataTransfer.getData !== 'function') {
+      return '';
+    }
+
+    try {
+      return dataTransfer.getData(DRAG_DATA_TYPE);
+    } catch {
+      return '';
+    }
+  }
+
   function hasCopyableContent() {
     return state.sessions.some(
       (session) => typeof session.content === 'string' && session.content.trim() !== '',
@@ -165,11 +278,15 @@
     collapseButton.setAttribute('aria-expanded', String(!session.collapsed));
   }
 
-  function updateSessionLabels(session, collapseButton, removeButton) {
+  function updateSessionLabels(session, collapseButton, removeButton, dragHandle) {
     const action = session.collapsed ? 'Expandir' : 'Recolher';
 
     collapseButton.setAttribute('aria-label', `${action} sessão: ${session.title}`);
     removeButton.setAttribute('aria-label', `Remover sessão: ${session.title}`);
+    dragHandle.setAttribute(
+      'aria-label',
+      `Arraste a sessão "${session.title}" para reordenar com o mouse`,
+    );
   }
 
   function setTag(tag, session) {
@@ -183,6 +300,7 @@
   function createSessionCard(session) {
     const fragment = sessionTemplate.content.cloneNode(true);
     const card = fragment.querySelector('.session-card');
+    const dragHandle = fragment.querySelector('.drag-handle');
     const collapseButton = fragment.querySelector('.collapse-button');
     const titleLabel = fragment.querySelector('[data-role="title-label"]');
     const titleField = fragment.querySelector('[data-role="title"]');
@@ -212,14 +330,14 @@
     contentField.value = session.content;
     setTag(tag, session);
     applyCollapsedState(session, body, collapseButton);
-    updateSessionLabels(session, collapseButton, removeButton);
+    updateSessionLabels(session, collapseButton, removeButton, dragHandle);
 
     titleField.addEventListener('input', () => {
       if (isValidTitle(titleField.value)) {
         session.title = titleField.value.trim();
         setTag(tag, session);
         titleField.removeAttribute('aria-invalid');
-        updateSessionLabels(session, collapseButton, removeButton);
+        updateSessionLabels(session, collapseButton, removeButton, dragHandle);
         renderSuggestions();
         scheduleSave();
         return;
@@ -235,7 +353,7 @@
       titleField.value = session.title;
       setTag(tag, session);
       titleField.removeAttribute('aria-invalid');
-      updateSessionLabels(session, collapseButton, removeButton);
+      updateSessionLabels(session, collapseButton, removeButton, dragHandle);
       renderSuggestions();
     });
 
@@ -248,7 +366,7 @@
     collapseButton.addEventListener('click', () => {
       session.collapsed = !session.collapsed;
       applyCollapsedState(session, body, collapseButton);
-      updateSessionLabels(session, collapseButton, removeButton);
+      updateSessionLabels(session, collapseButton, removeButton, dragHandle);
       scheduleSave();
     });
 
@@ -283,6 +401,133 @@
     sessionList.append(fragment);
     return contentField;
   }
+
+  sessionList.addEventListener('dragstart', (event) => {
+    const handle =
+      event.target && typeof event.target.closest === 'function'
+        ? event.target.closest('.drag-handle')
+        : null;
+
+    if (!handle) {
+      return;
+    }
+
+    const card = handle.closest('.session-card');
+    const dataTransfer = event.dataTransfer;
+
+    if (!card || !card.dataset.sessionId || !dataTransfer) {
+      return;
+    }
+
+    clearDragState();
+    draggedSessionId = card.dataset.sessionId;
+    draggedCard = card;
+    dataTransfer.effectAllowed = 'move';
+    dataTransfer.setData(DRAG_DATA_TYPE, draggedSessionId);
+    card.classList.add('is-dragging');
+  });
+
+  sessionList.addEventListener('dragover', (event) => {
+    if (!draggedSessionId) {
+      return;
+    }
+
+    event.preventDefault();
+
+    if (event.dataTransfer) {
+      event.dataTransfer.dropEffect = 'move';
+    }
+
+    const target = resolveDropTarget(event);
+    if (!target) {
+      clearDropIndicator();
+      return;
+    }
+
+    const targetIndex = computeDropIndex(
+      state.sessions,
+      draggedSessionId,
+      target.sessionId,
+      target.placeAfter,
+    );
+
+    if (targetIndex === -1) {
+      clearDropIndicator();
+      return;
+    }
+
+    setDropIndicator(target.card, target.placeAfter);
+  });
+
+  sessionList.addEventListener('dragleave', (event) => {
+    if (!draggedSessionId) {
+      return;
+    }
+
+    const nextTarget = event.relatedTarget;
+
+    if (nextTarget && sessionList.contains(nextTarget)) {
+      return;
+    }
+
+    clearDropIndicator();
+  });
+
+  sessionList.addEventListener('drop', (event) => {
+    if (!draggedSessionId) {
+      return;
+    }
+
+    event.preventDefault();
+
+    const transferId = getDraggedId(event.dataTransfer);
+    const draggedId = transferId || draggedSessionId;
+    const target = resolveDropTarget(event);
+
+    clearDragState();
+
+    if (!target) {
+      return;
+    }
+
+    const targetIndex = computeDropIndex(
+      state.sessions,
+      draggedId,
+      target.sessionId,
+      target.placeAfter,
+    );
+
+    if (targetIndex === -1) {
+      return;
+    }
+
+    state.sessions = reorderById(state.sessions, draggedId, targetIndex);
+    reorderSessionCards();
+    saveNow();
+  });
+
+  sessionList.addEventListener('dragend', clearDragState);
+
+  document.addEventListener('dragover', (event) => {
+    if (!draggedSessionId || sessionList.contains(event.target)) {
+      return;
+    }
+
+    if (event.dataTransfer) {
+      event.dataTransfer.dropEffect = 'none';
+    }
+
+    clearDropIndicator();
+  });
+
+  document.addEventListener('drop', (event) => {
+    if (!draggedSessionId || sessionList.contains(event.target)) {
+      return;
+    }
+
+    event.preventDefault();
+    clearDragState();
+  });
 
   function addSession(title) {
     const session = {

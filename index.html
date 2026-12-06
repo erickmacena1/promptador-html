@@ -93,8 +93,20 @@
       <template id="session-template">
         <li class="session-card">
           <div class="session-header">
-            <span class="drag-handle" aria-hidden="true">⠿</span>
-            <button class="icon-button collapse-button" type="button" aria-expanded="true">
+            <span
+              class="drag-handle"
+              draggable="true"
+              role="img"
+              aria-label="Arraste para reordenar com o mouse"
+              title="Arraste para reordenar com o mouse"
+              >⠿</span
+            >
+            <button
+              class="icon-button collapse-button"
+              type="button"
+              aria-expanded="true"
+              aria-label="Recolher sessão"
+            >
               <span class="chevron" aria-hidden="true">▾</span>
             </button>
             <div class="title-field">
@@ -102,7 +114,12 @@
               <input class="text-input session-title" type="text" data-role="title" />
             </div>
             <span class="session-tag" data-role="tag"></span>
-            <button class="icon-button remove-button" type="button" title="Remover">
+            <button
+              class="icon-button remove-button"
+              type="button"
+              title="Remover"
+              aria-label="Remover sessão"
+            >
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path
                   d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6"
@@ -127,7 +144,7 @@
       </template>
     </main>
 
-    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
     <!-- build:scripts -->
     <script defer src="src/domain.js"></script>
