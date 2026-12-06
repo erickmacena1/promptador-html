@@ -5,8 +5,8 @@
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0)
-- **Fase atual:** 7 — Setup inicial (concluída; aguardando aprovação para a Fase 8)
-- **Etapa atual:** E0 — Preparação (Fase 7)
+- **Fase atual:** 8 — Prompts de execução e revisão (concluída e aprovada; Fase 9 não iniciada)
+- **Etapa atual:** E1 — Domínio e build (próxima; não iniciada)
 - **Última atualização:** 2026-12-06
 
 ## Ideia (resumo)
@@ -32,6 +32,7 @@ Página HTML única ("promptador") que ajuda a escrever prompts de forma estrutu
 - **D-015 (aprovada):** Ajuste de slug: remover `_` das extremidades após o colapso; slug vazio é rejeitado (`"_vaga_"` → `vaga`, `"___"` → inválido). Aplicado em `docs/01-especificacao.md` v1.1 e `docs/03-arquitetura.md` v1.1.
 - **D-016 (aprovada):** Plano de etapas em `docs/06-plano-de-etapas.md`: E0 preparação, E1 domínio/build, E2 sessões/saída/cópia (marco M1), E3 persistência/tema, E4 reordenação/acabamento (marco M2), com roteiros humanos `docs/testes/marco-01.md` e `marco-02.md`.
 - **D-017 (aprovada):** Setup da Fase 7: Node 22 + npm, ESLint 10/Prettier 3/`@eslint/js` 10 e `node:test`; build zero-dependência com CSP por hashes; workflow único `ci.yml` (qualidade + deploy do artefato `dist/`); hook nativo executando `npm run ci`; nenhuma dependência de runtime. Aprovada em 2026-12-06.
+- **D-018 (aprovada em 2026-12-06):** Prompts de execução por etapa em `docs/prompts/etapa-00.md` a `etapa-04.md` e prompt de revisão independente em `docs/prompts/revisao.md`. Cada prompt fixa objetivo, escopo, fora de escopo, testes, gates, relatório e parada para aprovação; M1/M2 exigem roteiro humano e "aprovado" registrado; a revisão roda em contexto limpo, lista achados por prioridade e não corrige nada sem aprovação.
 
 ## Premissas
 
@@ -56,7 +57,21 @@ Executado em 2026-12-06:
 - Repositório remoto público criado em `https://github.com/erickmacena1/promptador-html`; `origin` adicionado. O push inicial foi concluído em 2026-12-06 (`main` → `origin/main`, commits `789748c` e `26dc707`) após configurar o Git Credential Manager do Windows apenas no `.git/config` local; nenhum segredo foi versionado.
 - O primeiro run **CI e Pages** (`47690593881`, commit `26dc707`) falhou apenas no gitleaks: o `gitleaks-action@v2` usa `<base>^..<head>` e o push inicial tinha dois commits, com o primeiro sem pai. Os demais gates passaram.
 - O run seguinte (`47690660747`, commit `ac14a23`) passou em todos os passos e publicou no Pages. O site `https://erickmacena1.github.io/promptador-html/` responde 200, o HTML publicado é idêntico ao `dist/index.html` local (SHA-256 `1b11b3f77a1d8d2f9e792a7c22afd8fcc725951afb79e18a5c60f2ebb39f05ac`) e o Chrome não registrou mensagens de console nem requisições além do documento.
-- Pendente: definição da licença e aprovação para iniciar a Fase 8.
+- Pendente: definição da licença.
+
+## Fase 8 — Prompts de execução e revisão
+
+Executada em 2026-12-06, sem alterar código de aplicação, dependências ou artefatos:
+
+- `docs/prompts/etapa-00.md`: registro histórico da Etapa 0 (preparação), já executada na Fase 7; não deve ser reexecutada sem autorização.
+- `docs/prompts/etapa-01.md`: Etapa 1 — domínio puro, testes obrigatórios, build, CSP e varredura de segurança.
+- `docs/prompts/etapa-02.md`: Etapa 2 — sessões em memória, saída e cópia; termina no teste humano do M1.
+- `docs/prompts/etapa-03.md`: Etapa 3 — persistência, autosave, restauração, tema e resiliência.
+- `docs/prompts/etapa-04.md`: Etapa 4 — drag-and-drop, acessibilidade, desempenho, README e M2.
+- `docs/prompts/revisao.md`: revisão independente em contexto limpo, após M1/M2, com achados por prioridade e nenhuma correção sem aprovação.
+- Todos os prompts exigem leitura de `AGENTS.md` e dos documentos aprovados, delimitam fora de escopo, repetem os gates e proíbem dependências/redes/gates enfraquecidos. Os prompts de marco exigem teste humano e não permitem registrar "aprovado" sem o usuário.
+- Verificação: `npm run ci` verde; nenhuma dependência de runtime ou de desenvolvimento adicionada; `dist/` não é fonte de verdade.
+- Aprovação: humano, 2026-12-06. A Fase 9 não foi iniciada a pedido do usuário.
 
 ## Pendências
 
@@ -66,9 +81,10 @@ Executado em 2026-12-06:
 - [x] Pages ativo e primeiro deploy validado em `https://erickmacena1.github.io/promptador-html/` — 2026-12-06.
 - [x] Confirmar o workflow **CI e Pages** verde no push `ac14a23` (run `47690660747`) — 2026-12-06.
 - [ ] Definir a licença do repositório.
-- [ ] Aprovação do usuário para iniciar a Fase 8.
-- [ ] Fase 8: prompts de execução por etapa e prompt de revisão.
-- [ ] Fase 9: executar E0–E4 e os marcos M1/M2.
+- [x] Aprovação do usuário para iniciar a Fase 8 — 2026-12-06.
+- [x] Fase 8: prompts de execução por etapa e prompt de revisão — 2026-12-06; aprovada pelo usuário em 2026-12-06.
+- [ ] Iniciar a Fase 9 (E1) mediante nova autorização do usuário; o desenvolvimento não foi iniciado.
+- [ ] Fase 9: executar E1–E4 e os marcos M1/M2.
 
 ## Validações
 
@@ -83,3 +99,5 @@ Executado em 2026-12-06:
 | 6    | Plano de etapas v1.0 + roteiros M1/M2                            | humano       | 2026-12-06 |
 | 7    | Setup local (tooling, build, CI, hooks, AGENTS/README)           | humano       | 2026-12-06 |
 | 7b   | Publicação: push, workflow CI/Pages e deploy                     | agente       | 2026-12-06 |
+| 8    | Prompts de execução e revisão (propostos)                        | agente       | 2026-12-06 |
+| 8b   | Aprovação da Fase 8 (prompts de execução e revisão)              | humano       | 2026-12-06 |

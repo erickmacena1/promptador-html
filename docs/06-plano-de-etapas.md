@@ -244,6 +244,6 @@ Além da definição global de `docs/05-qualidade-e-testes.md`:
 
 ## 9. Pendências
 
-- [ ] Fase 7: concluir o repositório local, workflows e configuração do remoto/Pages.
-- [ ] Fase 8: prompts de execução por etapa e prompt de revisão.
-- [ ] Fase 9: executar E0–E4 e os marcos.
+- [x] Fase 7: concluir o repositório local, workflows e configuração do remoto/Pages.
+- [x] Fase 8: prompts de execução por etapa e prompt de revisão (2026-12-06).
+- [ ] Fase 9: executar E1–E4 e os marcos.
