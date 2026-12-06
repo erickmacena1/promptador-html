@@ -71,14 +71,8 @@ AGENTS.md               regras para agentes que trabalharem neste repositório
 O workflow `.github/workflows/ci.yml` executa lint, formatação, testes, build, `npm audit` e
 gitleaks. Em pushes para `main`, após os gates, o `dist/` é publicado no GitHub Pages.
 
-Para ativar a publicação, no GitHub:
-
-1. Envie o repositório para o GitHub (repositório público ou plano que permita Pages).
-2. Em **Settings → Pages → Build and deployment**, selecione **GitHub Actions** como fonte.
-3. Faça um push para `main` e acompanhe o workflow **CI e Pages**.
-
-O primeiro deploy será validado após a ativação do Pages. Enquanto isso, o app pode ser testado
-localmente via `file://`.
+A publicação está ativa em <https://erickmacena1.github.io/promptador-html/>. Cada push para
+`main`, após os gates, atualiza o Pages. O app também pode ser testado localmente via `file://`.
 
 ## Documentação
 

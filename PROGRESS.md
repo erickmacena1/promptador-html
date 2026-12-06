@@ -5,7 +5,7 @@
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0)
-- **Fase atual:** 7 — Setup inicial (aprovado; validação do Pages pendente)
+- **Fase atual:** 7 — Setup inicial (concluída; aguardando aprovação para a Fase 8)
 - **Etapa atual:** E0 — Preparação (Fase 7)
 - **Última atualização:** 2026-12-06
 
@@ -54,17 +54,19 @@ Executado em 2026-12-06:
 - Testes de build, CSP e determinismo em `tests/build.test.js`; CI/Pages em `.github/workflows/ci.yml`; Dependabot; `AGENTS.md`; `README.md`.
 - Verificações: `npm ci` OK; `npm run ci` OK (3 testes); `npm audit --audit-level=high` sem vulnerabilidades; hook de pre-commit executado com sucesso; `dist/index.html` e `dist/promptador.html` idênticos e abertos via `file://` no Chrome sem mensagens de console e com apenas a requisição do documento.
 - Repositório remoto público criado em `https://github.com/erickmacena1/promptador-html`; `origin` adicionado. O push inicial foi concluído em 2026-12-06 (`main` → `origin/main`, commits `789748c` e `26dc707`) após configurar o Git Credential Manager do Windows apenas no `.git/config` local; nenhum segredo foi versionado.
-- O workflow **CI e Pages** foi disparado no push (run `47690593881`). A API de Pages ainda responde 404: a fonte **GitHub Actions** precisa ser ativada manualmente em Settings → Pages.
-- Pendente: ativação do Pages pelo usuário e validação do primeiro deploy; definição da licença.
+- O primeiro run **CI e Pages** (`47690593881`, commit `26dc707`) falhou apenas no gitleaks: o `gitleaks-action@v2` usa `<base>^..<head>` e o push inicial tinha dois commits, com o primeiro sem pai. Os demais gates passaram.
+- O run seguinte (`47690660747`, commit `ac14a23`) passou em todos os passos e publicou no Pages. O site `https://erickmacena1.github.io/promptador-html/` responde 200, o HTML publicado é idêntico ao `dist/index.html` local (SHA-256 `1b11b3f77a1d8d2f9e792a7c22afd8fcc725951afb79e18a5c60f2ebb39f05ac`) e o Chrome não registrou mensagens de console nem requisições além do documento.
+- Pendente: definição da licença e aprovação para iniciar a Fase 8.
 
 ## Pendências
 
 - [x] Aprovação da Fase 7 (setup local) e do D-017 — humano, 2026-12-06.
 - [x] Criar o repositório remoto público no GitHub (`erickmacena1/promptador-html`) e adicionar `origin`.
 - [x] Executar o push inicial (`git push -u origin main`) com as credenciais do usuário — 2026-12-06.
-- [ ] Ativar o Pages em Settings → Pages → Source: GitHub Actions e validar o primeiro deploy.
-- [ ] Confirmar o resultado do workflow **CI e Pages** no primeiro push.
+- [x] Pages ativo e primeiro deploy validado em `https://erickmacena1.github.io/promptador-html/` — 2026-12-06.
+- [x] Confirmar o workflow **CI e Pages** verde no push `ac14a23` (run `47690660747`) — 2026-12-06.
 - [ ] Definir a licença do repositório.
+- [ ] Aprovação do usuário para iniciar a Fase 8.
 - [ ] Fase 8: prompts de execução por etapa e prompt de revisão.
 - [ ] Fase 9: executar E0–E4 e os marcos M1/M2.
 
