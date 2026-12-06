@@ -5,8 +5,8 @@
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0)
-- **Fase atual:** 9 — Execução (em andamento; E1 aprovada; E2 concluída; M1 aguardando teste humano)
-- **Etapa atual:** M1 — teste humano da Etapa 2 (branch `etapa-02`; aguardando)
+- **Fase atual:** 9 — Execução (em andamento; E1 e E2 aprovadas; M1 aprovado; E3 aguardando a integração da `etapa-02`)
+- **Etapa atual:** E3 — Persistência, tema e restauração (não iniciada; depende de o usuário integrar a `etapa-02` em `main`)
 - **Última atualização:** 2026-12-06
 
 ## Ideia (resumo)
@@ -122,7 +122,7 @@ Solicitado pelo usuário após a execução da E1:
 
 ## Fase 9 — Etapa 2: sessões, saída e cópia
 
-Executada em 2026-12-06 na branch `etapa-02`, a partir de `main`; **M1 aguardando teste humano**:
+Executada em 2026-12-06 na branch `etapa-02`, a partir de `main`; **M1 aprovado pelo usuário em 2026-12-06**:
 
 - `index.html`: barra de adição com label, `datalist`, botão "Adicionar" e região de erro
   (`role="alert"`); dica visível "Nada para copiar"; lista `<ul>` e `<template>` estático do
@@ -146,7 +146,13 @@ Executada em 2026-12-06 na branch `etapa-02`, a partir de `main`; **M1 aguardand
   (SHA-256 `60e4a96a261d71bb76bd8d9ba2abf85285bd89183862b1ffa75712342504823a`); CSP com hashes,
   sem `unsafe-inline`/`unsafe-eval` e sem recursos externos.
 - Limitações do M1: recarregar perde os dados; sem tema escuro e sem reordenação.
-- Aprovação: **não registrada**; depende do roteiro `docs/testes/marco-01.md`.
+- M1: roteiro `docs/testes/marco-01.md` executado em 2026-12-06; 21 passos marcados como S;
+  checklists de segurança e visual completos; resultado "Aprovado", validado por Erick.
+- O roteiro registra o commit final `f690246` e o `dist/` com SHA-256
+  `60e4a96a261d71bb76bd8d9ba2abf85285bd89183862b1ffa75712342504823a`; o build de código é o de
+  `42370b9`, e o commit final altera apenas documentação.
+- Aprovação: humano (usuário), 2026-12-06.
+- Integração: a branch `etapa-02` ainda não foi integrada em `main`; a decisão é do usuário.
 
 ## Pendências
 
@@ -163,11 +169,13 @@ Executada em 2026-12-06 na branch `etapa-02`, a partir de `main`; **M1 aguardand
 - [x] Ajuste da política de Git nos prompts e regras — 2026-12-06 (commit local; sem push).
 - [x] Aprovação do ajuste de Git pelo usuário — prompt da Etapa 2 v1.1 recebido em 2026-12-06;
       política aplicada na E2.
-- [x] Iniciar a Etapa 2 (E2) — autorizada pelo usuário em 2026-12-06; implementada; M1 pendente.
-- [ ] Executar o roteiro M1 (`docs/testes/marco-01.md`) sobre o commit final da branch `etapa-02` e
-      registrar o resultado em `PROGRESS.md`.
-- [ ] Fase 9: executar E3–E4 e os marcos M1/M2 (E2 implementada; M1 pendente).
-- [ ] Decidir sobre push de `main` e integração das branches (E1, ajuste de Git e E2) — usuário.
+- [x] Iniciar a Etapa 2 (E2) — autorizada pelo usuário em 2026-12-06; implementada; M1 aprovado.
+- [x] Executar o roteiro M1 (`docs/testes/marco-01.md`) e registrar o resultado em `PROGRESS.md` —
+      humano, 2026-12-06.
+- [x] Push de `main` até `0357164` (E1, ajuste de Git e AGENTS.md) — usuário, 2026-12-06.
+- [ ] Integrar a branch `etapa-02` em `main` e decidir sobre o push — usuário; a E3 depende da
+      integração.
+- [ ] Fase 9: executar E3–E4 e o marco M2 (E1, E2 e M1 concluídos).
 
 ## Validações
 
@@ -186,4 +194,5 @@ Executada em 2026-12-06 na branch `etapa-02`, a partir de `main`; **M1 aguardand
 | 8b   | Aprovação da Fase 8 (prompts de execução e revisão)              | humano       | 2026-12-06 |
 | 9    | Etapa 1: domínio, testes de segurança e build                    | humano       | 2026-12-06 |
 | 9b   | Ajuste de política de Git nos prompts e regras                   | agente       | 2026-12-06 |
-| 9c   | Etapa 2: implementação de sessões, saída e cópia (M1 pendente)   | agente       | 2026-12-06 |
+| 9c   | Etapa 2: implementação de sessões, saída e cópia                 | agente       | 2026-12-06 |
+| 9d   | M1 — núcleo navegável (roteiro marco-01 aprovado)                | humano       | 2026-12-06 |
