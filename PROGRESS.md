@@ -5,8 +5,8 @@
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0)
-- **Fase atual:** 9 — Execução (em andamento; E1 concluída e aprovada; ajuste de Git aplicado; E2 não iniciada)
-- **Etapa atual:** E2 — Sessões, saída e cópia (próxima; não iniciada)
+- **Fase atual:** 9 — Execução (em andamento; E1 aprovada; E2 concluída; M1 aguardando teste humano)
+- **Etapa atual:** M1 — teste humano da Etapa 2 (branch `etapa-02`; aguardando)
 - **Última atualização:** 2026-12-06
 
 ## Ideia (resumo)
@@ -120,6 +120,34 @@ Solicitado pelo usuário após a execução da E1:
   pendentes.
 - Verificação: ajuste documental em commit local; sem push, merge ou rebase.
 
+## Fase 9 — Etapa 2: sessões, saída e cópia
+
+Executada em 2026-12-06 na branch `etapa-02`, a partir de `main`; **M1 aguardando teste humano**:
+
+- `index.html`: barra de adição com label, `datalist`, botão "Adicionar" e região de erro
+  (`role="alert"`); dica visível "Nada para copiar"; lista `<ul>` e `<template>` estático do
+  cartão (handle decorativo, colapso, título editável, tag, remover e conteúdo).
+- `src/app.js`: estado único em memória (`sessions`), com `id` por `crypto.randomUUID()` e fallback;
+  adicionar (trim + `isValidTitle`), editar título (tag derivada), editar conteúdo, colapsar,
+  remover com `window.confirm`, sugestões via `uniqueTitles`, saída via `buildOutput`, clipboard com
+  API + fallback `textarea`/`execCommand` em `finally` e toast de 2 s. Sem persistência, tema, DnD,
+  `localStorage` ou rede.
+- `styles.css`: identidade da Fase 2 — uma coluna de ~900 px, cartões com borda sutil e raio de
+  8 px, UI sans-serif, tags monoespaçadas, contraste e foco visível; tema claro ativo.
+- `tests/build.test.js`: shell da etapa (barra, datalist, erro, lista, template, dica e toast)
+  somado às verificações de artefato, CSP e determinismo. `tests/security.test.js` permaneceu
+  inalterado e verde.
+- `README.md`: estado atual atualizado para a E2; a persistência aparece como Etapa 3 e os dados
+  como em memória nesta etapa.
+- Decisões de UI: a dica "Nada para copiar" é texto visível ao lado do botão desabilitado, além de
+  `aria-describedby`; o cartão é clonado de um `<template>` estático, sem `innerHTML`; títulos
+  inválidos durante a edição mantêm o último válido no estado; a tag nunca é armazenada.
+- Verificações: `npm run ci` verde (lint, Prettier, 27 testes e build); artefatos idênticos
+  (SHA-256 `60e4a96a261d71bb76bd8d9ba2abf85285bd89183862b1ffa75712342504823a`); CSP com hashes,
+  sem `unsafe-inline`/`unsafe-eval` e sem recursos externos.
+- Limitações do M1: recarregar perde os dados; sem tema escuro e sem reordenação.
+- Aprovação: **não registrada**; depende do roteiro `docs/testes/marco-01.md`.
+
 ## Pendências
 
 - [x] Aprovação da Fase 7 (setup local) e do D-017 — humano, 2026-12-06.
@@ -133,10 +161,13 @@ Solicitado pelo usuário após a execução da E1:
 - [x] Iniciar a Fase 9 (E1) — autorizada pelo usuário em 2026-12-06; E1 implementada.
 - [x] Aprovação da Etapa 1 pelo usuário — 2026-12-06.
 - [x] Ajuste da política de Git nos prompts e regras — 2026-12-06 (commit local; sem push).
-- [ ] Aprovação do ajuste de Git pelo usuário (hash informado na entrega).
-- [ ] Iniciar a Etapa 2 (E2) mediante autorização do usuário.
-- [ ] Fase 9: executar E2–E4 e os marcos M1/M2.
-- [ ] Decidir sobre push de `main` (E1 + ajuste) e integração das branches — usuário.
+- [x] Aprovação do ajuste de Git pelo usuário — prompt da Etapa 2 v1.1 recebido em 2026-12-06;
+      política aplicada na E2.
+- [x] Iniciar a Etapa 2 (E2) — autorizada pelo usuário em 2026-12-06; implementada; M1 pendente.
+- [ ] Executar o roteiro M1 (`docs/testes/marco-01.md`) sobre o commit final da branch `etapa-02` e
+      registrar o resultado em `PROGRESS.md`.
+- [ ] Fase 9: executar E3–E4 e os marcos M1/M2 (E2 implementada; M1 pendente).
+- [ ] Decidir sobre push de `main` e integração das branches (E1, ajuste de Git e E2) — usuário.
 
 ## Validações
 
@@ -155,3 +186,4 @@ Solicitado pelo usuário após a execução da E1:
 | 8b   | Aprovação da Fase 8 (prompts de execução e revisão)              | humano       | 2026-12-06 |
 | 9    | Etapa 1: domínio, testes de segurança e build                    | humano       | 2026-12-06 |
 | 9b   | Ajuste de política de Git nos prompts e regras                   | agente       | 2026-12-06 |
+| 9c   | Etapa 2: implementação de sessões, saída e cópia (M1 pendente)   | agente       | 2026-12-06 |

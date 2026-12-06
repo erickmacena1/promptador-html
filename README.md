@@ -3,9 +3,10 @@
 Página HTML única e offline para compor prompts estruturados em **sessões**. Cada sessão tem
 título e conteúdo livre; o título vira uma tag HTML na saída (por exemplo, `Vaga 1` → `vaga_1`).
 
-O projeto está em construção. O estado atual é o **setup da Fase 7**: shell mínimo, build, gates,
-CI e estrutura de publicação. As funcionalidades entram nas etapas 1–4 do
-[plano de etapas](docs/06-plano-de-etapas.md).
+O projeto está em construção. A **Etapa 2** entrega o núcleo navegável em memória: adicionar,
+editar, remover, colapsar, sugerir títulos e copiar a saída. Persistência, tema e reordenação entram
+nas etapas 3 e 4 do [plano de etapas](docs/06-plano-de-etapas.md); o teste humano do M1 está
+pendente.
 
 ## Requisitos
 
@@ -47,9 +48,9 @@ restritiva sem `unsafe-inline`. `dist/` é ignorado pelo Git; não edite os arte
 ```text
 index.html              shell de desenvolvimento
 styles.css              estilos do shell
-src/domain.js           funções puras (Etapa 1)
+src/domain.js           funções puras (Etapa 1, concluída)
 src/persistence.js      persistência local (Etapa 3)
-src/app.js              interface e estado (Etapas 2–4)
+src/app.js              interface e estado em memória (Etapa 2; Etapas 3–4)
 scripts/build.mjs       build de HTML único + CSP
 scripts/install-hooks.mjs  instalação do hook de pre-commit
 tests/                  testes automatizados
@@ -61,9 +62,10 @@ AGENTS.md               regras para agentes que trabalharem neste repositório
 ## Dados e segurança
 
 - O app não usa backend, telemetria, CDNs, fontes externas ou requisições de rede.
-- Os dados ficam no navegador, na chave `promptador-html:state:v1` do `localStorage`.
+- Nesta etapa (E2), os dados ficam apenas em memória; recarregar a página perde as sessões.
+- A persistência local entra na Etapa 3, na chave `promptador-html:state:v1` do `localStorage`.
 - Conteúdo digitado é renderizado como texto; o app não usa `innerHTML` para conteúdo do usuário.
-- `localStorage` é isolado por origem: dados de `file://` e do GitHub Pages são independentes.
+- `localStorage` é isolado por origem: dados de `file://` e do GitHub Pages serão independentes.
 - A publicação no GitHub Pages usa HTTPS, o que favorece a Clipboard API.
 
 ## CI e GitHub Pages
