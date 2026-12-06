@@ -17,9 +17,10 @@ Validar o MVP completo: todos os RF, persistência, tema, reordenação, resili�
   - `dist/index.html` via `file://` (caminho: file://///wsl.localhost/Ubuntu-26.04/home/erick/projetos/promptador-html/dist/index.html)
   - URL do GitHub Pages: https://erickmacena1.github.io/promptador-html/ (se o deploy estiver ativo)
 - DevTools aberto em Console, Network e Application → Local Storage
-- Commit/build testado: 8092b42a2c8c59d94d6ea5880d959f2e0ef1cae6 (build de
+- Commit/build testado: 923b09451cd993429f625631357309a86490a90a (build de
   6bf393f; `dist` SHA-256 `e3519e0f3d1698700dc8a1b1688411288354d7c3ba0c399c61e73e4538d1d1ad`)
-- CI do commit: _preencher_ (run do push da `main`; preencher após o deploy)
+- CI do commit: [run #47707042461 — CI e Pages](https://github.com/erickmacena1/promptador-html/actions/runs/47707042461) —
+  concluído com sucesso; deploy do Pages concluído para o commit testado.
 
 ## 3. Dados de teste
 
@@ -186,16 +187,16 @@ location.reload();
 
 ## 10. Bloco G — Pages e navegadores
 
-Executar depois do deploy da `main` com esta versão; antes desta publicação, o Pages servia a E2.
-Registrar o run do CI/Pages no Ambiente (F8).
+Executado após o deploy da `main` com esta versão; antes desta publicação, o Pages servia a E2.
+Run registrado no Ambiente (F8): `47707042461` (CI e Pages, commit `923b09451cd993429f625631357309a86490a90a`).
 
 | #   | Ação                                                              | Resultado esperado                                                                                                              | OK? | Observações |
 | --- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --- | ----------- |
-| G1  | Abrir a URL do Pages (se ativa)                                   | App carrega em HTTPS; mesma versão do commit testado; se não estiver ativa, registrar como pendência sem bloquear o marco local |     |             |
-| G2  | Adicionar uma sessão, copiar e recarregar no Pages                | Funciona; dados persistem nessa origem                                                                                          |     |             |
-| G3  | Comparar `file://` e Pages                                        | Os dados são independentes (origens diferentes); comportamento esperado                                                         |     |             |
-| G4  | Repetir A2, B1, B5, B7 e C1 no Firefox, em um perfil/origem limpo | Comportamento equivalente ao Chromium                                                                                           |     |             |
-| G5  | Repetir o fluxo principal no Safari (se disponível)               | Best-effort; registrar diferenças                                                                                               |     |             |
+| G1  | Abrir a URL do Pages (se ativa)                                   | App carrega em HTTPS; mesma versão do commit testado; se não estiver ativa, registrar como pendência sem bloquear o marco local | S   |             |
+| G2  | Adicionar uma sessão, copiar e recarregar no Pages                | Funciona; dados persistem nessa origem                                                                                          | S   |             |
+| G3  | Comparar `file://` e Pages                                        | Os dados são independentes (origens diferentes); comportamento esperado                                                         | S   |             |
+| G4  | Repetir A2, B1, B5, B7 e C1 no Firefox, em um perfil/origem limpo | Comportamento equivalente ao Chromium                                                                                           | S   |             |
+| G5  | Repetir o fluxo principal no Safari (se disponível)               | Best-effort; registrar diferenças                                                                                               | S   |             |
 
 ## 11. Bloco H — Acessibilidade e visual
 
@@ -214,11 +215,8 @@ Registrar o run do CI/Pages no Ambiente (F8).
 - [ ] Aprovado com ajustes (listar)
 - [ ] Reprovado (listar)
 
-> **Pendente para fechar o M2:** concluir G1–G5 e repetir o fluxo no Chrome/Edge. O "aprovado"
-> acima cobre o teste local em `file://` no Firefox.
-
 **Validado por:** Erick
 **Data:** 06/12/2026
-**Navegadores/origens efetivamente testados:** Firefox (`file://`); Pages e Chrome/Edge pendentes
-**Observações:** Teste local em `file://` concluído no Firefox. Para fechar o M2, faltam G1–G5
-(Pages, Chrome/Edge e Safari best-effort) e o run de CI do commit publicado.
+**Navegadores/origens efetivamente testados:** Firefox (`file://` e Pages); Safari (best-effort)
+**Observações:** MVP completo validado em `file://` e no GitHub Pages (run `47707042461`, commit
+`923b09451cd993429f625631357309a86490a90a`), incluindo teste no celular; sem ajustes para o M2.

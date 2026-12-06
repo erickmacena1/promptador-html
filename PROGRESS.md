@@ -5,9 +5,10 @@
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0)
-- **Fase atual:** 9 — Execução (E1, E2, E3 e M1 aprovados; E4 concluída; M2 aguardando teste humano)
-- **Etapa atual:** E4 — Reordenação, acessibilidade e acabamento (concluída em 2026-12-06; M2
-  aguardando teste humano)
+- **Fase atual:** 9 — Execução (E1, E2, E3, E4 e M1 aprovados; E3/E4 integradas em `main`; M2
+  aprovado em 2026-12-06)
+- **Etapa atual:** E4 — Reordenação, acessibilidade e acabamento (integrada em `main` e publicada no
+  Pages em 2026-12-06; **M2 aprovado em 2026-12-06**)
 - **Última atualização:** 2026-12-06
 
 ## Ideia (resumo)
@@ -232,10 +233,26 @@ Executada em 2026-12-06 na branch `etapa-04`; **concluída; M2 aguardando teste 
   (Space/Enter); 640 px sem rolagem horizontal; contraste mínimo de 4,52:1 no claro e 5,62:1 no
   escuro para textos secundários. O DnD foi exercitado com eventos sintéticos, não com mouse
   físico.
-- **Pages:** ativo em `https://erickmacena1.github.io/promptador-html/`; não foi atualizado nesta
-  etapa. O último push em `main` é `99e3d9b` (E2), sem E3/E4; publicar exige autorização.
-- **M2:** aguardando o humano executar `docs/testes/marco-02.md` no commit final da branch, em
-  Chrome/Edge e Firefox (Safari best-effort); **não aprovado**.
+- **Pages:** ativo em `https://erickmacena1.github.io/promptador-html/`; atualizado com a E4 a
+  partir da integração em `main` (`923b094`; artefato SHA-256
+  `e3519e0f3d1698700dc8a1b1688411288354d7c3ba0c399c61e73e4538d1d1ad`).
+- **M2:** **aprovado pelo usuário em 2026-12-06**, após o roteiro em `file://` no Firefox e no
+  GitHub Pages (commit `923b09451cd993429f625631357309a86490a90a`, run `47707042461`); checklist
+  completo sem ajustes.
+
+## Integração das etapas 3 e 4 em `main` e publicação
+
+- Decisão: do usuário, para permitir o teste humano do M2 no GitHub Pages.
+- Merge: `main` (`99e3d9b`) integrada em fast-forward para `923b094` (tip de `etapa-04`); a branch
+  `etapa-03` já estava no histórico do `etapa-04`.
+- Push: `923b09451cd993429f625631357309a86490a90a` → `origin/main`.
+- CI/Pages: run `47707042461` ("CI e Pages", workflow `ci.yml`, #13) concluído com sucesso; deploy
+  do Pages concluído para o commit testado.
+- Artefato: `dist/index.html` e `dist/promptador.html` SHA-256
+  `e3519e0f3d1698700dc8a1b1688411288354d7c3ba0c399c61e73e4538d1d1ad` (build de `6bf393f`),
+  idêntico ao testado em `file://`.
+- Branch cleanup: local `etapa-03` e `etapa-04` removidas após o merge (concluído).
+- Pendência: revisão independente após o M2.
 
 ## Pendências
 
@@ -261,11 +278,11 @@ Executada em 2026-12-06 na branch `etapa-04`; **concluída; M2 aguardando teste 
       2026-12-06.
 - [x] Aprovação da Etapa 3 pelo usuário — 2026-12-06; commit final `7ec3e24`.
 - [x] Executar a Etapa 4 (reordenação, acessibilidade, desempenho e README) na branch `etapa-04` —
-      agente, 2026-12-06; **M2 pendente**.
-- [ ] Executar o roteiro M2 (`docs/testes/marco-02.md`) em `file://` e, após autorização e
-      atualização do Pages, na URL publicada — humano.
-- [ ] Integrar `etapa-03` e `etapa-04` em `main` e atualizar o Pages — decisão do usuário; sem push
-      nesta etapa.
+      agente, 2026-12-06; **M2 aprovado**.
+- [x] Executar o roteiro M2 (`docs/testes/marco-02.md`) em `file://` e no GitHub Pages, com
+      aprovação registrada em 2026-12-06 — humano, aprovado.
+- [x] Integrar `etapa-03` e `etapa-04` em `main` e atualizar o Pages — decisão do usuário; fast-forward
+      para `923b094`, push, run `47707042461`, deploy verificado em 2026-12-06.
 - [ ] Revisão independente após o M2 (`docs/prompts/revisao.md`) — somente após a aprovação.
 
 ## Validações
@@ -290,3 +307,5 @@ Executada em 2026-12-06 na branch `etapa-04`; **concluída; M2 aguardando teste 
 | 9e   | Etapa 3: persistência, restauração e tema (implementação)         | agente       | 2026-12-06 |
 | 9f   | Etapa 3: persistência, restauração e tema (aprovada)              | humano       | 2026-12-06 |
 | 9g   | Etapa 4: reordenação, acessibilidade e acabamento (implementação) | agente       | 2026-12-06 |
+| 9h   | Integração de E3/E4 em `main` e publicação no Pages               | agente       | 2026-12-06 |
+| 9i   | M2 — MVP completo (roteiro `docs/testes/marco-02.md` aprovado)    | humano       | 2026-12-06 |
