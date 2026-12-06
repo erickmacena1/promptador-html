@@ -1,12 +1,28 @@
 # Promptador
 
-Página HTML única e offline para compor prompts estruturados em **sessões**. Cada sessão tem
-título e conteúdo livre; o título vira uma tag HTML na saída (por exemplo, `Vaga 1` → `vaga_1`).
+Página HTML única, offline e em português para compor prompts estruturados em **sessões**. Cada
+sessão tem título e conteúdo livre; o título vira uma tag HTML na saída (por exemplo, `Vaga 1` →
+`vaga_1`). A ordem dos cartões é a ordem usada ao copiar o resultado.
 
-O projeto está em construção. A **Etapa 3** adiciona persistência local, restauração e tema
-claro/escuro; a reordenação por arrastar e o acabamento entram na Etapa 4 do
-[plano de etapas](docs/06-plano-de-etapas.md). O M1 (núcleo navegável) foi aprovado; o M2 será
-avaliado ao fim da Etapa 4.
+O MVP está implementado e o marco **M2** (MVP completo) aguarda validação pelo roteiro humano
+[`docs/testes/marco-02.md`](docs/testes/marco-02.md) sobre o commit final da etapa.
+
+## Como usar
+
+1. Abra `dist/index.html` diretamente no navegador (`file://`) ou acesse a versão publicada no
+   GitHub Pages.
+2. Digite um título na barra superior e clique em **Adicionar** (ou pressione Enter). O foco vai
+   para o conteúdo da nova sessão.
+3. Edite o título e o conteúdo livremente. A etiqueta à direita mostra a tag gerada; o autosave
+   grava as alterações no navegador.
+4. Para reordenar, arraste o cartão pelo handle `⠿` **com o mouse**. O indicador azul mostra onde a
+   sessão será solta. Toque e reordenação por teclado não fazem parte desta versão.
+5. Use o chevron para colapsar ou expandir uma sessão e a lixeira para removê-la (com confirmação).
+6. Clique em **Copiar resultado** para copiar os blocos na ordem visual, ou use o botão de tema
+   para alternar entre claro e escuro.
+
+As sugestões de título vêm dos títulos já usados, sem diferenciar maiúsculas de minúsculas e na
+ordem de primeira aparição. Títulos repetidos são permitidos.
 
 ## Requisitos
 
@@ -46,17 +62,17 @@ restritiva sem `unsafe-inline`. `dist/` é ignorado pelo Git; não edite os arte
 ## Estrutura
 
 ```text
-index.html              shell de desenvolvimento
-styles.css              estilos do shell
-src/domain.js           funções puras (Etapa 1, concluída)
-src/persistence.js      persistência local (Etapa 3, concluída)
-src/app.js              interface, estado em memória e autosave (Etapas 2–3)
-scripts/build.mjs       build de HTML único + CSP
+index.html                 shell de desenvolvimento
+styles.css                 estilos do shell
+src/domain.js              funções puras (slug, saída, ordenação)
+src/persistence.js         persistência local (load/save com validação)
+src/app.js                 interface, estado em memória, autosave e drag-and-drop
+scripts/build.mjs          build de HTML único + CSP
 scripts/install-hooks.mjs  instalação do hook de pre-commit
-tests/                  testes automatizados
-docs/                   especificação, interfaces, arquitetura, ADRs, qualidade e etapas
-PROGRESS.md             estado atual, decisões, premissas e pendências
-AGENTS.md               regras para agentes que trabalharem neste repositório
+tests/                     testes automatizados
+docs/                      especificação, interfaces, arquitetura, ADRs, qualidade e etapas
+PROGRESS.md                estado atual, decisões, premissas e pendências
+AGENTS.md                  regras para agentes que trabalharem neste repositório
 ```
 
 ## Dados e segurança
@@ -72,6 +88,24 @@ AGENTS.md               regras para agentes que trabalharem neste repositório
 - `localStorage` é isolado por origem: dados de `file://` e do GitHub Pages são independentes.
 - A publicação no GitHub Pages usa HTTPS, o que favorece a Clipboard API.
 
+## Acessibilidade
+
+- Campos têm `label` associado (visível ou oculto para leitores de tela); botões de ícone têm
+  `aria-label`; o colapso expõe `aria-expanded` e o toast usa região `aria-live`.
+- A navegação por teclado cobre adicionar, editar, colapsar, remover, copiar e alternar o tema,
+  com foco visível nos dois temas.
+- A reordenação é uma operação por mouse nesta versão, pelo handle do cartão. Não há alternativa
+  por teclado nem por toque no MVP.
+
+## Limitações do MVP
+
+- Apenas desktop; layout e interações para mobile estão fora do escopo.
+- Reordenação por toque e por teclado não fazem parte desta versão.
+- Sem importação/exportação, undo, múltiplos prompts, aninhamento de sessões, markdown ou PWA.
+- Os dados ficam apenas no navegador e podem ser perdidos ao limpar o armazenamento local.
+- Múltiplas abas não são sincronizadas; prevalece a última gravação.
+- A licença do repositório ainda não foi definida pelo autor.
+
 ## CI e GitHub Pages
 
 O workflow `.github/workflows/ci.yml` executa lint, formatação, testes, build, `npm audit` e
@@ -79,6 +113,7 @@ gitleaks. Em pushes para `main`, após os gates, o `dist/` é publicado no GitHu
 
 A publicação está ativa em <https://erickmacena1.github.io/promptador-html/>. Cada push para
 `main`, após os gates, atualiza o Pages. O app também pode ser testado localmente via `file://`.
+Alterações locais só chegam ao Pages após integração e push autorizados.
 
 ## Documentação
 

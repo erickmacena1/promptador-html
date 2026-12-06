@@ -5,8 +5,9 @@
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0)
-- **Fase atual:** 9 — Execução (em andamento; E1, E2, E3 e M1 aprovados; E4 e M2 pendentes)
-- **Etapa atual:** E3 — Persistência, tema e restauração (aprovada em 2026-12-06); E4 não iniciada
+- **Fase atual:** 9 — Execução (E1, E2, E3 e M1 aprovados; E4 concluída; M2 aguardando teste humano)
+- **Etapa atual:** E4 — Reordenação, acessibilidade e acabamento (concluída em 2026-12-06; M2
+  aguardando teste humano)
 - **Última atualização:** 2026-12-06
 
 ## Ideia (resumo)
@@ -34,6 +35,8 @@ Página HTML única ("promptador") que ajuda a escrever prompts de forma estrutu
 - **D-017 (aprovada):** Setup da Fase 7: Node 22 + npm, ESLint 10/Prettier 3/`@eslint/js` 10 e `node:test`; build zero-dependência com CSP por hashes; workflow único `ci.yml` (qualidade + deploy do artefato `dist/`); hook nativo executando `npm run ci`; nenhuma dependência de runtime. Aprovada em 2026-12-06.
 - **D-018 (aprovada em 2026-12-06):** Prompts de execução por etapa em `docs/prompts/etapa-00.md` a `etapa-04.md` e prompt de revisão independente em `docs/prompts/revisao.md`. Cada prompt fixa objetivo, escopo, fora de escopo, testes, gates, relatório e parada para aprovação; M1/M2 exigem roteiro humano e "aprovado" registrado; a revisão roda em contexto limpo, lista achados por prioridade e não corrige nada sem aprovação.
 - **D-019 (aprovada em 2026-12-06):** Fluxo de Git por etapa: branch `etapa-NN`, commits convencionais em pt-BR citando IDs de requisitos, sem push/merge/rebase; ao fim, `PROGRESS.md` atualizado, árvore limpa e hash do commit informado. Solicitada pelo usuário.
+- **D-020 (implementada em 2026-12-06; aprovação pendente no M2):** DnD HTML5 somente pelo handle e com mouse; id no `text/plain` via `setData`, `effectAllowed`/`dropEffect` `move`, cálculo antes/depois pelo meio do cartão em função pura, indicador visual, `reorderById` e gravação imediata (`saveNow`) com cancelamento do debounce; o indicador é limpo ao sair da lista e o estado de arraste em `dragend`/drop fora. Sem alternativa por teclado/toque.
+- **D-021 (implementada em 2026-12-06; aprovação pendente no M2):** Sugestões derivadas dos títulos válidos atuais, sem duplicatas case-insensitive e na ordem de primeira aparição; sem lista fixa. Acessibilidade revisada com labels, `aria-label` dinâmico, `aria-expanded`, `aria-describedby`, toast `aria-live`, foco visível e ordem de tabulação nativa.
 
 ## Premissas
 
@@ -193,6 +196,47 @@ Executada em 2026-12-06 na branch `etapa-03`, a partir de `main`; **aprovada pel
   abas continuam fora do escopo; com `localStorage` indisponível o app opera em memória e avisa.
 - Aprovação: humano (usuário), 2026-12-06; commit final `7ec3e24`.
 
+## Fase 9 — Etapa 4: reordenação, acessibilidade e acabamento
+
+Executada em 2026-12-06 na branch `etapa-04`; **concluída; M2 aguardando teste humano**:
+
+- **Base:** a branch foi criada a partir de `b8a1804` (tip da `etapa-03`, com a E3 aprovada), pois
+  `main` ainda estava em `99e3d9b` (E2) e não continha a E3. A pedido do usuário, a E4 prosseguiu
+  sem merge/rebase; integrar as branches e publicar é decisão pendente do usuário.
+- `src/domain.js`: `computeDropIndex` calcula o índice final antes/depois para movimentos para cima
+  e para baixo, retorna `-1` para id inválido/igual e é coberto por tabela de testes;
+  `uniqueTitles` passou a descartar defensivamente títulos com slug vazio.
+- `src/app.js`: DnD HTML5 somente pelo handle (span `draggable`, rótulo dinâmico com "mouse");
+  `dragstart` grava o id em `text/plain` com `setData`; `effectAllowed` e `dropEffect` usam `move`;
+  `dragover` calcula antes/depois pelo meio do cartão e mostra indicador; `drop` aplica
+  `reorderById`, reordena os cartões existentes e chama `saveNow`, cancelando o debounce; o
+  indicador é limpo em `dragend`, `drop`, saída da lista e drop fora, e o estado de arraste é
+  limpo em `dragend`/drop. Nenhuma biblioteca de DnD.
+- `index.html` e `styles.css`: handle arrastável com rótulo/tooltip de mouse, `aria-atomic` no
+  toast, indicador de inserção, estados `is-dragging`/`is-drop-*`, cursor e foco visível,
+  transições e `prefers-reduced-motion`. Botões continuam nativos (Enter/Espaço).
+- `tests/domain.test.js` e `tests/build.test.js`: cobertura de `computeDropIndex`, títulos inválidos
+  em sugestões e asserts do shell (handle, ARIA, indicadores, toast). `tests/security.test.js`
+  ganhou a regra contra atributo `style` inline. Total: 44 testes.
+- `README.md`: estado do MVP, uso (incluindo DnD por mouse), comandos, build, dados locais,
+  segurança, acessibilidade, limitações e links; licença segue pendente.
+- **Verificações:** `npm run ci` verde (lint, Prettier, 44 testes e build) e `npm run build`;
+  `dist/index.html` e `dist/promptador.html` idênticos (SHA-256
+  `e3519e0f3d1698700dc8a1b1688411288354d7c3ba0c399c61e73e4538d1d1ad`); CSP por hashes, sem
+  `unsafe-inline`/`unsafe-eval` nem recursos externos.
+- **Smoke do agente (não substitui o M2):** Chrome for Testing 158 headless via CDP em `file://`,
+  somente a requisição do documento, zero exceções/logs. Verificados: DnD antes/depois, início,
+  uma sessão e drop fora da lista; ordem persistida após reload; 50 sessões carregadas em ~23 ms
+  (`loadEventEnd`), cópia com 50 blocos, edição persistida e reordenação; tema, sugestões, estados
+  vazio/cópia/erro de cópia, dados corrompidos com aviso e recuperação; tab order e teclado
+  (Space/Enter); 640 px sem rolagem horizontal; contraste mínimo de 4,52:1 no claro e 5,62:1 no
+  escuro para textos secundários. O DnD foi exercitado com eventos sintéticos, não com mouse
+  físico.
+- **Pages:** ativo em `https://erickmacena1.github.io/promptador-html/`; não foi atualizado nesta
+  etapa. O último push em `main` é `99e3d9b` (E2), sem E3/E4; publicar exige autorização.
+- **M2:** aguardando o humano executar `docs/testes/marco-02.md` no commit final da branch, em
+  Chrome/Edge e Firefox (Safari best-effort); **não aprovado**.
+
 ## Pendências
 
 - [x] Aprovação da Fase 7 (setup local) e do D-017 — humano, 2026-12-06.
@@ -216,26 +260,33 @@ Executada em 2026-12-06 na branch `etapa-03`, a partir de `main`; **aprovada pel
 - [x] Executar a Etapa 3 (persistência, tema e restauração) na branch `etapa-03` — agente,
       2026-12-06.
 - [x] Aprovação da Etapa 3 pelo usuário — 2026-12-06; commit final `7ec3e24`.
-- [ ] Executar a Etapa 4 e o marco M2 (E1–E3 concluídas; autorização pendente).
+- [x] Executar a Etapa 4 (reordenação, acessibilidade, desempenho e README) na branch `etapa-04` —
+      agente, 2026-12-06; **M2 pendente**.
+- [ ] Executar o roteiro M2 (`docs/testes/marco-02.md`) em `file://` e, após autorização e
+      atualização do Pages, na URL publicada — humano.
+- [ ] Integrar `etapa-03` e `etapa-04` em `main` e atualizar o Pages — decisão do usuário; sem push
+      nesta etapa.
+- [ ] Revisão independente após o M2 (`docs/prompts/revisao.md`) — somente após a aprovação.
 
 ## Validações
 
-| Fase | Entrega                                                          | Validado por | Data       |
-| ---- | ---------------------------------------------------------------- | ------------ | ---------- |
-| 0    | Porte Pequeno + escopo do MVP (lista de sessões comuns incluída) | humano       | 2026-12-06 |
-| 1    | Especificação v1.0                                               | humano       | 2026-12-06 |
-| 2    | Interfaces v1.0                                                  | humano       | 2026-12-06 |
-| 3    | Arquitetura v1.0                                                 | humano       | 2026-12-06 |
-| 4    | Tecnologias v1.1 + ADRs 001–005 (inclui GitHub Pages)            | humano       | 2026-12-06 |
-| 5    | Qualidade, testes e segurança v1.0 + ajuste de slug (D-015/P-08) | humano       | 2026-12-06 |
-| 6    | Plano de etapas v1.0 + roteiros M1/M2                            | humano       | 2026-12-06 |
-| 7    | Setup local (tooling, build, CI, hooks, AGENTS/README)           | humano       | 2026-12-06 |
-| 7b   | Publicação: push, workflow CI/Pages e deploy                     | agente       | 2026-12-06 |
-| 8    | Prompts de execução e revisão (propostos)                        | agente       | 2026-12-06 |
-| 8b   | Aprovação da Fase 8 (prompts de execução e revisão)              | humano       | 2026-12-06 |
-| 9    | Etapa 1: domínio, testes de segurança e build                    | humano       | 2026-12-06 |
-| 9b   | Ajuste de política de Git nos prompts e regras                   | agente       | 2026-12-06 |
-| 9c   | Etapa 2: implementação de sessões, saída e cópia                 | agente       | 2026-12-06 |
-| 9d   | M1 — núcleo navegável (roteiro marco-01 aprovado)                | humano       | 2026-12-06 |
-| 9e   | Etapa 3: persistência, restauração e tema (implementação)        | agente       | 2026-12-06 |
-| 9f   | Etapa 3: persistência, restauração e tema (aprovada)             | humano       | 2026-12-06 |
+| Fase | Entrega                                                           | Validado por | Data       |
+| ---- | ----------------------------------------------------------------- | ------------ | ---------- |
+| 0    | Porte Pequeno + escopo do MVP (lista de sessões comuns incluída)  | humano       | 2026-12-06 |
+| 1    | Especificação v1.0                                                | humano       | 2026-12-06 |
+| 2    | Interfaces v1.0                                                   | humano       | 2026-12-06 |
+| 3    | Arquitetura v1.0                                                  | humano       | 2026-12-06 |
+| 4    | Tecnologias v1.1 + ADRs 001–005 (inclui GitHub Pages)             | humano       | 2026-12-06 |
+| 5    | Qualidade, testes e segurança v1.0 + ajuste de slug (D-015/P-08)  | humano       | 2026-12-06 |
+| 6    | Plano de etapas v1.0 + roteiros M1/M2                             | humano       | 2026-12-06 |
+| 7    | Setup local (tooling, build, CI, hooks, AGENTS/README)            | humano       | 2026-12-06 |
+| 7b   | Publicação: push, workflow CI/Pages e deploy                      | agente       | 2026-12-06 |
+| 8    | Prompts de execução e revisão (propostos)                         | agente       | 2026-12-06 |
+| 8b   | Aprovação da Fase 8 (prompts de execução e revisão)               | humano       | 2026-12-06 |
+| 9    | Etapa 1: domínio, testes de segurança e build                     | humano       | 2026-12-06 |
+| 9b   | Ajuste de política de Git nos prompts e regras                    | agente       | 2026-12-06 |
+| 9c   | Etapa 2: implementação de sessões, saída e cópia                  | agente       | 2026-12-06 |
+| 9d   | M1 — núcleo navegável (roteiro marco-01 aprovado)                 | humano       | 2026-12-06 |
+| 9e   | Etapa 3: persistência, restauração e tema (implementação)         | agente       | 2026-12-06 |
+| 9f   | Etapa 3: persistência, restauração e tema (aprovada)              | humano       | 2026-12-06 |
+| 9g   | Etapa 4: reordenação, acessibilidade e acabamento (implementação) | agente       | 2026-12-06 |
