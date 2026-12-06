@@ -77,7 +77,7 @@ Para ativar a publicação, no GitHub:
 2. Em **Settings → Pages → Build and deployment**, selecione **GitHub Actions** como fonte.
 3. Faça um push para `main` e acompanhe o workflow **CI e Pages**.
 
-O primeiro deploy será validado quando o remoto existir. Enquanto isso, o app pode ser testado
+O primeiro deploy será validado após a ativação do Pages. Enquanto isso, o app pode ser testado
 localmente via `file://`.
 
 ## Documentação
