@@ -5,8 +5,8 @@
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0)
-- **Fase atual:** 9 — Execução (em andamento; E1 e E2 aprovadas; M1 aprovado; E3 aguardando a integração da `etapa-02`)
-- **Etapa atual:** E3 — Persistência, tema e restauração (não iniciada; depende de o usuário integrar a `etapa-02` em `main`)
+- **Fase atual:** 9 — Execução (em andamento; E1, E2 e M1 aprovados; E3 concluída, aguardando aprovação)
+- **Etapa atual:** E3 — Persistência, tema e restauração (concluída; aguardando aprovação)
 - **Última atualização:** 2026-12-06
 
 ## Ideia (resumo)
@@ -152,7 +152,46 @@ Executada em 2026-12-06 na branch `etapa-02`, a partir de `main`; **M1 aprovado 
   `60e4a96a261d71bb76bd8d9ba2abf85285bd89183862b1ffa75712342504823a`; o build de código é o de
   `42370b9`, e o commit final altera apenas documentação.
 - Aprovação: humano (usuário), 2026-12-06.
-- Integração: a branch `etapa-02` ainda não foi integrada em `main`; a decisão é do usuário.
+- Integração: a branch `etapa-02` foi integrada em `main` (commit `99e3d9b`); a `etapa-03` parte dela.
+
+## Fase 9 — Etapa 3: persistência, tema e restauração
+
+Executada em 2026-12-06 na branch `etapa-03`, a partir de `main`; **aguardando aprovação**:
+
+- `src/persistence.js`: UMD-lite com `STATE_KEY`, `STATE_VERSION`, `loadState` e `saveState`;
+  storage injetável; validação versionada; normalização de `theme`/`collapsed`; descarte de sessões
+  inválidas com aviso; títulos aparados; gravação apenas de `id`, `title`, `content` e `collapsed`
+  (sem tag derivada); falhas de leitura/gravação não lançam exceção e não são memorizadas.
+- `src/app.js`: restauração antes de renderizar os cartões; autosave com debounce de 300 ms após
+  adicionar, editar título válido/conteúdo, colapsar/expandir, remover e alternar o tema; acesso
+  defensivo ao `localStorage`; avisos via toast para dados corrompidos, armazenamento indisponível
+  e falha de gravação; tema resolvido com `resolveTheme`/`prefers-color-scheme`, aplicado em
+  `<html data-theme>` antes da lista e persistido na alternância manual. Não há gravação na carga,
+  inclusive com dados parciais/corrompidos.
+- `index.html` e `styles.css`: botão de tema no cabeçalho com ícones sol/lua, `type="button"` e
+  `aria-label` dinâmico; estilos dos ícones por tema. Layout e interações da E2 mantidos.
+- `tests/helpers/fake-storage.js`: storage em memória com falhas configuráveis de leitura/gravação
+  (`SecurityError`/`QuotaExceededError`) e contadores de operações.
+- `tests/persistence.test.js`: 15 casos cobrindo chave ausente, JSON válido, `SecurityError`,
+  corrupção, versão/topo inválidos, sessões inválidas e slug vazio, normalizações sem aviso,
+  gravação versionada sem tag, quota/`SecurityError`, nova tentativa após recuperação, ausência de
+  mutação do estado de entrada e exportação no caminho de navegador.
+- `tests/build.test.js`: shell do botão de tema e estilos de tema somados às verificações de CSP e
+  determinismo. `tests/domain.test.js` (inclui `resolveTheme`) e `tests/security.test.js`
+  permaneceram verdes sem alterações.
+- `README.md`: estado atualizado para a E3 (persistência, restauração e tema; M2 pendente).
+- Decisões de implementação: `src/persistence.js` reutiliza `isValidTitle` do domínio (carregado
+  antes no navegador) para não duplicar a regra de slug; `saveState` grava uma cópia normalizada,
+  sem campos extras e sem mutar o estado; `loadState` normaliza `theme`/`collapsed` sem aviso, mas
+  qualquer sessão descartada marca `warning`; os avisos usam o toast existente (6 s para avisos e
+  2 s para a confirmação de cópia).
+- Verificações: `npm run ci` verde (lint, Prettier, 42 testes e build); artefatos idênticos
+  (SHA-256 `2fcb3d1a6a5cd58200c48934db6806b28d87641f80bb7f797e2b45c3a5fbe0db`), CSP com hashes
+  SHA-256, sem `unsafe-inline`/`unsafe-eval`, um único `<script>`/`<style>` e nenhum recurso
+  externo.
+- Limitações: validação visual/restauração em navegador fica para o teste humano e o M2; múltiplas
+  abas continuam fora do escopo; com `localStorage` indisponível o app opera em memória e avisa.
+- Aprovação: pendente.
 
 ## Pendências
 
@@ -173,9 +212,10 @@ Executada em 2026-12-06 na branch `etapa-02`, a partir de `main`; **M1 aprovado 
 - [x] Executar o roteiro M1 (`docs/testes/marco-01.md`) e registrar o resultado em `PROGRESS.md` —
       humano, 2026-12-06.
 - [x] Push de `main` até `0357164` (E1, ajuste de Git e AGENTS.md) — usuário, 2026-12-06.
-- [ ] Integrar a branch `etapa-02` em `main` e decidir sobre o push — usuário; a E3 depende da
-      integração.
-- [ ] Fase 9: executar E3–E4 e o marco M2 (E1, E2 e M1 concluídos).
+- [x] Integrar a branch `etapa-02` em `main` (commit `99e3d9b`) — usuário, 2026-12-06.
+- [x] Executar a Etapa 3 (persistência, tema e restauração) na branch `etapa-03` — agente,
+      2026-12-06; aguardando aprovação.
+- [ ] Aprovar a Etapa 3, executar a E4 e o marco M2 (E1, E2, M1 e implementação da E3 concluídos).
 
 ## Validações
 
@@ -196,3 +236,4 @@ Executada em 2026-12-06 na branch `etapa-02`, a partir de `main`; **M1 aprovado 
 | 9b   | Ajuste de política de Git nos prompts e regras                   | agente       | 2026-12-06 |
 | 9c   | Etapa 2: implementação de sessões, saída e cópia                 | agente       | 2026-12-06 |
 | 9d   | M1 — núcleo navegável (roteiro marco-01 aprovado)                | humano       | 2026-12-06 |
+| 9e   | Etapa 3: persistência, restauração e tema (implementação)        | agente       | 2026-12-06 |
