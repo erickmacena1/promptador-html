@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Promptador: componha prompts estruturados em sessões, offline."
+    />
+    <!-- build:csp -->
+    <title>Promptador</title>
+    <!-- build:styles -->
+    <link rel="stylesheet" href="styles.css" />
+    <!-- /build:styles -->
+  </head>
+  <body>
+    <header class="app-header">
+      <h1 class="app-title">Promptador</h1>
+      <button class="button button-primary" id="copy-button" type="button" disabled>
+        Copiar resultado
+      </button>
+    </header>
+
+    <main class="app-main">
+      <p class="empty-state" id="empty-state">
+        Nenhuma sessão ainda. Adicione a primeira para começar.
+      </p>
+      <section class="session-list" id="session-list" aria-label="Sessões" hidden></section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- build:scripts -->
+    <script defer src="src/domain.js"></script>
+    <script defer src="src/persistence.js"></script>
+    <script defer src="src/app.js"></script>
+    <!-- /build:scripts -->
+  </body>
+</html>

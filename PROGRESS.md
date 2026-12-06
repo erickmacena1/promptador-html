@@ -1,0 +1,78 @@
+# PROGRESS — promptador-html
+
+> Estado atual do projeto. Ler no início de cada sessão; atualizar ao fim de cada fase.
+
+## Estado
+
+- **Porte:** Pequeno (aprovado na Fase 0)
+- **Fase atual:** 7 — Setup inicial (aprovado; configurando remoto/Pages)
+- **Etapa atual:** E0 — Preparação (Fase 7)
+- **Última atualização:** 2026-12-06
+
+## Ideia (resumo)
+
+Página HTML única ("promptador") que ajuda a escrever prompts de forma estruturada. Sessões = blocos de título + conteúdo livre, adicionáveis, removíveis, reordenáveis por arrastar e colapsáveis. O título vira uma tag HTML (ex.: "Vaga 1" → `vaga_1`). O botão de copiar gera o conteúdo das sessões como tags HTML. Tema claro/escuro; dados persistidos no navegador; funciona offline, sem banco de dados.
+
+## Decisões
+
+- **D-001 (aprovada):** Porte **Pequeno** — app estático de página única, sem backend, banco, autenticação ou integrações externas; requisitos centrais cabem em um MVP enxuto.
+- **D-002 (aprovada):** A **lista de sessões comuns** entra no MVP como único extra, por não alterar o modelo de dados. Demais extras ficam para versões futuras.
+- **D-003:** Saída em bloco multilinha (`<tag>`, conteúdo e `</tag>` em linhas próprias), com uma linha em branco entre sessões; somente sessões com conteúdo; conteúdo literal, sem escaping.
+- **D-004:** Slug normalizado (minúsculas, sem acentos, pontuação removida, espaços → `_`, prefixo `s_` para dígito inicial); títulos repetidos permitidos; título vazio ou com slug vazio bloqueado.
+- **D-005:** "Lista de sessões comuns" vira **sugestões dos títulos já usados**, sem lista fixa.
+- **D-006:** Autosave de sessões (título, conteúdo e ordem), colapso e tema; um único workspace/prompt.
+- **D-007 (aprovada):** Especificação v1.0 registrada em `docs/01-especificacao.md`.
+- **D-008 (aprovada):** Remoção com confirmação nativa; botão copiar desabilitado sem conteúdo; layout vertical de cartões com etiqueta da tag. Interfaces v1.0 em `docs/02-interfaces.md`.
+- **D-009 (aprovada):** Arquitetura v1.0 em `docs/03-arquitetura.md`: estado em memória, persistência JSON versionada, domínio em funções puras e adaptadores de clipboard/tema.
+- **D-010 (aprovada):** Stack em `docs/04-tecnologias.md` e ADRs 001–004: HTML/CSS/JS vanilla, build zero-dependência para HTML único, `localStorage`, npm + ESLint + Prettier + `node:test`, sem TypeScript.
+- **D-011 (aprovada):** Publicação no **GitHub Pages** via GitHub Actions após os gates, com `dist/index.html` como entrada e `dist/promptador.html` para download. Registrada no `docs/04-tecnologias.md` (v1.1) e no `docs/adr/005-github-pages.md`.
+- **D-012 (aprovada):** Gates da Fase 5 em `docs/05-qualidade-e-testes.md`: ESLint, Prettier, `node:test`, build, `npm audit`, gitleaks, Dependabot, CI e pre-commit nativo; sem typecheck, E2E ou cobertura mínima obrigatória (justificativas no documento).
+- **D-013 (aprovada):** CSP restritiva no `dist/`, com hashes SHA-256 para o script e o estilo inline, sem `unsafe-inline`, injetada pelo build.
+- **D-014 (aprovada):** Teste estático de segurança (`tests/security.test.js`) contra sinks perigosos e APIs de rede no código-fonte.
+- **D-015 (aprovada):** Ajuste de slug: remover `_` das extremidades após o colapso; slug vazio é rejeitado (`"_vaga_"` → `vaga`, `"___"` → inválido). Aplicado em `docs/01-especificacao.md` v1.1 e `docs/03-arquitetura.md` v1.1.
+- **D-016 (aprovada):** Plano de etapas em `docs/06-plano-de-etapas.md`: E0 preparação, E1 domínio/build, E2 sessões/saída/cópia (marco M1), E3 persistência/tema, E4 reordenação/acabamento (marco M2), com roteiros humanos `docs/testes/marco-01.md` e `marco-02.md`.
+- **D-017 (aprovada):** Setup da Fase 7: Node 22 + npm, ESLint 10/Prettier 3/`@eslint/js` 10 e `node:test`; build zero-dependência com CSP por hashes; workflow único `ci.yml` (qualidade + deploy do artefato `dist/`); hook nativo executando `npm run ci`; nenhuma dependência de runtime. Aprovada em 2026-12-06.
+
+## Premissas
+
+- **P-01:** Interface em pt-BR.
+- **P-02:** Título editável após a criação.
+- **P-03:** Tema inicial segue o sistema; alternância manual persiste.
+- **P-04:** Sugestões vêm dos títulos existentes, únicas e sem diferenciar maiúsculas/minúsculas.
+- **P-05:** Na saída, conteúdo aparado nas extremidades; sessões colapsadas participam.
+- **P-06:** Chrome, Edge e Firefox recentes; Safari em best-effort.
+- **P-07:** Um único prompt/workspace por navegador.
+- **P-08 (aprovada):** Títulos são aparados nas extremidades ao serem salvos; o slug também remove `_` das extremidades.
+
+## Setup da Fase 7 (E0)
+
+Executado em 2026-12-06:
+
+- `git init -b main`; hook nativo instalado (`core.hooksPath=.githooks`).
+- `package.json` e `package-lock.json`; devDependencies `eslint@10.16.0`, `@eslint/js@10.0.1` e `prettier@3.10.2`; zero dependências de runtime.
+- Shell mínimo em `index.html` e `styles.css`; esqueletos em `src/`; build em `scripts/build.mjs`; instalação de hooks em `scripts/install-hooks.mjs`.
+- Testes de build, CSP e determinismo em `tests/build.test.js`; CI/Pages em `.github/workflows/ci.yml`; Dependabot; `AGENTS.md`; `README.md`.
+- Verificações: `npm ci` OK; `npm run ci` OK (3 testes); `npm audit --audit-level=high` sem vulnerabilidades; hook de pre-commit executado com sucesso; `dist/index.html` e `dist/promptador.html` idênticos e abertos via `file://` no Chrome sem mensagens de console e com apenas a requisição do documento.
+- Pendente: repositório remoto no GitHub, ativação do Pages e validação do primeiro deploy; definição da licença.
+
+## Pendências
+
+- [x] Aprovação da Fase 7 (setup local) e do D-017 — humano, 2026-12-06.
+- [ ] Criar o repositório remoto no GitHub, ativar o Pages e validar o primeiro deploy.
+- [ ] Configurar identidade Git e autorizar o commit/push inicial (o usuário optou por configurar o GitHub antes da Fase 8).
+- [ ] Definir a licença do repositório.
+- [ ] Fase 8: prompts de execução por etapa e prompt de revisão.
+- [ ] Fase 9: executar E0–E4 e os marcos M1/M2.
+
+## Validações
+
+| Fase | Entrega                                                          | Validado por | Data       |
+| ---- | ---------------------------------------------------------------- | ------------ | ---------- |
+| 0    | Porte Pequeno + escopo do MVP (lista de sessões comuns incluída) | humano       | 2026-12-06 |
+| 1    | Especificação v1.0                                               | humano       | 2026-12-06 |
+| 2    | Interfaces v1.0                                                  | humano       | 2026-12-06 |
+| 3    | Arquitetura v1.0                                                 | humano       | 2026-12-06 |
+| 4    | Tecnologias v1.1 + ADRs 001–005 (inclui GitHub Pages)            | humano       | 2026-12-06 |
+| 5    | Qualidade, testes e segurança v1.0 + ajuste de slug (D-015/P-08) | humano       | 2026-12-06 |
+| 6    | Plano de etapas v1.0 + roteiros M1/M2                            | humano       | 2026-12-06 |
+| 7    | Setup local (tooling, build, CI, hooks, AGENTS/README)           | humano       | 2026-12-06 |

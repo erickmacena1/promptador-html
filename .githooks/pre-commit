@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+if [ ! -d node_modules ]; then
+  echo "node_modules ausente. Execute 'npm ci' antes de commitar." >&2
+  exit 1
+fi
+
+npm run ci

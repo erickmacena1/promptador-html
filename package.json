@@ -1,0 +1,25 @@
+{
+  "name": "promptador-html",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Promptador: página HTML offline para compor prompts estruturados em sessões.",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "build": "node scripts/build.mjs",
+    "ci": "npm run lint && npm run format:check && npm test && npm run build",
+    "hooks:install": "node scripts/install-hooks.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2"
+  }
+}
