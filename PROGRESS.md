@@ -82,3 +82,4 @@ Executado em 2026-12-06:
 | 5    | Qualidade, testes e segurança v1.0 + ajuste de slug (D-015/P-08) | humano       | 2026-12-06 |
 | 6    | Plano de etapas v1.0 + roteiros M1/M2                            | humano       | 2026-12-06 |
 | 7    | Setup local (tooling, build, CI, hooks, AGENTS/README)           | humano       | 2026-12-06 |
+| 7b   | Publicação: push, workflow CI/Pages e deploy                     | agente       | 2026-12-06 |
