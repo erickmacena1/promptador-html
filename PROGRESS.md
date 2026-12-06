@@ -5,7 +5,7 @@
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0)
-- **Fase atual:** 7 — Setup inicial (aprovado; configurando remoto/Pages)
+- **Fase atual:** 7 — Setup inicial (aprovado; push e Pages pendentes)
 - **Etapa atual:** E0 — Preparação (Fase 7)
 - **Última atualização:** 2026-12-06
 
@@ -53,13 +53,15 @@ Executado em 2026-12-06:
 - Shell mínimo em `index.html` e `styles.css`; esqueletos em `src/`; build em `scripts/build.mjs`; instalação de hooks em `scripts/install-hooks.mjs`.
 - Testes de build, CSP e determinismo em `tests/build.test.js`; CI/Pages em `.github/workflows/ci.yml`; Dependabot; `AGENTS.md`; `README.md`.
 - Verificações: `npm ci` OK; `npm run ci` OK (3 testes); `npm audit --audit-level=high` sem vulnerabilidades; hook de pre-commit executado com sucesso; `dist/index.html` e `dist/promptador.html` idênticos e abertos via `file://` no Chrome sem mensagens de console e com apenas a requisição do documento.
-- Pendente: repositório remoto no GitHub, ativação do Pages e validação do primeiro deploy; definição da licença.
+- Repositório remoto público criado em `https://github.com/erickmacena1/promptador-html`; commit inicial `789748c` criado e `origin` adicionado. O push falhou por falta de credenciais locais (o terminal não pode solicitar usuário/senha).
+- Pendente: push inicial pelo usuário, ativação do Pages e validação do primeiro deploy; definição da licença.
 
 ## Pendências
 
 - [x] Aprovação da Fase 7 (setup local) e do D-017 — humano, 2026-12-06.
-- [ ] Criar o repositório remoto no GitHub, ativar o Pages e validar o primeiro deploy.
-- [ ] Configurar identidade Git e autorizar o commit/push inicial (o usuário optou por configurar o GitHub antes da Fase 8).
+- [x] Criar o repositório remoto público no GitHub (`erickmacena1/promptador-html`) e adicionar `origin`.
+- [ ] Executar o push inicial (`git push -u origin main`) com as credenciais do usuário.
+- [ ] Ativar o Pages em Settings → Pages → Source: GitHub Actions e validar o primeiro deploy.
 - [ ] Definir a licença do repositório.
 - [ ] Fase 8: prompts de execução por etapa e prompt de revisão.
 - [ ] Fase 9: executar E0–E4 e os marcos M1/M2.
