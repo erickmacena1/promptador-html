@@ -1,15 +1,24 @@
 (function () {
   'use strict';
 
-  const { buildOutput, isValidTitle, slugify, uniqueTitles } = globalThis.PromptadorDomain;
+  const { buildOutput, isValidTitle, resolveTheme, slugify, uniqueTitles } =
+    globalThis.PromptadorDomain;
+  const { loadState, saveState } = globalThis.PromptadorPersistence;
 
   const TITLE_ERROR = 'Informe um título com pelo menos uma letra ou número.';
   const INVALID_TAG = 'título inválido';
   const COPY_SUCCESS = 'Copiado!';
   const COPY_ERROR = 'Não foi possível copiar. Tente novamente.';
+  const LOAD_WARNING = 'Não foi possível restaurar os dados salvos. Começando um novo prompt.';
+  const STORAGE_WARNING =
+    'Não foi possível acessar o armazenamento local. As alterações não serão salvas.';
+  const SAVE_WARNING = 'Não foi possível salvar as alterações. O prompt continua nesta sessão.';
   const TOAST_DURATION = 2000;
+  const WARNING_DURATION = 6000;
+  const AUTOSAVE_DELAY = 300;
 
   const state = {
+    theme: null,
     sessions: [],
   };
 
@@ -19,12 +28,72 @@
   const titleSuggestions = document.getElementById('title-suggestions');
   const emptyState = document.getElementById('empty-state');
   const sessionList = document.getElementById('session-list');
+  const themeButton = document.getElementById('theme-button');
   const copyButton = document.getElementById('copy-button');
   const copyHint = document.getElementById('copy-hint');
   const toast = document.getElementById('toast');
   const sessionTemplate = document.getElementById('session-template');
 
   let toastTimer = 0;
+  let saveTimer = 0;
+  let storage = getLocalStorage();
+
+  function getLocalStorage() {
+    try {
+      const availableStorage = globalThis.localStorage;
+
+      if (
+        availableStorage &&
+        typeof availableStorage.getItem === 'function' &&
+        typeof availableStorage.setItem === 'function'
+      ) {
+        return availableStorage;
+      }
+    } catch {
+      // O acesso à propriedade pode lançar SecurityError em alguns contextos.
+    }
+
+    return null;
+  }
+
+  function systemPrefersDark() {
+    if (typeof globalThis.matchMedia !== 'function') {
+      return false;
+    }
+
+    try {
+      return globalThis.matchMedia('(prefers-color-scheme: dark)').matches === true;
+    } catch {
+      return false;
+    }
+  }
+
+  function currentTheme() {
+    return resolveTheme(state.theme, systemPrefersDark());
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    themeButton.setAttribute(
+      'aria-label',
+      theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro',
+    );
+  }
+
+  function scheduleSave() {
+    window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(() => {
+      saveTimer = 0;
+
+      if (!storage) {
+        storage = getLocalStorage();
+      }
+
+      if (storage && !saveState(storage, state)) {
+        showToast(SAVE_WARNING, WARNING_DURATION);
+      }
+    }, AUTOSAVE_DELAY);
+  }
 
   function generateId() {
     if (globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function') {
@@ -152,6 +221,7 @@
         titleField.removeAttribute('aria-invalid');
         updateSessionLabels(session, collapseButton, removeButton);
         renderSuggestions();
+        scheduleSave();
         return;
       }
 
@@ -172,12 +242,14 @@
     contentField.addEventListener('input', () => {
       session.content = contentField.value;
       updateCopyButton();
+      scheduleSave();
     });
 
     collapseButton.addEventListener('click', () => {
       session.collapsed = !session.collapsed;
       applyCollapsedState(session, body, collapseButton);
       updateSessionLabels(session, collapseButton, removeButton);
+      scheduleSave();
     });
 
     removeButton.addEventListener('click', () => {
@@ -199,9 +271,17 @@
       updateEmptyState();
       updateCopyButton();
       renderSuggestions();
+      scheduleSave();
     });
 
     return { fragment, contentField };
+  }
+
+  function appendSessionCard(session) {
+    const { fragment, contentField } = createSessionCard(session);
+
+    sessionList.append(fragment);
+    return contentField;
   }
 
   function addSession(title) {
@@ -214,21 +294,21 @@
 
     state.sessions.push(session);
 
-    const { fragment, contentField } = createSessionCard(session);
-    sessionList.append(fragment);
+    const contentField = appendSessionCard(session);
+    scheduleSave();
     updateEmptyState();
     updateCopyButton();
     renderSuggestions();
     contentField.focus();
   }
 
-  function showToast(message) {
+  function showToast(message, duration = TOAST_DURATION) {
     window.clearTimeout(toastTimer);
     toast.textContent = message;
     toast.hidden = false;
     toastTimer = window.setTimeout(() => {
       toast.hidden = true;
-    }, TOAST_DURATION);
+    }, duration);
   }
 
   function copyWithFallback(text) {
@@ -312,9 +392,33 @@
     }
   });
 
+  themeButton.addEventListener('click', () => {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+
+    state.theme = nextTheme;
+    applyTheme(nextTheme);
+    scheduleSave();
+  });
+
   copyButton.addEventListener('click', handleCopy);
+
+  const loaded = loadState(storage);
+  state.theme = loaded.state.theme;
+  state.sessions = loaded.state.sessions;
+
+  applyTheme(currentTheme());
+
+  for (const session of state.sessions) {
+    appendSessionCard(session);
+  }
 
   renderSuggestions();
   updateEmptyState();
   updateCopyButton();
+
+  if (!storage) {
+    showToast(STORAGE_WARNING, WARNING_DURATION);
+  } else if (loaded.warning) {
+    showToast(LOAD_WARNING, WARNING_DURATION);
+  }
 })();

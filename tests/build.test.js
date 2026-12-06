@@ -28,6 +28,10 @@ test('build gera os dois artefatos idênticos, sem recursos externos', async (t)
   assert.match(html, /<html lang="pt-BR"/);
   assert.match(html, /id="empty-state"/);
   assert.match(html, /Nenhuma sessão ainda\. Adicione a primeira acima\./);
+  assert.match(html, /id="theme-button"[^>]*type="button"[^>]*aria-label="Ativar tema escuro"/);
+  assert.match(html, /class="icon theme-icon theme-icon-moon"/);
+  assert.match(html, /class="icon theme-icon theme-icon-sun"/);
+  assert.match(html, /\[data-theme='dark'\]/);
   assert.match(html, /id="copy-button"[^>]*aria-describedby="copy-hint"[^>]*disabled/);
   assert.match(html, /Nada para copiar/);
   assert.match(html, /id="add-form"/);

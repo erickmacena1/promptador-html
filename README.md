@@ -3,10 +3,10 @@
 Página HTML única e offline para compor prompts estruturados em **sessões**. Cada sessão tem
 título e conteúdo livre; o título vira uma tag HTML na saída (por exemplo, `Vaga 1` → `vaga_1`).
 
-O projeto está em construção. A **Etapa 2** entrega o núcleo navegável em memória: adicionar,
-editar, remover, colapsar, sugerir títulos e copiar a saída. Persistência, tema e reordenação entram
-nas etapas 3 e 4 do [plano de etapas](docs/06-plano-de-etapas.md); o teste humano do M1 está
-pendente.
+O projeto está em construção. A **Etapa 3** adiciona persistência local, restauração e tema
+claro/escuro; a reordenação por arrastar e o acabamento entram na Etapa 4 do
+[plano de etapas](docs/06-plano-de-etapas.md). O M1 (núcleo navegável) foi aprovado; o M2 será
+avaliado ao fim da Etapa 4.
 
 ## Requisitos
 
@@ -49,8 +49,8 @@ restritiva sem `unsafe-inline`. `dist/` é ignorado pelo Git; não edite os arte
 index.html              shell de desenvolvimento
 styles.css              estilos do shell
 src/domain.js           funções puras (Etapa 1, concluída)
-src/persistence.js      persistência local (Etapa 3)
-src/app.js              interface e estado em memória (Etapa 2; Etapas 3–4)
+src/persistence.js      persistência local (Etapa 3, concluída)
+src/app.js              interface, estado em memória e autosave (Etapas 2–3)
 scripts/build.mjs       build de HTML único + CSP
 scripts/install-hooks.mjs  instalação do hook de pre-commit
 tests/                  testes automatizados
@@ -62,10 +62,14 @@ AGENTS.md               regras para agentes que trabalharem neste repositório
 ## Dados e segurança
 
 - O app não usa backend, telemetria, CDNs, fontes externas ou requisições de rede.
-- Nesta etapa (E2), os dados ficam apenas em memória; recarregar a página perde as sessões.
-- A persistência local entra na Etapa 3, na chave `promptador-html:state:v1` do `localStorage`.
+- Sessões (título, conteúdo e ordem), colapso e tema são salvos automaticamente no `localStorage`,
+  na chave `promptador-html:state:v1`; ao abrir, o estado é restaurado.
+- O tema inicial segue a preferência do sistema; a alternância manual prevalece nas próximas
+  aberturas.
+- Dados corrompidos ou parcialmente inválidos são descartados com aviso; falhas de leitura/gravação
+  não bloqueiam a edição, mas as alterações podem não ser persistidas.
 - Conteúdo digitado é renderizado como texto; o app não usa `innerHTML` para conteúdo do usuário.
-- `localStorage` é isolado por origem: dados de `file://` e do GitHub Pages serão independentes.
+- `localStorage` é isolado por origem: dados de `file://` e do GitHub Pages são independentes.
 - A publicação no GitHub Pages usa HTTPS, o que favorece a Clipboard API.
 
 ## CI e GitHub Pages
