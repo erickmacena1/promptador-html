@@ -1,9 +1,9 @@
 # Prompt da Etapa 4 — Reordenação, acessibilidade e acabamento
 
-- **Versão:** 1.0 (Fase 8)
+- **Versão:** 1.1 (Fase 8; política de Git ajustada em 2026-12-06)
 - **Data:** 2026-12-06
-- **Status:** pronto para uso após aprovação da Fase 8
-- **Dependência:** Etapa 3 aprovada.
+- **Status:** pronto para uso; depende da Etapa 3 aprovada e integrada.
+- **Dependência:** Etapa 3 aprovada e integrada à base pelo usuário.
 - **Uso:** colar este conteúdo em uma sessão de agente em contexto limpo, na raiz do repositório.
   Não execute duas etapas na mesma sessão.
 
@@ -87,10 +87,10 @@ estar pronto para o teste humano.
   e sem violações no console.
 - Validar `dist/index.html` localmente via `file://` (Network só com o documento; aplicação
   funcional).
-- O Pages está ativo. **Não faça commit nem push por conta própria.** Se a validação do Pages
-  com a versão desta etapa for necessária para o M2, peça autorização explícita ao usuário e
-  registre o commit/build/run usados. Sem autorização, registre a validação do Pages como
-  pendência e não declare o que não foi testado.
+- O Pages está ativo. Faça o commit local da etapa conforme a política de Git, mas **não faça
+  push** nem qualquer ação remota sem autorização explícita do usuário. Se a validação do Pages
+  com a versão desta etapa for necessária para o M2, peça autorização, registre o
+  commit/build/run usados e não declare o que não foi testado.
 - Atualizar o `README.md` para o estado de MVP: descrição, como usar, comandos, build, dados
   locais, segurança, limitações (desktop, sem mobile, sem importação/exportação, DnD por mouse) e
   links da documentação. Não inventar licença: a licença continua pendente de decisão do autor.
@@ -103,9 +103,31 @@ estar pronto para o teste humano.
   de rede.
 - `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`document.write`, `eval`, `new Function`,
   atributos de evento inline ou `style=""` inline.
-- Alterar requisitos aprovados, enfraquecer/desativar testes ou gates, editar `dist/` à mão,
-  commitar ou fazer push sem pedido.
+- Alterar requisitos aprovados, enfraquecer/desativar testes ou gates ou editar `dist/` à mão.
+- Fazer push, merge, rebase, tag ou force-push sem pedido; commitar fora da branch da etapa ou
+  com gate falhando.
 - Corrigir achados de revisão independente sem aprovação.
+
+### Política de Git
+
+- **Git:** trabalhe numa branch própria da etapa (`etapa-04`). Ao concluir com todos os gates
+  passando, atualize o `PROGRESS.md` e faça o commit (um ou mais, padrão convencional, citando
+  IDs de requisitos). Nunca commite com gate falhando nem desative testes para passar. Não faça
+  push, merge nem rebase: isso é decisão do usuário. Ao terminar, deixe a árvore de trabalho
+  limpa e informe o hash do commit.
+- A branch `etapa-04` parte de `main`, que deve conter a Etapa 3 aprovada e integrada pelo
+  usuário. Se a etapa anterior não estiver na base ou houver alterações não commitadas, pare e
+  peça decisão; não faça merge.
+- Use Conventional Commits em pt-BR (`feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `chore:`),
+  citando os IDs de requisitos no assunto ou no corpo. Exemplo:
+  `feat(dnd): adiciona reordenação por arrastar (RF-05)`.
+- Faça commits pequenos e coerentes; o commit final inclui o `PROGRESS.md` atualizado. Rode
+  `npm run ci` antes de cada commit; o hook de pre-commit também executa os gates.
+- Não faça push, merge, rebase, tag ou force-push. A integração da branch e qualquer push para
+  validar o Pages são decisão do usuário.
+- Ao terminar, `git status --short` deve estar vazio. Informe a branch e o hash curto do commit
+  final (`git rev-parse --short HEAD`). O teste humano do M2 deve ser feito sobre esse commit,
+  sem alterações pendentes.
 
 ## 5. Testes e gates
 
@@ -129,9 +151,11 @@ npm run build
 1. Rode os gates e gere o `dist/` final.
 2. Faça uma verificação de fumaça própria se desejar, mas ela **não substitui** o teste humano.
 3. Atualize `PROGRESS.md` com a Etapa 4 como "concluída; M2 aguardando teste humano". **Não**
-   registre "aprovado" e não invente resultados do roteiro.
-4. Apresente o relatório, o caminho de `dist/index.html`, o commit/build usado e o status do
-   Pages. Se o Pages precisar de push, peça autorização antes de qualquer ação remota.
+   registre "aprovado" e não invente resultados do roteiro. Faça o commit final na branch
+   `etapa-04` com os gates verdes e confirme que a árvore está limpa.
+4. Apresente o relatório, o caminho de `dist/index.html`, a branch, o hash do commit final, o
+   build usado e o status do Pages. Se o Pages precisar de push, peça autorização antes de
+   qualquer ação remota; não faça push por conta própria.
 5. Peça ao usuário para executar `docs/testes/marco-02.md` em `file://` e, se possível, no Pages,
    em Chrome/Edge e Firefox (Safari best-effort), e aguarde o "aprovado" ou os ajustes.
 6. **Pare.** Não inicie a revisão independente na mesma sessão nem avance para a Fase 10 sem a
@@ -153,8 +177,9 @@ Apresente em pt-BR:
 2. Arquivos criados/alterados.
 3. Comandos executados e resultados dos gates.
 4. Requisitos cobertos (RF/RNF/CS) e decisões de DnD/acessibilidade.
-5. Validação local e status do Pages.
-6. Limitações conhecidas e pendências.
-7. Confirmação de que nada fora do escopo foi alterado.
+5. Branch e hash do commit final; árvore limpa.
+6. Validação local e status do Pages.
+7. Limitações conhecidas e pendências.
+8. Confirmação de que nada fora do escopo foi alterado.
 
 Depois do relatório e do roteiro M2, aguarde a aprovação do usuário.

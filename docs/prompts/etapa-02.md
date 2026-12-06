@@ -1,9 +1,9 @@
 # Prompt da Etapa 2 — Sessões, saída e cópia
 
-- **Versão:** 1.0 (Fase 8)
+- **Versão:** 1.1 (Fase 8; política de Git ajustada em 2026-12-06)
 - **Data:** 2026-12-06
-- **Status:** pronto para uso após aprovação da Fase 8
-- **Dependência:** Etapa 1 aprovada.
+- **Status:** pronto para uso; a Etapa 1 já foi aprovada e está em `main`.
+- **Dependência:** Etapa 1 aprovada e presente na base.
 - **Uso:** colar este conteúdo em uma sessão de agente em contexto limpo, na raiz do repositório.
   Não execute duas etapas na mesma sessão.
 
@@ -132,8 +132,28 @@ Comportamentos:
 - Drag-and-drop e reordenação (Etapa 4).
 - Responsividade mobile, aninhamento, markdown, múltiplos prompts, importação/exportação, undo,
   PWA e atalhos de teclado.
-- Alterar requisitos, adicionar dependências, enfraquecer gates, editar `dist/` à mão, commitar
-  ou fazer push.
+- Alterar requisitos, adicionar dependências, enfraquecer gates ou editar `dist/` à mão.
+- Fazer push, merge, rebase, tag ou force-push; commitar fora da branch da etapa ou com gate
+  falhando.
+
+### Política de Git
+
+- **Git:** trabalhe numa branch própria da etapa (`etapa-02`). Ao concluir com todos os gates
+  passando, atualize o `PROGRESS.md` e faça o commit (um ou mais, padrão convencional, citando
+  IDs de requisitos). Nunca commite com gate falhando nem desative testes para passar. Não faça
+  push, merge nem rebase: isso é decisão do usuário. Ao terminar, deixe a árvore de trabalho
+  limpa e informe o hash do commit.
+- A branch `etapa-02` parte de `main`, que deve conter a Etapa 1 aprovada. Se a base não contiver
+  a etapa anterior ou houver alterações não commitadas, pare e peça decisão; não faça merge.
+- Use Conventional Commits em pt-BR (`feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `chore:`),
+  citando os IDs de requisitos no assunto ou no corpo. Exemplo:
+  `feat(ui): adiciona sessões e cópia da saída (RF-01, RF-07, RF-15)`.
+- Faça commits pequenos e coerentes; o commit final inclui o `PROGRESS.md` atualizado. Rode
+  `npm run ci` antes de cada commit; o hook de pre-commit também executa os gates.
+- Não faça push, merge, rebase, tag ou force-push. A integração da branch é decisão do usuário.
+- Ao terminar, `git status --short` deve estar vazio. Informe a branch e o hash curto do commit
+  final (`git rev-parse --short HEAD`). O teste humano do M1 deve ser feito sobre esse commit,
+  sem alterações pendentes.
 
 ## 6. Testes e gates
 
@@ -157,8 +177,10 @@ npm run ci
 1. Rode os gates e gere o `dist/` final da etapa.
 2. Faça uma verificação de fumaça própria se desejar, mas ela **não substitui** o teste humano.
 3. Atualize `PROGRESS.md` com o estado da Etapa 2 como "concluída; M1 aguardando teste humano".
-   **Não** registre "aprovado" e não invente resultados do roteiro.
-4. Apresente o relatório e informe o caminho do `dist/index.html` e o commit/build usado.
+   **Não** registre "aprovado" e não invente resultados do roteiro. Faça o commit final na branch
+   `etapa-02` com os gates verdes e confirme que a árvore está limpa.
+4. Apresente o relatório e informe o caminho do `dist/index.html`, a branch, o hash do commit
+   final e o build usado.
 5. Peça ao usuário para executar `docs/testes/marco-01.md` (Chrome/Edge; Firefox recomendado) e
    aguarde o "aprovado" ou os ajustes.
 6. **Pare.** Não inicie a Etapa 3 sem a aprovação do M1 registrada em `PROGRESS.md`.
@@ -180,7 +202,8 @@ Apresente em pt-BR:
 2. Arquivos criados/alterados.
 3. Comandos executados e resultados dos gates.
 4. Requisitos cobertos (RF/CS) e decisões de UI.
-5. Limitações conhecidas do M1: recarregar perde dados, sem tema e sem reordenação.
-6. Pendências, riscos e confirmação de que o fora de escopo ficou intocado.
+5. Branch e hash do commit final; árvore limpa.
+6. Limitações conhecidas do M1: recarregar perde dados, sem tema e sem reordenação.
+7. Pendências, riscos e confirmação de que o fora de escopo ficou intocado.
 
 Depois do relatório e do roteiro M1, aguarde a aprovação do usuário.

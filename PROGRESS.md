@@ -5,7 +5,7 @@
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0)
-- **Fase atual:** 9 — Execução (em andamento; E1 concluída e aprovada; E2 não iniciada)
+- **Fase atual:** 9 — Execução (em andamento; E1 concluída e aprovada; ajuste de Git aplicado; E2 não iniciada)
 - **Etapa atual:** E2 — Sessões, saída e cópia (próxima; não iniciada)
 - **Última atualização:** 2026-12-06
 
@@ -33,6 +33,7 @@ Página HTML única ("promptador") que ajuda a escrever prompts de forma estrutu
 - **D-016 (aprovada):** Plano de etapas em `docs/06-plano-de-etapas.md`: E0 preparação, E1 domínio/build, E2 sessões/saída/cópia (marco M1), E3 persistência/tema, E4 reordenação/acabamento (marco M2), com roteiros humanos `docs/testes/marco-01.md` e `marco-02.md`.
 - **D-017 (aprovada):** Setup da Fase 7: Node 22 + npm, ESLint 10/Prettier 3/`@eslint/js` 10 e `node:test`; build zero-dependência com CSP por hashes; workflow único `ci.yml` (qualidade + deploy do artefato `dist/`); hook nativo executando `npm run ci`; nenhuma dependência de runtime. Aprovada em 2026-12-06.
 - **D-018 (aprovada em 2026-12-06):** Prompts de execução por etapa em `docs/prompts/etapa-00.md` a `etapa-04.md` e prompt de revisão independente em `docs/prompts/revisao.md`. Cada prompt fixa objetivo, escopo, fora de escopo, testes, gates, relatório e parada para aprovação; M1/M2 exigem roteiro humano e "aprovado" registrado; a revisão roda em contexto limpo, lista achados por prioridade e não corrige nada sem aprovação.
+- **D-019 (aprovada em 2026-12-06):** Fluxo de Git por etapa: branch `etapa-NN`, commits convencionais em pt-BR citando IDs de requisitos, sem push/merge/rebase; ao fim, `PROGRESS.md` atualizado, árvore limpa e hash do commit informado. Solicitada pelo usuário.
 
 ## Premissas
 
@@ -101,6 +102,23 @@ Executada em 2026-12-06 e **aprovada pelo usuário em 2026-12-06**:
   `038e8d17d2cbe11ef10bc3b82db1057a4aa5c7e2a1f40185652eb7767fa69e79`), CSP com hashes
   SHA-256, sem `unsafe-inline`/`unsafe-eval` e sem recursos externos.
 - Aprovação: humano (usuário), 2026-12-06.
+- Entrega: commit `f44e246` em `main`, anterior à política de Git por etapa; o histórico não será
+  reescrito. A política vale para E2–E4 e reexecuções autorizadas.
+
+## Ajuste de processo — Git por etapa (2026-12-06)
+
+Solicitado pelo usuário após a execução da E1:
+
+- A E1 foi executada antes do ajuste, no commit `f44e246` em `main` (ainda não pushado); não
+  haverá rebase/reescrita desse histórico.
+- `docs/prompts/etapa-01.md` a `etapa-04.md`, `AGENTS.md`, `docs/06-plano-de-etapas.md` e
+  `docs/prompts/revisao.md` passam a exigir: branch `etapa-NN` a partir da base aprovada;
+  commits convencionais em pt-BR citando IDs de requisitos; gates verdes antes de cada commit;
+  nenhum push, merge, rebase, tag ou force-push; árvore limpa e hash do commit final informado.
+- `docs/prompts/etapa-00.md` é histórico; a política não se aplica retroativamente.
+- O teste humano do M1/M2 deve ser feito sobre o commit final da branch da etapa, sem alterações
+  pendentes.
+- Verificação: ajuste documental em commit local; sem push, merge ou rebase.
 
 ## Pendências
 
@@ -114,8 +132,11 @@ Executada em 2026-12-06 e **aprovada pelo usuário em 2026-12-06**:
 - [x] Fase 8: prompts de execução por etapa e prompt de revisão — 2026-12-06; aprovada pelo usuário em 2026-12-06.
 - [x] Iniciar a Fase 9 (E1) — autorizada pelo usuário em 2026-12-06; E1 implementada.
 - [x] Aprovação da Etapa 1 pelo usuário — 2026-12-06.
+- [x] Ajuste da política de Git nos prompts e regras — 2026-12-06 (commit local; sem push).
+- [ ] Aprovação do ajuste de Git pelo usuário (hash informado na entrega).
 - [ ] Iniciar a Etapa 2 (E2) mediante autorização do usuário.
 - [ ] Fase 9: executar E2–E4 e os marcos M1/M2.
+- [ ] Decidir sobre push de `main` (E1 + ajuste) e integração das branches — usuário.
 
 ## Validações
 
@@ -133,3 +154,4 @@ Executada em 2026-12-06 e **aprovada pelo usuário em 2026-12-06**:
 | 8    | Prompts de execução e revisão (propostos)                        | agente       | 2026-12-06 |
 | 8b   | Aprovação da Fase 8 (prompts de execução e revisão)              | humano       | 2026-12-06 |
 | 9    | Etapa 1: domínio, testes de segurança e build                    | humano       | 2026-12-06 |
+| 9b   | Ajuste de política de Git nos prompts e regras                   | agente       | 2026-12-06 |

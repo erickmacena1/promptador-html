@@ -1,8 +1,8 @@
 # Prompt de revisão independente — promptador-html
 
-- **Versão:** 1.0 (Fase 8)
+- **Versão:** 1.1 (Fase 8; verificação de Git ajustada em 2026-12-06)
 - **Data:** 2026-12-06
-- **Status:** pronto para uso após aprovação da Fase 8
+- **Status:** pronto para uso
 - **Quando usar:** após um marco (M1 ou M2) já aprovado e registrado em `PROGRESS.md`.
 - **Como usar:** colar em uma sessão de agente em **contexto limpo**, na raiz do repositório. O
   revisor não pode ser o mesmo agente/contexto que implementou a etapa.
@@ -22,8 +22,9 @@ marco como aprovado, pare e informe que a revisão não pode ser concluída até
 - Não assuma que a implementação está correta porque os testes passam; verifique contra os
   documentos aprovados.
 - Não confie no relatório do implementador; confira o código e os artefatos.
-- Não altere, formate, corrija, comite, faça push ou atualize `PROGRESS.md`/docs. Não aplique
-  patches. Seu único produto é o relatório de achados.
+- Não altere, formate, corrija, comite, faça push ou atualize `PROGRESS.md`/docs. Não crie
+  branches, não faça checkout, merge ou rebase e não aplique patches. Seu único produto é o
+  relatório de achados.
 - Não enfraqueça nem proponha enfraquecer testes ou gates.
 - Não invente requisitos. Se um comportamento não estiver especificado, classifique como
   observação ou dúvida, não como defeito.
@@ -149,6 +150,8 @@ Identifique no início qual marco está sendo revisado:
 - Testes cobrem os casos obrigatórios e os comportamentos alterados; não há testes vazios,
   tautológicos, ignorados ou que só verifiquem a implementação contra si mesma.
 - `npm run ci` passa ou, se falhar, o achado é registrado com a saída relevante.
+- A etapa foi entregue na branch `etapa-NN`, com commits convencionais citando requisitos,
+  árvore limpa e hash informado; não há push, merge ou rebase indevidos.
 - `dist/index.html` e `dist/promptador.html` idênticos, determinísticos, sem marcadores de build,
   sem `script src`/`link href` externos, sem URLs `http(s)://`, sem `dist/` editado à mão.
 - Build não depende de rede nem de dependências de runtime; CSP válida; sem violações previsíveis.

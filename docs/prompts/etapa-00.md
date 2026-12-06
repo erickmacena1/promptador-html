@@ -1,10 +1,13 @@
 # Prompt da Etapa 0 — Preparação do projeto (Fase 7)
 
-- **Versão:** 1.0 (Fase 8)
+- **Versão:** 1.1 (Fase 8; nota de Git em 2026-12-06)
 - **Data:** 2026-12-06
 - **Status:** histórico — etapa já executada e aprovada em 2026-12-06
 - **Uso:** registro do que foi feito. **Não execute este prompt novamente** sem autorização
   explícita; o repositório já está preparado.
+- **Nota de Git:** a política das etapas 1–4 (branch `etapa-NN`, commits locais, sem
+  push/merge/rebase) não se aplica retroativamente a esta etapa histórica. Não reescreva os
+  commits existentes.
 
 ## 1. Papel e contexto
 

@@ -75,23 +75,37 @@ O CI é a fonte de verdade. O hook de pre-commit é conveniência local, não su
 
 ## 6. Fluxo de trabalho
 
-1. Leia `PROGRESS.md` e confirme a fase/etapa atual.
-2. Trabalhe apenas no escopo da etapa aprovada.
-3. Atualize testes e documentação afetada.
-4. Rode os gates e o build.
-5. Atualize `PROGRESS.md` (fase, etapa, decisões, premissas, pendências e validações).
-6. Pare e apresente o relatório da etapa; não avance sem "aprovado".
+1. Leia `PROGRESS.md` e confirme a fase/etapa atual e a aprovação da etapa anterior.
+2. Confirme que a árvore está limpa e crie/alterne para a branch `etapa-NN` a partir da base
+   aprovada. Se houver alterações alheias ou a base não contiver a etapa anterior, pare e peça
+   decisão.
+3. Trabalhe apenas no escopo da etapa aprovada.
+4. Atualize testes e documentação afetada.
+5. Rode os gates e o build.
+6. Atualize `PROGRESS.md` (fase, etapa, decisões, premissas, pendências e validações) antes do
+   commit final.
+7. Faça commits pequenos e coerentes na branch da etapa, em pt-BR e no padrão Conventional
+   Commits, citando os IDs de requisitos. Nunca commite com gate falhando nem desative testes
+   para passar. O commit final deve incluir o `PROGRESS.md` atualizado.
+8. Confirme `git status --short` vazio e informe a branch e o hash curto do commit final.
+9. Pare e apresente o relatório da etapa; não avance sem "aprovado".
 
-Commits e pushes só quando o usuário pedir. Se pedir, use mensagens claras em pt-BR, não inclua
-segredos e não faça force-push em `main`.
+Commits locais de implementação são autorizados apenas no escopo da etapa e na branch
+`etapa-NN`, conforme o prompt da etapa. Ajustes de documentação/processo podem ser commitados na
+branch corrente, sem push. Pushes, merges, rebases, tags e force-push só quando o usuário pedir;
+a integração da branch é decisão dele. Não inclua segredos em commits.
 
 ## 7. Definição de pronto
 
 - [ ] Escopo da etapa implementado; nada fora do escopo alterado.
+- [ ] Branch `etapa-NN` criada a partir da base aprovada; commits convencionais citando
+      requisitos.
 - [ ] Testes novos/atualizados e `npm run ci` verde.
 - [ ] Build determinístico, artefatos idênticos, CSP válida, sem recursos externos.
 - [ ] Nenhuma dependência nova sem aprovação; nenhum gate enfraquecido.
 - [ ] `PROGRESS.md` atualizado e relatório apresentado.
+- [ ] Árvore de trabalho limpa e hash do commit final informado.
+- [ ] Nenhum push, merge ou rebase realizado sem pedido explícito.
 - [ ] Aprovação do usuário (e roteiro humano, quando for marco).
 
 ## 8. Proibições

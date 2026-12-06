@@ -1,8 +1,9 @@
 # Prompt da Etapa 1 — Domínio e build
 
-- **Versão:** 1.0 (Fase 8)
+- **Versão:** 1.1 (Fase 8; política de Git ajustada em 2026-12-06)
 - **Data:** 2026-12-06
-- **Status:** pronto para uso após aprovação da Fase 8
+- **Status:** executada em 2026-12-06 (commit `f44e246` em `main`, antes desta política). As
+  instruções de Git abaixo valem para reexecuções autorizadas e para as etapas seguintes.
 - **Dependência:** Etapa 0 aprovada.
 - **Uso:** colar este conteúdo em uma sessão de agente em contexto limpo, na raiz do repositório.
   Não execute duas etapas na mesma sessão.
@@ -169,8 +170,29 @@ Função pura auxiliar: retornar `"light"` ou `"dark"`. Se `theme` for exatament
 - Não usar `eval`, `new Function`, `document.write`, `outerHTML`, `insertAdjacentHTML`, atributos
   de evento inline ou `style=""` inline.
 - Não usar `innerHTML` com dados do usuário; nesta etapa nem sequer introduza UI de sessão.
-- Não alterar `dist/` manualmente, não commitar, não fazer push e não enfraquecer testes/gates.
+- Não alterar `dist/` manualmente, não fazer push, merge ou rebase e não enfraquecer
+  testes/gates.
 - Não avançar para a Etapa 2.
+
+### Política de Git
+
+- **Git:** trabalhe numa branch própria da etapa (`etapa-01`). Ao concluir com todos os gates
+  passando, atualize o `PROGRESS.md` e faça o commit (um ou mais, padrão convencional, citando
+  IDs de requisitos). Nunca commite com gate falhando nem desative testes para passar. Não faça
+  push, merge nem rebase: isso é decisão do usuário. Ao terminar, deixe a árvore de trabalho
+  limpa e informe o hash do commit.
+- Para uma reexecução autorizada, crie a branch `etapa-01` a partir da base indicada pelo usuário;
+  a execução original foi feita em `main` antes desta política e não deve ser reescrita.
+- Antes de editar, confirme que a árvore está limpa. Se houver alterações alheias ou trabalho não
+  relacionado na branch, pare e peça decisão.
+- Use Conventional Commits em pt-BR (`feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `chore:`),
+  citando os IDs de requisitos no assunto ou no corpo. Exemplo:
+  `feat(domain): implementa slug e saída (RF-07, RF-08, RF-09)`.
+- Faça commits pequenos e coerentes; o commit final inclui o `PROGRESS.md` atualizado. Rode
+  `npm run ci` antes de cada commit; o hook de pre-commit também executa os gates.
+- Não faça push, merge, rebase, tag ou force-push. A integração da branch é decisão do usuário.
+- Ao terminar, `git status --short` deve estar vazio. Informe a branch e o hash curto do commit
+  final (`git rev-parse --short HEAD`).
 
 ## 7. Sequência sugerida
 
@@ -193,6 +215,8 @@ npm run ci
 - `security.test.js` passa.
 - Nenhum requisito fora do escopo foi implementado; nenhuma dependência foi adicionada.
 - `PROGRESS.md` atualizado com arquivos, comandos, resultados e pendências.
+- Branch `etapa-01` com commits convencionais citando requisitos, árvore limpa e hash informado;
+  nenhum push, merge ou rebase realizado.
 
 ## 9. Relatório final e parada
 
@@ -202,7 +226,8 @@ Apresente um relatório em pt-BR com:
 2. Arquivos criados/alterados.
 3. Comandos executados e resultados (inclua a saída relevante dos gates).
 4. Requisitos cobertos e decisões de implementação.
-5. Pendências, riscos e limitações conhecidas.
-6. Confirmação de que nada fora do escopo foi alterado.
+5. Branch, hash do commit final, gates e árvore limpa.
+6. Pendências, riscos e limitações conhecidas.
+7. Confirmação de que nada fora do escopo foi alterado.
 
 Depois, **pare e peça aprovação**. Não inicie a Etapa 2 sem um "aprovado" explícito do usuário.

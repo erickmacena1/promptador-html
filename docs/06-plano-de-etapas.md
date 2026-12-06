@@ -10,6 +10,7 @@
 - Porte **Pequeno**: poucas etapas, cada uma com escopo fechado e entrega verificável.
 - A **Etapa 0** é a preparação da Fase 7; as etapas 1–4 são a execução (Fase 9).
 - O agente executa os gates em toda etapa e **para ao fim de cada etapa** para o usuário aprovar a continuação.
+- Cada etapa roda em uma branch `etapa-NN`, com commits locais convencionais citando requisitos; o agente não faz push, merge nem rebase. Ao fim, a árvore fica limpa e o hash do commit é informado.
 - Os **marcos** M1 e M2 exigem roteiro de teste humano e "aprovado" registrado em `PROGRESS.md`.
 - Nenhuma etapa altera requisitos, adiciona dependências ou enfraquece gates sem aprovação.
 - O plano pode ser ajustado durante a execução; mudanças são registradas em `PROGRESS.md` e nos documentos afetados.
@@ -163,12 +164,14 @@ Fluxo: `E0 → E1 → E2 → M1 → E3 → E4 → M2 → revisão/retrospectiva`
 - Roteiro: `docs/testes/marco-01.md`.
 - Cobre adicionar/editar/remover/colapsar/copiar, validação de título, sugestões, estado vazio e segurança básica.
 - Limitações esperadas: sem persistência, sem tema e sem reordenação.
+- O teste humano é feito sobre o commit final da branch `etapa-02`, com a árvore limpa.
 - O marco só fecha com "aprovado" do usuário; registrar em `PROGRESS.md`.
 
 ### M2 — MVP completo (fim da Etapa 4)
 
 - Roteiro: `docs/testes/marco-02.md`.
 - Cobre todos os RF, persistência, tema, reordenação, corrupção de dados, 50 sessões, segurança, clipboard, `file://` e Pages, Chrome/Edge/Firefox.
+- O teste humano é feito sobre o commit final da branch `etapa-04`, com a árvore limpa.
 - O marco só fecha com "aprovado" do usuário; registrar em `PROGRESS.md`.
 
 ### Revisão independente
@@ -237,10 +240,12 @@ O agente deve parar e pedir decisão quando:
 Além da definição global de `docs/05-qualidade-e-testes.md`:
 
 - [ ] Escopo da etapa implementado; fora de escopo intocado.
+- [ ] Branch `etapa-NN` e commits convencionais com IDs de requisitos; árvore limpa e hash informado.
 - [ ] Testes novos/atualizados; `npm run ci` verde.
 - [ ] Relatório da etapa (arquivos, comandos, requisitos, pendências) e `PROGRESS.md` atualizados.
 - [ ] Aprovação do usuário para seguir (e, em marco, roteiro humano aprovado).
 - [ ] Nenhuma dependência nova sem aprovação; nenhum gate enfraquecido.
+- [ ] Nenhum push, merge ou rebase realizado sem decisão do usuário.
 
 ## 9. Pendências
 
