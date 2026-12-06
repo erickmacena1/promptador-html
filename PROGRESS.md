@@ -5,8 +5,8 @@
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0)
-- **Fase atual:** 9 — Execução (em andamento; E1, E2 e M1 aprovados; E3 concluída, aguardando aprovação)
-- **Etapa atual:** E3 — Persistência, tema e restauração (concluída; aguardando aprovação)
+- **Fase atual:** 9 — Execução (em andamento; E1, E2, E3 e M1 aprovados; E4 e M2 pendentes)
+- **Etapa atual:** E3 — Persistência, tema e restauração (aprovada em 2026-12-06); E4 não iniciada
 - **Última atualização:** 2026-12-06
 
 ## Ideia (resumo)
@@ -156,7 +156,7 @@ Executada em 2026-12-06 na branch `etapa-02`, a partir de `main`; **M1 aprovado 
 
 ## Fase 9 — Etapa 3: persistência, tema e restauração
 
-Executada em 2026-12-06 na branch `etapa-03`, a partir de `main`; **aguardando aprovação**:
+Executada em 2026-12-06 na branch `etapa-03`, a partir de `main`; **aprovada pelo usuário em 2026-12-06**:
 
 - `src/persistence.js`: UMD-lite com `STATE_KEY`, `STATE_VERSION`, `loadState` e `saveState`;
   storage injetável; validação versionada; normalização de `theme`/`collapsed`; descarte de sessões
@@ -191,7 +191,7 @@ Executada em 2026-12-06 na branch `etapa-03`, a partir de `main`; **aguardando a
   externo.
 - Limitações: validação visual/restauração em navegador fica para o teste humano e o M2; múltiplas
   abas continuam fora do escopo; com `localStorage` indisponível o app opera em memória e avisa.
-- Aprovação: pendente.
+- Aprovação: humano (usuário), 2026-12-06; commit final `7ec3e24`.
 
 ## Pendências
 
@@ -214,8 +214,9 @@ Executada em 2026-12-06 na branch `etapa-03`, a partir de `main`; **aguardando a
 - [x] Push de `main` até `0357164` (E1, ajuste de Git e AGENTS.md) — usuário, 2026-12-06.
 - [x] Integrar a branch `etapa-02` em `main` (commit `99e3d9b`) — usuário, 2026-12-06.
 - [x] Executar a Etapa 3 (persistência, tema e restauração) na branch `etapa-03` — agente,
-      2026-12-06; aguardando aprovação.
-- [ ] Aprovar a Etapa 3, executar a E4 e o marco M2 (E1, E2, M1 e implementação da E3 concluídos).
+      2026-12-06.
+- [x] Aprovação da Etapa 3 pelo usuário — 2026-12-06; commit final `7ec3e24`.
+- [ ] Executar a Etapa 4 e o marco M2 (E1–E3 concluídas; autorização pendente).
 
 ## Validações
 
@@ -237,3 +238,4 @@ Executada em 2026-12-06 na branch `etapa-03`, a partir de `main`; **aguardando a
 | 9c   | Etapa 2: implementação de sessões, saída e cópia                 | agente       | 2026-12-06 |
 | 9d   | M1 — núcleo navegável (roteiro marco-01 aprovado)                | humano       | 2026-12-06 |
 | 9e   | Etapa 3: persistência, restauração e tema (implementação)        | agente       | 2026-12-06 |
+| 9f   | Etapa 3: persistência, restauração e tema (aprovada)             | humano       | 2026-12-06 |
