@@ -27,6 +27,7 @@ test('build gera os dois artefatos idênticos, sem recursos externos', async (t)
   assert.equal(downloadHtml, html);
   assert.match(html, /<html lang="pt-BR"/);
   assert.match(html, /id="empty-state"/);
+  assert.match(html, /Nenhuma sessão ainda\. Adicione a primeira acima\./);
   assert.match(html, /id="copy-button"[^>]*disabled/);
   assert.doesNotMatch(html, /<!--\s*build:|\/build:/i);
   assert.doesNotMatch(html, /<script\s[^>]*src=|href="styles\.css"/i);
@@ -45,6 +46,8 @@ test('build embute CSS e JS com hashes de CSP corretos', async (t) => {
 
   assert.equal(scripts.length, 1, 'deve haver exatamente um bloco de script inline');
   assert.equal(styles.length, 1, 'deve haver exatamente um bloco de estilo inline');
+  assert.equal((html.match(/<\/script>/gi) || []).length, 1, 'não deve haver </script> indevido');
+  assert.equal((html.match(/<\/style>/gi) || []).length, 1, 'não deve haver </style> indevido');
   assert.ok(cspMeta, 'meta de CSP deve existir');
 
   const csp = cspMeta[1];
@@ -57,9 +60,13 @@ test('build embute CSS e JS com hashes de CSP corretos', async (t) => {
   assert.ok(csp.includes(`style-src 'sha256-${styleHash}'`), 'hash do estilo deve conferir');
   assert.doesNotMatch(csp, /unsafe-inline/);
   assert.doesNotMatch(csp, /unsafe-eval/);
-  assert.match(scripts[0][1], /src\/domain\.js/);
-  assert.match(scripts[0][1], /src\/persistence\.js/);
-  assert.match(scripts[0][1], /src\/app\.js/);
+  const domainAt = scripts[0][1].indexOf('/* src/domain.js */');
+  const persistenceAt = scripts[0][1].indexOf('/* src/persistence.js */');
+  const appAt = scripts[0][1].indexOf('/* src/app.js */');
+
+  assert.ok(domainAt !== -1, 'domain.js deve estar inlinado');
+  assert.ok(persistenceAt > domainAt, 'persistence.js deve vir depois de domain.js');
+  assert.ok(appAt > persistenceAt, 'app.js deve vir depois de persistence.js');
 });
 
 test('build é determinístico', async (t) => {

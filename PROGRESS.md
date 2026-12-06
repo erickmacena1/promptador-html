@@ -5,8 +5,8 @@
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0)
-- **Fase atual:** 8 — Prompts de execução e revisão (concluída e aprovada; Fase 9 não iniciada)
-- **Etapa atual:** E1 — Domínio e build (próxima; não iniciada)
+- **Fase atual:** 9 — Execução (em andamento; E1 concluída e aprovada; E2 não iniciada)
+- **Etapa atual:** E2 — Sessões, saída e cópia (próxima; não iniciada)
 - **Última atualização:** 2026-12-06
 
 ## Ideia (resumo)
@@ -73,6 +73,35 @@ Executada em 2026-12-06, sem alterar código de aplicação, dependências ou ar
 - Verificação: `npm run ci` verde; nenhuma dependência de runtime ou de desenvolvimento adicionada; `dist/` não é fonte de verdade.
 - Aprovação: humano, 2026-12-06. A Fase 9 não foi iniciada a pedido do usuário.
 
+## Fase 9 — Etapa 1: domínio e build
+
+Executada em 2026-12-06 e **aprovada pelo usuário em 2026-12-06**:
+
+- `src/domain.js`: `slugify`, `isValidTitle`, `buildOutput`, `uniqueTitles`, `reorderById` e
+  `resolveTheme`, exportadas por UMD-lite (`module.exports` no Node e `PromptadorDomain` no
+  navegador). Funções puras, sem DOM, storage ou rede; entradas inesperadas são tratadas sem
+  exceção.
+- `tests/domain.test.js`: tabela obrigatória de `slugify`, entradas não string, `isValidTitle`,
+  todos os cenários de `buildOutput`, `uniqueTitles`, `reorderById` (início/meio/fim, índice
+  atual, id inexistente, clamp, array vazio, não mutação) e `resolveTheme`; inclui a exportação
+  no caminho de navegador.
+- `tests/security.test.js`: varredura estática de `index.html`, `styles.css` e `src/*.js` contra
+  sinks de HTML, `eval`/`new Function`, APIs de rede, URLs externas, atributos de evento inline e
+  `@import`/`url(http...)` em CSS.
+- `tests/build.test.js`: acrescentadas a ordem `domain → persistence → app`, a contagem de tags
+  de fechamento e a presença do texto aprovado do estado vazio.
+- `index.html`: estado vazio ajustado para "Nenhuma sessão ainda. Adicione a primeira acima.";
+  botão "Copiar resultado" permanece desabilitado; nenhuma UI de sessão adicionada.
+- Decisões de implementação: apenas o espaço literal vira `_` em `slugify` (tabs e quebras são
+  removidos); `reorderById` devolve cópia inalterada para id inexistente ou `targetIndex` não
+  finito e ignora entradas que não são objetos; `uniqueTitles` deduplica somente por
+  maiúsculas/minúsculas, mantendo a grafia aparada da primeira ocorrência.
+- Verificações: `npm run ci` verde (lint, Prettier, 27 testes, build); `dist/index.html` e
+  `dist/promptador.html` idênticos (SHA-256
+  `038e8d17d2cbe11ef10bc3b82db1057a4aa5c7e2a1f40185652eb7767fa69e79`), CSP com hashes
+  SHA-256, sem `unsafe-inline`/`unsafe-eval` e sem recursos externos.
+- Aprovação: humano (usuário), 2026-12-06.
+
 ## Pendências
 
 - [x] Aprovação da Fase 7 (setup local) e do D-017 — humano, 2026-12-06.
@@ -83,8 +112,10 @@ Executada em 2026-12-06, sem alterar código de aplicação, dependências ou ar
 - [ ] Definir a licença do repositório.
 - [x] Aprovação do usuário para iniciar a Fase 8 — 2026-12-06.
 - [x] Fase 8: prompts de execução por etapa e prompt de revisão — 2026-12-06; aprovada pelo usuário em 2026-12-06.
-- [ ] Iniciar a Fase 9 (E1) mediante nova autorização do usuário; o desenvolvimento não foi iniciado.
-- [ ] Fase 9: executar E1–E4 e os marcos M1/M2.
+- [x] Iniciar a Fase 9 (E1) — autorizada pelo usuário em 2026-12-06; E1 implementada.
+- [x] Aprovação da Etapa 1 pelo usuário — 2026-12-06.
+- [ ] Iniciar a Etapa 2 (E2) mediante autorização do usuário.
+- [ ] Fase 9: executar E2–E4 e os marcos M1/M2.
 
 ## Validações
 
@@ -101,3 +132,4 @@ Executada em 2026-12-06, sem alterar código de aplicação, dependências ou ar
 | 7b   | Publicação: push, workflow CI/Pages e deploy                     | agente       | 2026-12-06 |
 | 8    | Prompts de execução e revisão (propostos)                        | agente       | 2026-12-06 |
 | 8b   | Aprovação da Fase 8 (prompts de execução e revisão)              | humano       | 2026-12-06 |
+| 9    | Etapa 1: domínio, testes de segurança e build                    | humano       | 2026-12-06 |
