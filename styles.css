@@ -414,6 +414,8 @@ p {
   .session-header {
     gap: 0.35rem;
     padding: 0.5rem;
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
   }
 
   .drag-handle {
@@ -428,7 +430,9 @@ p {
   }
 
   .session-tag {
-    max-width: 8rem;
+    order: 5;
+    flex: 0 0 100%;
+    max-width: none;
   }
 }
 
