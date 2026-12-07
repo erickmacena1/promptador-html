@@ -6,13 +6,13 @@
 
 - **Porte:** Pequeno (aprovado na Fase 0).
 - **Fase atual:** 9 — Execução do ciclo de evolução (fases 0 a 8 concluídas; C-E1 pronta, aguardando execução).
-- **Etapa atual:** C-E1 — Responsividade mobile e reordenação por setas (aguardando sessão nova com `docs/prompts/etapa-05.md`).
-- **Próximo passo:** iniciar a Fase 9 com o prompt da etapa C-E1 em sessão nova, contexto limpo; após concluir, seguir C-E2 e C-E3.
+- **Etapa atual:** C-E1 — Responsividade mobile e reordenação por setas (prompt desta etapa: `docs/prompts/etapa-05.md`).
+- **Próximo passo:** iniciar a Fase 9 com o prompt `docs/prompts/etapa-05.md` em sessão nova, contexto limpo; após concluir, seguir C-E2 (`docs/prompts/etapa-06.md`) e C-E3 (`docs/prompts/etapa-07.md`).
 - **Atualizado em:** 2026-12-07.
 
 ## Pendências
 
-- [ ] Iniciar a Fase 9 com o prompt da etapa C-E1 em sessão nova.
+- [ ] Iniciar a Fase 9 com o prompt `docs/prompts/etapa-05.md` (C-E1) em sessão nova.
 - [ ] Executar a revisão independente após as etapas do ciclo.
 - [ ] Definir a licença do repositório.
 
