@@ -107,16 +107,16 @@
 
 ## 4. Estados e mensagens
 
-| Estado              | Comportamento / mensagem                                                                               |
-| ------------------- | ------------------------------------------------------------------------------------------------------ |
-| Sem sessões         | "Nenhuma sessão ainda. Adicione a primeira acima."                                                     |
-| Título inválido     | "Informe um título com pelo menos uma letra ou número." (barra) / etiqueta "título inválido" (edição)  |
-| Copiar sem conteúdo | Botão desabilitado; dica "Nada para copiar".                                                           |
-| Cópia com sucesso   | "Copiado!" por ~2 s.                                                                                   |
-| Cópia com erro      | "Não foi possível copiar. Tente novamente."                                                            |
-| Remoção             | Confirmação nativa do navegador.                                                                       |
-| Dados corrompidos   | Aviso discreto "Não foi possível restaurar os dados salvos. Começando um novo prompt." e estado vazio. |
-| Tema                | Claro/escuro, persistido; inicial segue `prefers-color-scheme`.                                        |
+| Estado | Comportamento / mensagem |
+| --- | --- |
+| Sem sessões | "Nenhuma sessão ainda. Adicione a primeira acima." |
+| Título inválido | "Informe um título com pelo menos uma letra ou número." (barra) / etiqueta "título inválido" (edição) |
+| Copiar sem conteúdo | Botão desabilitado; dica "Nada para copiar". |
+| Cópia com sucesso | "Copiado!" por ~2 s. |
+| Cópia com erro | "Não foi possível copiar. Tente novamente." |
+| Remoção | Confirmação nativa do navegador. |
+| Dados corrompidos | Aviso discreto "Não foi possível restaurar os dados salvos. Começando um novo prompt." e estado vazio. |
+| Tema | Claro/escuro, persistido; inicial segue `prefers-color-scheme`. |
 
 ## 5. Identidade visual
 

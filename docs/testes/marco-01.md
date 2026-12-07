@@ -40,29 +40,29 @@ Validar o núcleo utilizável do promptador: adicionar, editar, remover, colapsa
 
 ## 5. Passos
 
-| #   | Ação                                                    | Resultado esperado                                                                                                                                     | OK? | Observações |
-| --- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --- | ----------- |
-| 1   | Abrir o `dist/index.html`                               | Página carrega; estado vazio visível; botão "Copiar resultado" desabilitado; console sem erros; Network sem requisições externas                       | S   |             |
-| 2   | Adicionar T1 com conteúdo                               | Cartão criado; etiqueta `vaga_1`; foco vai para o conteúdo; "Vaga 1" aparece nas sugestões                                                             | S   |             |
-| 3   | Adicionar T2                                            | Segundo cartão; etiqueta `a_seguir`; ordem T1, T2                                                                                                      | S   |             |
-| 4   | Adicionar T3                                            | Etiqueta `acao_reacao`; conteúdo com duas linhas preservado                                                                                            | S   |             |
-| 5   | Adicionar T4                                            | Etiqueta `s_1_passo`; conteúdo aparece como texto; nenhum alerta é executado                                                                           | S   |             |
-| 6   | Adicionar T5                                            | Etiqueta `posvenda`; conteúdo pode exibir espaços nas bordas no editor                                                                                 | S   |             |
-| 7   | Tentar adicionar I1, I2 e I3                            | Nenhum cartão é criado; mensagem de título inválido; aplicação continua estável                                                                        | S   |             |
-| 8   | Adicionar T6 (título duplicado)                         | Permitido; dois cartões com etiqueta `vaga_1`                                                                                                          | S   |             |
-| 9   | Editar o título de T2 para `A seguir 2`                 | Etiqueta muda para `a_seguir_2`; a alteração é aceita                                                                                                  | S   |             |
-| 10  | Editar o título de T3 para `___` e sair do campo        | Mensagem de título inválido; ao sair, o último título válido é restaurado; etiqueta volta a `acao_reacao`                                              | S   |             |
-| 11  | Recolher T1 e expandir novamente                        | Conteúdo some/aparece; estado visual do cartão muda; dados permanecem na memória                                                                       | S   |             |
-| 12  | Remover T6 pela confirmação nativa                      | Cancelar mantém; confirmar remove; T1 e T2 continuam                                                                                                   | S   |             |
-| 13  | Clicar em "Copiar resultado"                            | Feedback "Copiado!" (ou erro claro se o clipboard estiver bloqueado); colar em um editor de texto simples                                              | S   |             |
-| 14  | Conferir a saída colada                                 | Blocos na ordem visual; T1–T5 presentes; exatamente uma linha em branco entre blocos; sem newline final; `<script>` literal; T5 sem espaços nas bordas | S   |             |
-| 15  | Adicionar uma sessão com conteúdo só de espaços/quebras | A sessão aparece na tela, mas não entra na saída copiada                                                                                               | S   |             |
-| 16  | Recolher T1 e copiar de novo                            | T1 continua na saída                                                                                                                                   | S   |             |
-| 17  | Remover todas as sessões                                | Estado vazio volta; "Copiar resultado" desabilitado                                                                                                    | S   |             |
-| 18  | Recarregar a página                                     | Estado vazio (limitação esperada do M1); não é falha deste marco                                                                                       | S   |             |
-| 19  | Segurança: conferir T4 e o console                      | Nenhum alerta; nenhuma requisição de rede; nenhum erro de CSP no console                                                                               | S   |             |
-| 20  | Teclado: percorrer controles com Tab/Shift+Tab          | Foco visível; botões acionáveis com Enter/Espaço; campos acessíveis; sem armadilha de foco                                                             | S   |             |
-| 21  | Visual: conferir em 1280×800 e 1920×1080                | Layout estável; cartões legíveis; etiqueta e botões visíveis; contraste adequado; sem rolagem horizontal                                               | S   |             |
+| # | Ação | Resultado esperado | OK? | Observações |
+| --- | --- | --- | --- | --- |
+| 1 | Abrir o `dist/index.html` | Página carrega; estado vazio visível; botão "Copiar resultado" desabilitado; console sem erros; Network sem requisições externas | S |  |
+| 2 | Adicionar T1 com conteúdo | Cartão criado; etiqueta `vaga_1`; foco vai para o conteúdo; "Vaga 1" aparece nas sugestões | S |  |
+| 3 | Adicionar T2 | Segundo cartão; etiqueta `a_seguir`; ordem T1, T2 | S |  |
+| 4 | Adicionar T3 | Etiqueta `acao_reacao`; conteúdo com duas linhas preservado | S |  |
+| 5 | Adicionar T4 | Etiqueta `s_1_passo`; conteúdo aparece como texto; nenhum alerta é executado | S |  |
+| 6 | Adicionar T5 | Etiqueta `posvenda`; conteúdo pode exibir espaços nas bordas no editor | S |  |
+| 7 | Tentar adicionar I1, I2 e I3 | Nenhum cartão é criado; mensagem de título inválido; aplicação continua estável | S |  |
+| 8 | Adicionar T6 (título duplicado) | Permitido; dois cartões com etiqueta `vaga_1` | S |  |
+| 9 | Editar o título de T2 para `A seguir 2` | Etiqueta muda para `a_seguir_2`; a alteração é aceita | S |  |
+| 10 | Editar o título de T3 para `___` e sair do campo | Mensagem de título inválido; ao sair, o último título válido é restaurado; etiqueta volta a `acao_reacao` | S |  |
+| 11 | Recolher T1 e expandir novamente | Conteúdo some/aparece; estado visual do cartão muda; dados permanecem na memória | S |  |
+| 12 | Remover T6 pela confirmação nativa | Cancelar mantém; confirmar remove; T1 e T2 continuam | S |  |
+| 13 | Clicar em "Copiar resultado" | Feedback "Copiado!" (ou erro claro se o clipboard estiver bloqueado); colar em um editor de texto simples | S |  |
+| 14 | Conferir a saída colada | Blocos na ordem visual; T1–T5 presentes; exatamente uma linha em branco entre blocos; sem newline final; `<script>` literal; T5 sem espaços nas bordas | S |  |
+| 15 | Adicionar uma sessão com conteúdo só de espaços/quebras | A sessão aparece na tela, mas não entra na saída copiada | S |  |
+| 16 | Recolher T1 e copiar de novo | T1 continua na saída | S |  |
+| 17 | Remover todas as sessões | Estado vazio volta; "Copiar resultado" desabilitado | S |  |
+| 18 | Recarregar a página | Estado vazio (limitação esperada do M1); não é falha deste marco | S |  |
+| 19 | Segurança: conferir T4 e o console | Nenhum alerta; nenhuma requisição de rede; nenhum erro de CSP no console | S |  |
+| 20 | Teclado: percorrer controles com Tab/Shift+Tab | Foco visível; botões acionáveis com Enter/Espaço; campos acessíveis; sem armadilha de foco | S |  |
+| 21 | Visual: conferir em 1280×800 e 1920×1080 | Layout estável; cartões legíveis; etiqueta e botões visíveis; contraste adequado; sem rolagem horizontal | S |  |
 
 ## 6. Saída esperada (T1–T5, antes de remover T6)
 
@@ -119,6 +119,4 @@ texto com espaços
 - [ ] Aprovado com ajustes (listar)
 - [ ] Reprovado (listar)
 
-**Validado por:** Erick
-**Data:** 06/12/2026
-**Observações:**
+**Validado por:** Erick **Data:** 06/12/2026 **Observações:**

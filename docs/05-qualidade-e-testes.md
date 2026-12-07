@@ -15,20 +15,20 @@
 
 ## 2. Quality gates globais
 
-| Gate                           | Ferramenta / comando                          | Onde roda             | Obrigatório                          |
-| ------------------------------ | --------------------------------------------- | --------------------- | ------------------------------------ |
-| Lint de JavaScript             | ESLint — `npm run lint`                       | local, pre-commit, CI | Sim                                  |
-| Formatação                     | Prettier — `npm run format:check`             | local, pre-commit, CI | Sim                                  |
-| Testes automatizados           | `node:test` — `npm test`                      | local, pre-commit, CI | Sim                                  |
-| Build do HTML único            | `npm run build`                               | CI                    | Sim                                  |
-| Verificação integrada          | `npm run ci` (lint + format + testes + build) | local, CI             | Sim                                  |
-| Dependências vulneráveis       | `npm audit --audit-level=high`                | CI                    | Sim                                  |
-| Segredos                       | gitleaks (GitHub Action)                      | CI                    | Sim                                  |
-| Atualização de dependências    | Dependabot (npm e GitHub Actions)             | GitHub                | Recomendado                          |
-| Publicação                     | GitHub Actions → GitHub Pages, após os gates  | `main`                | Sim (quando o Pages estiver ativo)   |
-| Checagem de tipos estática     | —                                             | —                     | **Não nesta versão** (ver §3)        |
-| Testes de UI/E2E automatizados | —                                             | —                     | **Não nesta versão** (ver §3)        |
-| Cobertura mínima obrigatória   | —                                             | —                     | **Não**; relatório opcional (ver §3) |
+| Gate | Ferramenta / comando | Onde roda | Obrigatório |
+| --- | --- | --- | --- |
+| Lint de JavaScript | ESLint — `npm run lint` | local, pre-commit, CI | Sim |
+| Formatação | Prettier — `npm run format:check` | local, pre-commit, CI | Sim |
+| Testes automatizados | `node:test` — `npm test` | local, pre-commit, CI | Sim |
+| Build do HTML único | `npm run build` | CI | Sim |
+| Verificação integrada | `npm run ci` (lint + format + testes + build) | local, CI | Sim |
+| Dependências vulneráveis | `npm audit --audit-level=high` | CI | Sim |
+| Segredos | gitleaks (GitHub Action) | CI | Sim |
+| Atualização de dependências | Dependabot (npm e GitHub Actions) | GitHub | Recomendado |
+| Publicação | GitHub Actions → GitHub Pages, após os gates | `main` | Sim (quando o Pages estiver ativo) |
+| Checagem de tipos estática | — | — | **Não nesta versão** (ver §3) |
+| Testes de UI/E2E automatizados | — | — | **Não nesta versão** (ver §3) |
+| Cobertura mínima obrigatória | — | — | **Não**; relatório opcional (ver §3) |
 
 Comandos previstos no `package.json`:
 
@@ -53,14 +53,14 @@ Comandos previstos no `package.json`:
 
 ## 3. O que fica conscientemente fora dos gates
 
-| Item                                      | Por que fica fora                                                                                                                                                              | Risco assumido / mitigação                                                                                                 |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| Checagem de tipos com TypeScript/`tsc`    | O projeto é JavaScript vanilla pequeno; o ADR-004 optou por JSDoc e testes. Adicionar `tsc` criaria uma etapa e uma dependência de desenvolvimento sem necessidade comprovada. | Erros de tipo podem escapar; mitigados por testes de domínio, JSDoc e revisão independente. Reavaliar se o código crescer. |
-| Testes de UI/E2E (Playwright etc.)        | Exigem navegador, dependência pesada e manutenção; o fluxo é pequeno e será coberto por roteiro humano.                                                                        | Regressões visuais/interação podem escapar; mitigadas por roteiro detalhado e revisão.                                     |
-| Cobertura mínima numérica                 | Uma métrica isolada não garante qualidade; o custo de configurar e manter `c8`/threshold não se justifica.                                                                     | Funções críticas têm casos tabelados obrigatórios (§5); `npm run test:coverage` fica disponível para inspeção.             |
-| Benchmark de performance                  | O critério é qualitativo (< 1 s e 50 sessões); verificação manual no marco.                                                                                                    | Regressão extrema seria percebida no roteiro.                                                                              |
-| Threat model formal                       | A superfície é uma página estática sem backend, sem rede e sem autenticação; um checklist dirigido é proporcional.                                                             | Ameaças principais cobertas em §6.                                                                                         |
-| Prompt dedicado de auditoria de segurança | Reservado a projetos grandes pela política do projeto; este é Pequeno.                                                                                                         | Checklist de segurança em cada marco + revisão independente.                                                               |
+| Item | Por que fica fora | Risco assumido / mitigação |
+| --- | --- | --- |
+| Checagem de tipos com TypeScript/`tsc` | O projeto é JavaScript vanilla pequeno; o ADR-004 optou por JSDoc e testes. Adicionar `tsc` criaria uma etapa e uma dependência de desenvolvimento sem necessidade comprovada. | Erros de tipo podem escapar; mitigados por testes de domínio, JSDoc e revisão independente. Reavaliar se o código crescer. |
+| Testes de UI/E2E (Playwright etc.) | Exigem navegador, dependência pesada e manutenção; o fluxo é pequeno e será coberto por roteiro humano. | Regressões visuais/interação podem escapar; mitigadas por roteiro detalhado e revisão. |
+| Cobertura mínima numérica | Uma métrica isolada não garante qualidade; o custo de configurar e manter `c8`/threshold não se justifica. | Funções críticas têm casos tabelados obrigatórios (§5); `npm run test:coverage` fica disponível para inspeção. |
+| Benchmark de performance | O critério é qualitativo (< 1 s e 50 sessões); verificação manual no marco. | Regressão extrema seria percebida no roteiro. |
+| Threat model formal | A superfície é uma página estática sem backend, sem rede e sem autenticação; um checklist dirigido é proporcional. | Ameaças principais cobertas em §6. |
+| Prompt dedicado de auditoria de segurança | Reservado a projetos grandes pela política do projeto; este é Pequeno. | Checklist de segurança em cada marco + revisão independente. |
 
 ## 4. Estratégia de testes (política do projeto)
 
@@ -116,19 +116,19 @@ Regras cobertas: NFD/acentos, minúsculas, remoção de não-ASCII/pontuação, 
 
 ### 5.3 `buildOutput` — casos obrigatórios
 
-| Cenário                                       | Resultado esperado                                            |
-| --------------------------------------------- | ------------------------------------------------------------- |
-| Nenhuma sessão                                | `""`                                                          |
-| Uma sessão com conteúdo                       | bloco `<tag>`, conteúdo e `</tag>`                            |
-| Duas ou mais sessões                          | blocos na ordem, separados por exatamente uma linha em branco |
-| Sessão com conteúdo vazio/só espaços          | omitida                                                       |
-| Sessão com título de slug vazio               | omitida (defensivo)                                           |
-| Conteúdo com espaços/quebras nas extremidades | aparado nas extremidades, quebras internas preservadas        |
-| Conteúdo com `<script>alert(1)</script>`      | copiado literalmente, sem escaping                            |
-| Títulos repetidos                             | tags repetidas, ambas presentes                               |
-| Sessão colapsada                              | incluída normalmente                                          |
-| Conteúdo com linhas em branco internas        | preservadas                                                   |
-| Saída final                                   | sem newline no fim                                            |
+| Cenário | Resultado esperado |
+| --- | --- |
+| Nenhuma sessão | `""` |
+| Uma sessão com conteúdo | bloco `<tag>`, conteúdo e `</tag>` |
+| Duas ou mais sessões | blocos na ordem, separados por exatamente uma linha em branco |
+| Sessão com conteúdo vazio/só espaços | omitida |
+| Sessão com título de slug vazio | omitida (defensivo) |
+| Conteúdo com espaços/quebras nas extremidades | aparado nas extremidades, quebras internas preservadas |
+| Conteúdo com `<script>alert(1)</script>` | copiado literalmente, sem escaping |
+| Títulos repetidos | tags repetidas, ambas presentes |
+| Sessão colapsada | incluída normalmente |
+| Conteúdo com linhas em branco internas | preservadas |
+| Saída final | sem newline no fim |
 
 ### 5.4 `uniqueTitles` e `reorderById`
 
@@ -180,15 +180,15 @@ Regras cobertas: NFD/acentos, minúsculas, remoção de não-ASCII/pontuação, 
 
 ### 6.1 Superfície e ameaças principais
 
-| Ameaça                   | Vetor                                                 | Mitigação                                                                                                                |
-| ------------------------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| XSS                      | Conteúdo/título malicioso renderizado como HTML       | `textContent`/`value` sempre; proibição de `innerHTML`; teste estático; CSP com hash                                     |
-| Exfiltração de dados     | Requisição de rede acidental ou dependência maliciosa | Sem rede, sem CDNs/webfonts, CSP `connect-src 'none'`, zero deps de runtime, teste estático                              |
-| Vazamento local          | `localStorage` legível por scripts da mesma origem    | Sem scripts de terceiros; dados não saem do navegador; usuário ciente de que o armazenamento é local e não criptografado |
-| Supply chain             | Dependência de desenvolvimento comprometida           | `package-lock.json`, `npm ci`, `npm audit`, Dependabot, revisão de novas deps                                            |
-| Segredo no repositório   | Commit acidental                                      | Sem segredos no projeto; `.gitignore`; gitleaks no CI                                                                    |
-| Clipboard                | Permissão negada ou API ausente                       | Fallback `textarea`/`execCommand`; feedback de erro; cópia só por gesto do usuário                                       |
-| Perda/corrupção de dados | JSON inválido, quota, limpeza do navegador            | Validação, estado vazio com aviso, falha de quota não bloqueante; documentar que não há exportação no MVP                |
+| Ameaça | Vetor | Mitigação |
+| --- | --- | --- |
+| XSS | Conteúdo/título malicioso renderizado como HTML | `textContent`/`value` sempre; proibição de `innerHTML`; teste estático; CSP com hash |
+| Exfiltração de dados | Requisição de rede acidental ou dependência maliciosa | Sem rede, sem CDNs/webfonts, CSP `connect-src 'none'`, zero deps de runtime, teste estático |
+| Vazamento local | `localStorage` legível por scripts da mesma origem | Sem scripts de terceiros; dados não saem do navegador; usuário ciente de que o armazenamento é local e não criptografado |
+| Supply chain | Dependência de desenvolvimento comprometida | `package-lock.json`, `npm ci`, `npm audit`, Dependabot, revisão de novas deps |
+| Segredo no repositório | Commit acidental | Sem segredos no projeto; `.gitignore`; gitleaks no CI |
+| Clipboard | Permissão negada ou API ausente | Fallback `textarea`/`execCommand`; feedback de erro; cópia só por gesto do usuário |
+| Perda/corrupção de dados | JSON inválido, quota, limpeza do navegador | Validação, estado vazio com aviso, falha de quota não bloqueante; documentar que não há exportação no MVP |
 
 Não há backend, autenticação, banco, upload, cookies, telemetria ou integrações externas. O risco residual concentra-se em XSS, engenharia social e perda local de dados.
 
@@ -326,17 +326,17 @@ O relatório final da etapa deve ser curto: resumo, requisitos cobertos, gates, 
 
 ## 10. Riscos de qualidade e mitigação
 
-| Risco                                              | Probabilidade | Impacto | Mitigação                                          |
-| -------------------------------------------------- | ------------- | ------- | -------------------------------------------------- |
-| Regressão de UI não capturada por testes unitários | Média         | Médio   | Roteiro humano detalhado + revisão independente    |
-| Bug de drag-and-drop                               | Média         | Médio   | Testes da função pura + roteiro manual             |
-| Clipboard bloqueado em `file://`                   | Média         | Baixo   | Fallback + teste nas duas origens                  |
-| CSP quebrar após mudança no build                  | Baixa         | Alto    | `build.test.js` recalcula e compara hashes         |
-| Corrupção/quota do `localStorage`                  | Baixa         | Médio   | Testes com storage falso + aviso na UI             |
-| Vulnerabilidade em devDependency                   | Baixa         | Médio   | `npm audit` + Dependabot                           |
-| Segredo commitado                                  | Baixa         | Alto    | gitleaks + `.gitignore` + repositório sem segredos |
-| Ausência de checagem de tipos                      | Média         | Baixo   | JSDoc, testes e revisão                            |
-| Pages indisponível no plano/repositório            | Baixa         | Médio   | Ativar na Fase 7; uso local continua               |
+| Risco | Probabilidade | Impacto | Mitigação |
+| --- | --- | --- | --- |
+| Regressão de UI não capturada por testes unitários | Média | Médio | Roteiro humano detalhado + revisão independente |
+| Bug de drag-and-drop | Média | Médio | Testes da função pura + roteiro manual |
+| Clipboard bloqueado em `file://` | Média | Baixo | Fallback + teste nas duas origens |
+| CSP quebrar após mudança no build | Baixa | Alto | `build.test.js` recalcula e compara hashes |
+| Corrupção/quota do `localStorage` | Baixa | Médio | Testes com storage falso + aviso na UI |
+| Vulnerabilidade em devDependency | Baixa | Médio | `npm audit` + Dependabot |
+| Segredo commitado | Baixa | Alto | gitleaks + `.gitignore` + repositório sem segredos |
+| Ausência de checagem de tipos | Média | Baixo | JSDoc, testes e revisão |
+| Pages indisponível no plano/repositório | Baixa | Médio | Ativar na Fase 7; uso local continua |
 
 ## 11. Achado da Fase 5 — slug com `_` nas extremidades (aprovado)
 

@@ -1,28 +1,19 @@
 # Promptador
 
-Página HTML única, offline e em português para compor prompts estruturados em **sessões**. Cada
-sessão tem título e conteúdo livre; o título vira uma tag HTML na saída (por exemplo, `Vaga 1` →
-`vaga_1`). A ordem dos cartões é a ordem usada ao copiar o resultado.
+Página HTML única, offline e em português para compor prompts estruturados em **sessões**. Cada sessão tem título e conteúdo livre; o título vira uma tag HTML na saída (por exemplo, `Vaga 1` → `vaga_1`). A ordem dos cartões é a ordem usada ao copiar o resultado.
 
-O MVP está implementado e o marco **M2** (MVP completo) foi aprovado em 2026-12-06, após o roteiro
-humano [`docs/testes/marco-02.md`](docs/testes/marco-02.md).
+O MVP está implementado e o marco **M2** (MVP completo) foi aprovado em 2026-12-06, após o roteiro humano [`docs/testes/marco-02.md`](docs/testes/marco-02.md).
 
 ## Como usar
 
-1. Abra `dist/index.html` diretamente no navegador (`file://`) ou acesse a versão publicada no
-   GitHub Pages.
-2. Digite um título na barra superior e clique em **Adicionar** (ou pressione Enter). O foco vai
-   para o conteúdo da nova sessão.
-3. Edite o título e o conteúdo livremente. A etiqueta à direita mostra a tag gerada; o autosave
-   grava as alterações no navegador.
-4. Para reordenar, arraste o cartão pelo handle `⠿` **com o mouse**. O indicador azul mostra onde a
-   sessão será solta. Toque e reordenação por teclado não fazem parte desta versão.
+1. Abra `dist/index.html` diretamente no navegador (`file://`) ou acesse a versão publicada no GitHub Pages.
+2. Digite um título na barra superior e clique em **Adicionar** (ou pressione Enter). O foco vai para o conteúdo da nova sessão.
+3. Edite o título e o conteúdo livremente. A etiqueta à direita mostra a tag gerada; o autosave grava as alterações no navegador.
+4. Para reordenar, arraste o cartão pelo handle `⠿` **com o mouse**. O indicador azul mostra onde a sessão será solta. Toque e reordenação por teclado não fazem parte desta versão.
 5. Use o chevron para colapsar ou expandir uma sessão e a lixeira para removê-la (com confirmação).
-6. Clique em **Copiar resultado** para copiar os blocos na ordem visual, ou use o botão de tema
-   para alternar entre claro e escuro.
+6. Clique em **Copiar resultado** para copiar os blocos na ordem visual, ou use o botão de tema para alternar entre claro e escuro.
 
-As sugestões de título vêm dos títulos já usados, sem diferenciar maiúsculas de minúsculas e na
-ordem de primeira aparição. Títulos repetidos são permitidos.
+As sugestões de título vêm dos títulos já usados, sem diferenciar maiúsculas de minúsculas e na ordem de primeira aparição. Títulos repetidos são permitidos.
 
 ## Requisitos
 
@@ -52,12 +43,9 @@ npm run ci
 npm run build
 ```
 
-Abra `dist/index.html` diretamente no navegador (`file://`). O arquivo `dist/promptador.html` é
-idêntico e serve para download. Para desenvolver o shell, também é possível abrir `index.html`
-na raiz; ele carrega `styles.css` e os scripts de `src/` separadamente.
+Abra `dist/index.html` diretamente no navegador (`file://`). O arquivo `dist/promptador.html` é idêntico e serve para download. Para desenvolver o shell, também é possível abrir `index.html` na raiz; ele carrega `styles.css` e os scripts de `src/` separadamente.
 
-O build embute CSS e JavaScript em um único HTML, calcula os hashes SHA-256 e injeta uma CSP
-restritiva sem `unsafe-inline`. `dist/` é ignorado pelo Git; não edite os artefatos à mão.
+O build embute CSS e JavaScript em um único HTML, calcula os hashes SHA-256 e injeta uma CSP restritiva sem `unsafe-inline`. `dist/` é ignorado pelo Git; não edite os artefatos à mão.
 
 ## Estrutura
 
@@ -79,24 +67,18 @@ AGENTS.md                  regras para agentes que trabalharem neste repositóri
 ## Dados e segurança
 
 - O app não usa backend, telemetria, CDNs, fontes externas ou requisições de rede.
-- Sessões (título, conteúdo e ordem), colapso e tema são salvos automaticamente no `localStorage`,
-  na chave `promptador-html:state:v1`; ao abrir, o estado é restaurado.
-- O tema inicial segue a preferência do sistema; a alternância manual prevalece nas próximas
-  aberturas.
-- Dados corrompidos ou parcialmente inválidos são descartados com aviso; falhas de leitura/gravação
-  não bloqueiam a edição, mas as alterações podem não ser persistidas.
+- Sessões (título, conteúdo e ordem), colapso e tema são salvos automaticamente no `localStorage`, na chave `promptador-html:state:v1`; ao abrir, o estado é restaurado.
+- O tema inicial segue a preferência do sistema; a alternância manual prevalece nas próximas aberturas.
+- Dados corrompidos ou parcialmente inválidos são descartados com aviso; falhas de leitura/gravação não bloqueiam a edição, mas as alterações podem não ser persistidas.
 - Conteúdo digitado é renderizado como texto; o app não usa `innerHTML` para conteúdo do usuário.
 - `localStorage` é isolado por origem: dados de `file://` e do GitHub Pages são independentes.
 - A publicação no GitHub Pages usa HTTPS, o que favorece a Clipboard API.
 
 ## Acessibilidade
 
-- Campos têm `label` associado (visível ou oculto para leitores de tela); botões de ícone têm
-  `aria-label`; o colapso expõe `aria-expanded` e o toast usa região `aria-live`.
-- A navegação por teclado cobre adicionar, editar, colapsar, remover, copiar e alternar o tema,
-  com foco visível nos dois temas.
-- A reordenação é uma operação por mouse nesta versão, pelo handle do cartão. Não há alternativa
-  por teclado nem por toque no MVP.
+- Campos têm `label` associado (visível ou oculto para leitores de tela); botões de ícone têm `aria-label`; o colapso expõe `aria-expanded` e o toast usa região `aria-live`.
+- A navegação por teclado cobre adicionar, editar, colapsar, remover, copiar e alternar o tema, com foco visível nos dois temas.
+- A reordenação é uma operação por mouse nesta versão, pelo handle do cartão. Não há alternativa por teclado nem por toque no MVP.
 
 ## Limitações do MVP
 
@@ -109,12 +91,9 @@ AGENTS.md                  regras para agentes que trabalharem neste repositóri
 
 ## CI e GitHub Pages
 
-O workflow `.github/workflows/ci.yml` executa lint, formatação, testes, build, `npm audit` e
-gitleaks. Em pushes para `main`, após os gates, o `dist/` é publicado no GitHub Pages.
+O workflow `.github/workflows/ci.yml` executa lint, formatação, testes, build, `npm audit` e gitleaks. Em pushes para `main`, após os gates, o `dist/` é publicado no GitHub Pages.
 
-A publicação está ativa em <https://erickmacena1.github.io/promptador-html/>. Cada push para
-`main`, após os gates, atualiza o Pages. O app também pode ser testado localmente via `file://`.
-Alterações locais só chegam ao Pages após integração e push autorizados.
+A publicação está ativa em <https://erickmacena1.github.io/promptador-html/>. Cada push para `main`, após os gates, atualiza o Pages. O app também pode ser testado localmente via `file://`. Alterações locais só chegam ao Pages após integração e push autorizados.
 
 ## Documentação
 
@@ -129,5 +108,4 @@ Alterações locais só chegam ao Pages após integração e push autorizados.
 
 ## Licença
 
-A licença do repositório ainda não foi definida pelo autor. Até a definição, o código não deve ser
-considerado licenciado para reutilização por terceiros.
+A licença do repositório ainda não foi definida pelo autor. Até a definição, o código não deve ser considerado licenciado para reutilização por terceiros.

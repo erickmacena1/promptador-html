@@ -7,18 +7,18 @@
 
 ## 1. Stack recomendada
 
-| Área                    | Escolha                                                                                        |
-| ----------------------- | ---------------------------------------------------------------------------------------------- |
-| Linguagem               | HTML5, CSS3 e JavaScript ES2022 (vanilla)                                                      |
-| UI                      | DOM nativo + variáveis CSS; sem framework                                                      |
-| Persistência            | `localStorage` com JSON versionado                                                             |
-| Build e distribuição    | Node.js 22 + `scripts/build.mjs` sem dependências → `dist/index.html` e `dist/promptador.html` |
-| Testes                  | `node:test` + `node:assert` (testes unitários do domínio)                                      |
-| Lint e formatação       | ESLint (flat config) + Prettier                                                                |
-| Gerenciador de pacotes  | npm                                                                                            |
-| CI/CD                   | GitHub Actions: gates em PRs/push e deploy do `dist/` no GitHub Pages a partir de `main`       |
-| Ícones e fontes         | SVG inline e fontes do sistema                                                                 |
-| Dependências em runtime | **nenhuma**                                                                                    |
+| Área | Escolha |
+| --- | --- |
+| Linguagem | HTML5, CSS3 e JavaScript ES2022 (vanilla) |
+| UI | DOM nativo + variáveis CSS; sem framework |
+| Persistência | `localStorage` com JSON versionado |
+| Build e distribuição | Node.js 22 + `scripts/build.mjs` sem dependências → `dist/index.html` e `dist/promptador.html` |
+| Testes | `node:test` + `node:assert` (testes unitários do domínio) |
+| Lint e formatação | ESLint (flat config) + Prettier |
+| Gerenciador de pacotes | npm |
+| CI/CD | GitHub Actions: gates em PRs/push e deploy do `dist/` no GitHub Pages a partir de `main` |
+| Ícones e fontes | SVG inline e fontes do sistema |
+| Dependências em runtime | **nenhuma** |
 
 Ambiente verificado: Node `v22.23.5`, npm `10.9.9`, git `2.53.0`.
 
@@ -64,47 +64,47 @@ Legenda: custo = esforço de implementação/manutenção; curva = aprendizado; 
 
 ### 3.1 Base da aplicação
 
-| Opção                      | Custo | Curva | Lock-in | Agentes | Avaliação                                                                       |
-| -------------------------- | ----- | ----- | ------- | ------- | ------------------------------------------------------------------------------- |
-| **Vanilla JS (escolhida)** | Baixo | Baixa | Nenhum  | Alta    | Suficiente para uma tela e estado simples; zero deps; abre por `file://`        |
-| React + Vite               | Médio | Média | Médio   | Alta    | Componentização e ecossistema, mas build e dependências desnecessários          |
-| Vue + Vite                 | Médio | Baixa | Médio   | Alta    | Similar ao React; ainda pesado para o escopo                                    |
-| Svelte + Vite              | Médio | Média | Médio   | Média   | Ótimo runtime, porém exige compilador e build                                   |
-| Alpine.js                  | Baixo | Baixa | Baixo   | Média   | Declarativo e leve, mas é dependência em runtime e não resolve DnD/persistência |
+| Opção | Custo | Curva | Lock-in | Agentes | Avaliação |
+| --- | --- | --- | --- | --- | --- |
+| **Vanilla JS (escolhida)** | Baixo | Baixa | Nenhum | Alta | Suficiente para uma tela e estado simples; zero deps; abre por `file://` |
+| React + Vite | Médio | Média | Médio | Alta | Componentização e ecossistema, mas build e dependências desnecessários |
+| Vue + Vite | Médio | Baixa | Médio | Alta | Similar ao React; ainda pesado para o escopo |
+| Svelte + Vite | Médio | Média | Médio | Média | Ótimo runtime, porém exige compilador e build |
+| Alpine.js | Baixo | Baixa | Baixo | Média | Declarativo e leve, mas é dependência em runtime e não resolve DnD/persistência |
 
 **Decisão:** vanilla JS. Ver `adr/001-vanilla-html-css-js.md`.
 
 ### 3.2 Empacotamento e distribuição
 
-| Opção                                             | Custo       | Curva | Lock-in | Agentes | Avaliação                                                      |
-| ------------------------------------------------- | ----------- | ----- | ------- | ------- | -------------------------------------------------------------- |
-| **Fontes separadas + build zero-dep (escolhida)** | Baixo       | Baixa | Nenhum  | Alta    | Testável e com HTML único para distribuir; build de ~30 linhas |
-| Pasta sem build                                   | Muito baixo | Baixa | Nenhum  | Alta    | Mais simples, mas distribui vários arquivos                    |
-| HTML único inline desde o início                  | Baixo       | Baixa | Nenhum  | Média   | Difícil testar funções isoladas                                |
-| Vite/esbuild                                      | Médio       | Média | Baixo   | Alta    | Robusto, mas configuração e dependências acima do necessário   |
+| Opção | Custo | Curva | Lock-in | Agentes | Avaliação |
+| --- | --- | --- | --- | --- | --- |
+| **Fontes separadas + build zero-dep (escolhida)** | Baixo | Baixa | Nenhum | Alta | Testável e com HTML único para distribuir; build de ~30 linhas |
+| Pasta sem build | Muito baixo | Baixa | Nenhum | Alta | Mais simples, mas distribui vários arquivos |
+| HTML único inline desde o início | Baixo | Baixa | Nenhum | Média | Difícil testar funções isoladas |
+| Vite/esbuild | Médio | Média | Baixo | Alta | Robusto, mas configuração e dependências acima do necessário |
 
 **Decisão:** fontes separadas + build sem dependências. Ver `adr/002-build-html-unico.md`.
 
 ### 3.3 Persistência
 
-| Opção                                 | Custo | Curva | Lock-in | Agentes | Avaliação                                                        |
-| ------------------------------------- | ----- | ----- | ------- | ------- | ---------------------------------------------------------------- |
-| **`localStorage` + JSON (escolhida)** | Baixo | Baixa | Nenhum  | Alta    | Simples, síncrono e suficiente para um prompt de tamanho pessoal |
-| IndexedDB                             | Médio | Média | Nenhum  | Média   | Suporta mais dados, mas adiciona assincronismo e código          |
-| File System Access API                | Médio | Média | Baixo   | Baixa   | Permissões e suporte irregular; desnecessário                    |
-| Backend/banco                         | Alto  | Alta  | Alto    | Média   | Contraria o requisito de offline e o não escopo                  |
+| Opção | Custo | Curva | Lock-in | Agentes | Avaliação |
+| --- | --- | --- | --- | --- | --- |
+| **`localStorage` + JSON (escolhida)** | Baixo | Baixa | Nenhum | Alta | Simples, síncrono e suficiente para um prompt de tamanho pessoal |
+| IndexedDB | Médio | Média | Nenhum | Média | Suporta mais dados, mas adiciona assincronismo e código |
+| File System Access API | Médio | Média | Baixo | Baixa | Permissões e suporte irregular; desnecessário |
+| Backend/banco | Alto | Alta | Alto | Média | Contraria o requisito de offline e o não escopo |
 
 **Decisão:** `localStorage`. Ver `adr/003-persistencia-localstorage.md`.
 
 ### 3.4 Ferramentas de desenvolvimento
 
-| Opção                                               | Custo | Curva | Lock-in | Agentes | Avaliação                                                          |
-| --------------------------------------------------- | ----- | ----- | ------- | ------- | ------------------------------------------------------------------ |
-| **npm + ESLint + Prettier + node:test (escolhida)** | Baixo | Baixa | Baixo   | Alta    | Padrão, sem runtime, cobre JS/HTML/CSS/MD e testes sem dependência |
-| Biome                                               | Baixo | Baixa | Baixo   | Média   | Uma ferramenta só, mas suporte a HTML/CSS menos maduro             |
-| Vitest/Jest                                         | Médio | Média | Baixo   | Alta    | DX melhor para DOM, porém dependência extra para funções puras     |
-| TypeScript                                          | Médio | Média | Baixo   | Alta    | Tipagem forte, mas exige etapa de compilação/checagem              |
-| pnpm/bun                                            | Baixo | Baixa | Baixo   | Média   | Mais rápidos, mas npm já disponível e suficiente                   |
+| Opção | Custo | Curva | Lock-in | Agentes | Avaliação |
+| --- | --- | --- | --- | --- | --- |
+| **npm + ESLint + Prettier + node:test (escolhida)** | Baixo | Baixa | Baixo | Alta | Padrão, sem runtime, cobre JS/HTML/CSS/MD e testes sem dependência |
+| Biome | Baixo | Baixa | Baixo | Média | Uma ferramenta só, mas suporte a HTML/CSS menos maduro |
+| Vitest/Jest | Médio | Média | Baixo | Alta | DX melhor para DOM, porém dependência extra para funções puras |
+| TypeScript | Médio | Média | Baixo | Alta | Tipagem forte, mas exige etapa de compilação/checagem |
+| pnpm/bun | Baixo | Baixa | Baixo | Média | Mais rápidos, mas npm já disponível e suficiente |
 
 **Decisão:** npm, ESLint + Prettier e `node:test`; JavaScript com JSDoc, sem TypeScript nesta versão. Ver `adr/004-ferramentas-dev.md`.
 
@@ -117,22 +117,22 @@ Legenda: custo = esforço de implementação/manutenção; curva = aprendizado; 
 
 ### 3.6 APIs do navegador
 
-| API                                          | Uso                    | Observação                                                           |
-| -------------------------------------------- | ---------------------- | -------------------------------------------------------------------- |
-| `localStorage`                               | Persistência do estado | Limite ~5 MB; pode ser limpo pelo usuário                            |
-| Clipboard API + fallback                     | Copiar a saída         | `file://` e permissões variam; fallback com `textarea`/`execCommand` |
-| HTML5 Drag and Drop                          | Reordenar cartões      | Mouse; toque fora do escopo                                          |
-| `matchMedia('(prefers-color-scheme: dark)')` | Tema inicial           | Preferência persistida prevalece                                     |
-| `crypto.randomUUID()`                        | IDs de sessão          | Fallback para timestamp + aleatório                                  |
+| API | Uso | Observação |
+| --- | --- | --- |
+| `localStorage` | Persistência do estado | Limite ~5 MB; pode ser limpo pelo usuário |
+| Clipboard API + fallback | Copiar a saída | `file://` e permissões variam; fallback com `textarea`/`execCommand` |
+| HTML5 Drag and Drop | Reordenar cartões | Mouse; toque fora do escopo |
+| `matchMedia('(prefers-color-scheme: dark)')` | Tema inicial | Preferência persistida prevalece |
+| `crypto.randomUUID()` | IDs de sessão | Fallback para timestamp + aleatório |
 
 ### 3.7 Publicação
 
-| Opção                                    | Custo       | Curva | Lock-in | Agentes | Avaliação                                                                       |
-| ---------------------------------------- | ----------- | ----- | ------- | ------- | ------------------------------------------------------------------------------- |
-| **GitHub Pages via Actions (escolhida)** | Baixo       | Baixa | Baixo   | Alta    | Publica o `dist/` após os gates; HTTPS melhora o clipboard; exige Pages ativado |
-| Pages servindo a raiz do repositório     | Muito baixo | Baixa | Baixo   | Alta    | Sem workflow, mas publica fontes e não o artefato único                         |
-| Netlify/Vercel                           | Baixo       | Baixa | Médio   | Alta    | Ótimos, porém mais um serviço externo sem necessidade                           |
-| Somente local/futuro                     | Nenhum      | Baixa | Nenhum  | Alta    | Adia a publicação; não atende ao desejo atual                                   |
+| Opção | Custo | Curva | Lock-in | Agentes | Avaliação |
+| --- | --- | --- | --- | --- | --- |
+| **GitHub Pages via Actions (escolhida)** | Baixo | Baixa | Baixo | Alta | Publica o `dist/` após os gates; HTTPS melhora o clipboard; exige Pages ativado |
+| Pages servindo a raiz do repositório | Muito baixo | Baixa | Baixo | Alta | Sem workflow, mas publica fontes e não o artefato único |
+| Netlify/Vercel | Baixo | Baixa | Médio | Alta | Ótimos, porém mais um serviço externo sem necessidade |
+| Somente local/futuro | Nenhum | Baixa | Nenhum | Alta | Adia a publicação; não atende ao desejo atual |
 
 **Decisão:** GitHub Pages via GitHub Actions. Ver `adr/005-github-pages.md`.
 

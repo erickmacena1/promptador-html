@@ -1,8 +1,6 @@
 # Ideias podadas e adiadas — promptador-html
 
-Arquivo de consulta; consultar apenas quando o usuário pedir. Não ler na abertura da sessão e não
-repetir estes itens no `PROGRESS.md` nem na especificação. Registro sem desenvolvimento,
-detalhamento ou proposta de solução.
+Arquivo de consulta; consultar apenas quando o usuário pedir. Não ler na abertura da sessão e não repetir estes itens no `PROGRESS.md` nem na especificação. Registro sem desenvolvimento, detalhamento ou proposta de solução.
 
 - **Atualizado em:** 2026-12-07
 - **Datas de origem:** fases e etapas do plano, todas em 2026-12-06.

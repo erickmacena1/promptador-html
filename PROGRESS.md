@@ -1,23 +1,18 @@
 # PROGRESS — promptador-html
 
-> Estado atual e ponteiros. Substituir o conteúdo a cada atualização; o histórico cronológico fica
-> em `docs/historico.md`.
+> Estado atual e ponteiros. Substituir o conteúdo a cada atualização; o histórico cronológico fica em `docs/historico.md`.
 
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0).
-- **Fase atual:** 9 — Execução (E1–E4 concluídas; M1 e M2 aprovados; MVP integrado em `main` e
-  publicado no GitHub Pages).
-- **Etapa atual:** Etapa 4 — Reordenação, acessibilidade e acabamento (concluída; M2 aprovado em
-  2026-12-06).
-- **Próximo passo:** revisão independente após o M2, em contexto limpo, conforme
-  `docs/prompts/revisao.md`; depois, decisão do usuário sobre os achados.
+- **Fase atual:** 9 — Execução (E1–E4 concluídas; M1 e M2 aprovados; MVP integrado em `main` e publicado no GitHub Pages).
+- **Etapa atual:** Etapa 4 — Reordenação, acessibilidade e acabamento (concluída; M2 aprovado em 2026-12-06).
+- **Próximo passo:** revisão independente após o M2, em contexto limpo, conforme `docs/prompts/revisao.md`; depois, decisão do usuário sobre os achados.
 - **Atualizado em:** 2026-12-07.
 
 ## Pendências
 
-- [ ] Executar a revisão independente após o M2 e decidir sobre os achados; correções só com
-      aprovação do usuário.
+- [ ] Executar a revisão independente após o M2 e decidir sobre os achados; correções só com aprovação do usuário.
 - [ ] Definir a licença do repositório.
 
 ## Decisões

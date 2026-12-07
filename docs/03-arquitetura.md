@@ -35,16 +35,16 @@ Aplicação web estática de página única, executada localmente no navegador, 
 
 ## 2. Componentes
 
-| Componente        | Responsabilidade                                                                                                              | Requisitos           |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| UI / renderização | Cabeçalho, barra de adição, cartões, estados vazios, feedback; atualizações pontuais sem re-render global durante a digitação | RF-01…RF-15, RNF-09  |
-| Store             | Estado único em memória (`sessions`, `theme`); operações de adicionar, remover, reordenar, editar e colapsar                  | RF-01…RF-14          |
-| Domínio           | Funções puras: `slugify`, `buildOutput`, `uniqueTitles`, validação, reordenação                                               | RF-08…RF-11, RNF-05  |
-| Persistência      | Serializar/desserializar JSON versionado no `localStorage`, autosave com debounce, tolerância a corrupção e quota             | RF-12, RF-14, RNF-08 |
-| Clipboard         | Copiar a saída com Clipboard API e fallback por `textarea`/`execCommand`; reportar sucesso/erro                               | RF-07, RF-15, RNF-01 |
-| Tema              | Resolver tema inicial, aplicar variáveis CSS e persistir a escolha                                                            | RF-12, RF-13, RF-14  |
-| Drag-and-drop     | Reordenar cartões pelo handle, com indicador de destino e persistência da ordem                                               | RF-05, RF-12         |
-| Feedback          | Mensagens de cópia, título inválido, dados corrompidos e falha de persistência                                                | RF-15, RNF-08        |
+| Componente | Responsabilidade | Requisitos |
+| --- | --- | --- |
+| UI / renderização | Cabeçalho, barra de adição, cartões, estados vazios, feedback; atualizações pontuais sem re-render global durante a digitação | RF-01…RF-15, RNF-09 |
+| Store | Estado único em memória (`sessions`, `theme`); operações de adicionar, remover, reordenar, editar e colapsar | RF-01…RF-14 |
+| Domínio | Funções puras: `slugify`, `buildOutput`, `uniqueTitles`, validação, reordenação | RF-08…RF-11, RNF-05 |
+| Persistência | Serializar/desserializar JSON versionado no `localStorage`, autosave com debounce, tolerância a corrupção e quota | RF-12, RF-14, RNF-08 |
+| Clipboard | Copiar a saída com Clipboard API e fallback por `textarea`/`execCommand`; reportar sucesso/erro | RF-07, RF-15, RNF-01 |
+| Tema | Resolver tema inicial, aplicar variáveis CSS e persistir a escolha | RF-12, RF-13, RF-14 |
+| Drag-and-drop | Reordenar cartões pelo handle, com indicador de destino e persistência da ordem | RF-05, RF-12 |
+| Feedback | Mensagens de cópia, título inválido, dados corrompidos e falha de persistência | RF-15, RNF-08 |
 
 Integrações externas: **nenhuma**. Recursos (CSS, JS, ícones) são locais; sem fontes, CDNs ou chamadas de rede.
 
@@ -140,17 +140,17 @@ Conteúdo da próxima sessão...
 
 ## 5. Fluxos de dados
 
-| Fluxo             | Sequência                                                                                                         |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Inicialização     | Ler tema persistido (ou `prefers-color-scheme`) → carregar e validar estado → renderizar → ligar eventos          |
-| Adicionar         | Validar título → criar sessão com `id` → anexar ao fim → autosave → renderizar cartão → focar conteúdo            |
-| Editar título     | Atualizar prévia da tag → se válido, atualizar store e autosave; ao sair inválido, restaurar último título válido |
-| Editar conteúdo   | Atualizar store → autosave com debounce; sem re-render global                                                     |
-| Colapsar/expandir | Alternar `collapsed` → autosave → atualizar classe do cartão                                                      |
-| Reordenar         | `dragstart` guarda o `id` → `dragover` calcula índice → `drop` chama `reorderById` → autosave → reordenar DOM     |
-| Remover           | Confirmação → filtrar sessão → autosave → renderizar                                                              |
-| Copiar            | `buildOutput` → Clipboard API ou fallback → feedback "Copiado!" ou erro                                           |
-| Tema              | Alternar `theme` → aplicar atributo/variáveis → autosave                                                          |
+| Fluxo | Sequência |
+| --- | --- |
+| Inicialização | Ler tema persistido (ou `prefers-color-scheme`) → carregar e validar estado → renderizar → ligar eventos |
+| Adicionar | Validar título → criar sessão com `id` → anexar ao fim → autosave → renderizar cartão → focar conteúdo |
+| Editar título | Atualizar prévia da tag → se válido, atualizar store e autosave; ao sair inválido, restaurar último título válido |
+| Editar conteúdo | Atualizar store → autosave com debounce; sem re-render global |
+| Colapsar/expandir | Alternar `collapsed` → autosave → atualizar classe do cartão |
+| Reordenar | `dragstart` guarda o `id` → `dragover` calcula índice → `drop` chama `reorderById` → autosave → reordenar DOM |
+| Remover | Confirmação → filtrar sessão → autosave → renderizar |
+| Copiar | `buildOutput` → Clipboard API ou fallback → feedback "Copiado!" ou erro |
+| Tema | Alternar `theme` → aplicar atributo/variáveis → autosave |
 
 Autosave com debounce curto (sugestão: 300 ms) para não gravar a cada tecla. O estado em memória permanece a fonte da verdade; falha de persistência não bloqueia a edição, apenas avisa.
 

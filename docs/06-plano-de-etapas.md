@@ -17,13 +17,13 @@
 
 ## 2. Visão geral
 
-| Etapa | Nome                     | Entrega principal                                            | Marco                     |
-| ----- | ------------------------ | ------------------------------------------------------------ | ------------------------- |
-| 0     | Preparação (Fase 7)      | Repositório, tooling, CI, esqueleto e Pages                  | Validação da Fase 7       |
-| 1     | Domínio e build          | Funções puras, testes, build com CSP                         | —                         |
-| 2     | Sessões, saída e cópia   | App utilizável em memória, sem persistência/tema/reordenação | **M1 — Núcleo navegável** |
-| 3     | Persistência e tema      | Autosave, restauração, tema e resiliência                    | —                         |
-| 4     | Reordenação e acabamento | Drag-and-drop, acessibilidade, polimento e Pages             | **M2 — MVP completo**     |
+| Etapa | Nome | Entrega principal | Marco |
+| --- | --- | --- | --- |
+| 0 | Preparação (Fase 7) | Repositório, tooling, CI, esqueleto e Pages | Validação da Fase 7 |
+| 1 | Domínio e build | Funções puras, testes, build com CSP | — |
+| 2 | Sessões, saída e cópia | App utilizável em memória, sem persistência/tema/reordenação | **M1 — Núcleo navegável** |
+| 3 | Persistência e tema | Autosave, restauração, tema e resiliência | — |
+| 4 | Reordenação e acabamento | Drag-and-drop, acessibilidade, polimento e Pages | **M2 — MVP completo** |
 
 Fluxo: `E0 → E1 → E2 → M1 → E3 → E4 → M2 → revisão/retrospectiva`.
 
@@ -214,16 +214,16 @@ Após M1 e M2, executar `docs/prompts/revisao.md` em contexto limpo (Fase 8). O 
 
 ## 6. Dependências, riscos e mitigação
 
-| Item                       | Dependência/risco                                                | Mitigação                                                                                                                                             |
-| -------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Item | Dependência/risco | Mitigação |
+| --- | --- | --- |
 | Repositório remoto e Pages | Depende de o usuário criar/pushar o repositório e ativar o Pages | E0 prepara o workflow; ativação e primeiro deploy na Fase 7; M2 pode validar localmente e registrar o Pages como pendência se ainda não estiver ativo |
-| DnD                        | Complexidade de UI sem teste automatizado                        | Testar `reorderById` em E1; roteiro detalhado em M2; manter o handle e o indicador simples                                                            |
-| CSP com hashes             | Build pode divergir do conteúdo inline                           | `build.test.js` recalcula os hashes e falha se não conferirem                                                                                         |
-| Clipboard                  | Bloqueio em `file://` ou permissões                              | Fallback + mensagem de erro; testar nas duas origens                                                                                                  |
-| Persistência               | Corrupção/quota/`SecurityError`                                  | Testes com storage falso + aviso na UI                                                                                                                |
-| Escopo                     | Extras puxarem o MVP                                             | Lista de fora de escopo da especificação; revisão a cada etapa                                                                                        |
-| Sem E2E/typecheck          | Regressões de UI/tipo                                            | Roteiros humanos, revisão independente e testes de domínio                                                                                            |
-| Fluxo de aprovação         | Etapas param para aprovação                                      | Cada prompt termina com relatório e pedido de aprovação; marcos com roteiro humano                                                                    |
+| DnD | Complexidade de UI sem teste automatizado | Testar `reorderById` em E1; roteiro detalhado em M2; manter o handle e o indicador simples |
+| CSP com hashes | Build pode divergir do conteúdo inline | `build.test.js` recalcula os hashes e falha se não conferirem |
+| Clipboard | Bloqueio em `file://` ou permissões | Fallback + mensagem de erro; testar nas duas origens |
+| Persistência | Corrupção/quota/`SecurityError` | Testes com storage falso + aviso na UI |
+| Escopo | Extras puxarem o MVP | Lista de fora de escopo da especificação; revisão a cada etapa |
+| Sem E2E/typecheck | Regressões de UI/tipo | Roteiros humanos, revisão independente e testes de domínio |
+| Fluxo de aprovação | Etapas param para aprovação | Cada prompt termina com relatório e pedido de aprovação; marcos com roteiro humano |
 
 ## 7. Condições de parada
 

@@ -28,36 +28,36 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 
 ## 5. Requisitos funcionais
 
-| ID    | Requisito                                                                                                                                                                                                                                                                                                                                                                    |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RF-01 | Adicionar sessão exigindo título não vazio; o campo de título oferece sugestões dos títulos já usados no prompt atual.                                                                                                                                                                                                                                                       |
-| RF-02 | Editar o título de uma sessão existente; a tag correspondente é recalculada.                                                                                                                                                                                                                                                                                                 |
-| RF-03 | Editar o conteúdo da sessão em texto livre multilinha.                                                                                                                                                                                                                                                                                                                       |
-| RF-04 | Remover sessão.                                                                                                                                                                                                                                                                                                                                                              |
-| RF-05 | Reordenar sessões arrastando pela UI; a nova ordem é persistida.                                                                                                                                                                                                                                                                                                             |
-| RF-06 | Colapsar e expandir cada sessão; o estado é persistido.                                                                                                                                                                                                                                                                                                                      |
-| RF-07 | Gerar e copiar a saída completa: uma tag por sessão, em bloco multilinha, com uma linha em branco entre sessões, na ordem visual.                                                                                                                                                                                                                                            |
+| ID | Requisito |
+| --- | --- |
+| RF-01 | Adicionar sessão exigindo título não vazio; o campo de título oferece sugestões dos títulos já usados no prompt atual. |
+| RF-02 | Editar o título de uma sessão existente; a tag correspondente é recalculada. |
+| RF-03 | Editar o conteúdo da sessão em texto livre multilinha. |
+| RF-04 | Remover sessão. |
+| RF-05 | Reordenar sessões arrastando pela UI; a nova ordem é persistida. |
+| RF-06 | Colapsar e expandir cada sessão; o estado é persistido. |
+| RF-07 | Gerar e copiar a saída completa: uma tag por sessão, em bloco multilinha, com uma linha em branco entre sessões, na ordem visual. |
 | RF-08 | Converter título em tag: minúsculas; sem acentos; pontuação removida; espaços viram `_`; `_` repetidos são colapsados; `_` nas extremidades são removidos; prefixo `s_` se o resultado começar com dígito. Ex.: "Vaga 1" → `vaga_1`; "Ação & Reação" → `acao_reacao`; "1º Passo" → `s_1_passo`; "_vaga_" → `vaga`. Se o slug resultar vazio, o título é rejeitado com aviso. |
-| RF-09 | Permitir títulos repetidos; tags iguais podem aparecer na saída.                                                                                                                                                                                                                                                                                                             |
-| RF-10 | Omitir da saída sessões com conteúdo vazio ou só com espaços.                                                                                                                                                                                                                                                                                                                |
-| RF-11 | Copiar o conteúdo literalmente, sem escaping de `<`, `>` e `&`.                                                                                                                                                                                                                                                                                                              |
-| RF-12 | Persistir automaticamente sessões (título, conteúdo e ordem), estado de colapso e tema; sem botão salvar.                                                                                                                                                                                                                                                                    |
-| RF-13 | Alternar entre tema claro e escuro; a preferência é persistida.                                                                                                                                                                                                                                                                                                              |
-| RF-14 | Restaurar o estado salvo ao abrir a página.                                                                                                                                                                                                                                                                                                                                  |
-| RF-15 | Exibir confirmação visual após copiar (ex.: "Copiado!").                                                                                                                                                                                                                                                                                                                     |
+| RF-09 | Permitir títulos repetidos; tags iguais podem aparecer na saída. |
+| RF-10 | Omitir da saída sessões com conteúdo vazio ou só com espaços. |
+| RF-11 | Copiar o conteúdo literalmente, sem escaping de `<`, `>` e `&`. |
+| RF-12 | Persistir automaticamente sessões (título, conteúdo e ordem), estado de colapso e tema; sem botão salvar. |
+| RF-13 | Alternar entre tema claro e escuro; a preferência é persistida. |
+| RF-14 | Restaurar o estado salvo ao abrir a página. |
+| RF-15 | Exibir confirmação visual após copiar (ex.: "Copiado!"). |
 
 ## 6. Requisitos não funcionais
 
-| ID     | Requisito                                                                                                                                    |
-| ------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| RNF-01 | Funcionar 100% offline: sem backend, banco de dados, login ou requisições de rede; recursos locais/embutidos.                                |
-| RNF-02 | Suportar navegadores modernos de desktop (Chrome, Edge e Firefox recentes). Mobile fora do escopo.                                           |
-| RNF-03 | Interface em pt-BR, tema claro/escuro simples, com contraste legível e foco visível.                                                         |
-| RNF-04 | Manter os dados apenas no navegador (`localStorage`); sem telemetria ou envio externo.                                                       |
-| RNF-05 | Renderizar conteúdo do usuário como texto, sem `innerHTML`, evitando injeção de HTML/script.                                                 |
-| RNF-06 | Carregar em menos de 1 s e manter interação fluida com pelo menos 50 sessões.                                                                |
-| RNF-07 | Implementação simples e auditável, sem dependências externas em tempo de execução.                                                           |
-| RNF-08 | Tolerar dados corrompidos no `localStorage`: iniciar vazio e avisar, sem quebrar a página.                                                   |
+| ID | Requisito |
+| --- | --- |
+| RNF-01 | Funcionar 100% offline: sem backend, banco de dados, login ou requisições de rede; recursos locais/embutidos. |
+| RNF-02 | Suportar navegadores modernos de desktop (Chrome, Edge e Firefox recentes). Mobile fora do escopo. |
+| RNF-03 | Interface em pt-BR, tema claro/escuro simples, com contraste legível e foco visível. |
+| RNF-04 | Manter os dados apenas no navegador (`localStorage`); sem telemetria ou envio externo. |
+| RNF-05 | Renderizar conteúdo do usuário como texto, sem `innerHTML`, evitando injeção de HTML/script. |
+| RNF-06 | Carregar em menos de 1 s e manter interação fluida com pelo menos 50 sessões. |
+| RNF-07 | Implementação simples e auditável, sem dependências externas em tempo de execução. |
+| RNF-08 | Tolerar dados corrompidos no `localStorage`: iniciar vazio e avisar, sem quebrar a página. |
 | RNF-09 | Controles de formulário e botões operáveis por teclado, com rótulos e foco visível; reordenação por arrastar é feita com mouse nesta versão. |
 
 ## 7. Restrições
@@ -89,9 +89,7 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 
 ## 10. Ideias podadas ou adiadas
 
-As ideias fora do escopo, adiadas ou descartadas ficam em `docs/ideias.md`, arquivo de consulta;
-consultar apenas quando o usuário pedir. Não repetir esses itens nesta especificação nem no
-`PROGRESS.md`. As restrições inegociáveis permanecem na §7.
+As ideias fora do escopo, adiadas ou descartadas ficam em `docs/ideias.md`, arquivo de consulta; consultar apenas quando o usuário pedir. Não repetir esses itens nesta especificação nem no `PROGRESS.md`. As restrições inegociáveis permanecem na §7.
 
 ## 11. Riscos
 
