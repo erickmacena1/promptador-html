@@ -108,3 +108,13 @@ Commits locais de implementação são autorizados apenas no escopo da etapa e n
 `etapa-NN`, conforme o prompt da etapa. Ajustes de documentação/processo podem ser commitados na
 branch corrente, sem push. Pushes, merges, rebases, tags e force-push só quando o usuário pedir;
 a integração da branch é decisão dele.
+
+## 8. Política de testes
+
+- O agente escreve e roda testes automatizados em cada etapa e só a declara pronta com todos os
+  gates passando; nenhum teste existente pode ser removido, desativado ou enfraquecido para passar.
+- Nos marcos, o agente confere o roteiro de teste humano, informa o que mudou nele e para até o
+  "aprovado" do usuário.
+- O modelo nunca valida um marco sozinho: a verificação final pelo modelo só ocorre se o usuário
+  pedir explicitamente e é registrada como "não recomendada". Detalhes em
+  [docs/05-qualidade-e-testes.md](docs/05-qualidade-e-testes.md).
