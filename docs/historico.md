@@ -37,3 +37,7 @@ Ideias podadas movidas para `docs/ideias.md` (commit `4e807b6`); estado atual e 
 ## Padronização de Markdown (2026-12-07)
 
 Prettier configurado com `proseWrap: "never"` e parágrafos dos documentos reunidos em uma linha (commit `efaee2c`).
+
+## Ciclo de evolução — Novas funcionalidades (2026-12-07)
+
+Fases 1 a 6 concluídas com aprovação humana: especificação v1.3 (delta), impacto, interfaces v1.1 (delta), arquitetura v1.2 + ADR-006, qualidade e testes v1.2 (delta) e plano de etapas com as etapas C-E1/C-E2/C-E3. Entrega das etapas prevista em sequência por risco crescente.

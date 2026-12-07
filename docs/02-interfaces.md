@@ -1,16 +1,16 @@
 # 02 — Interfaces: promptador-html
 
-- **Versão:** 1.0 (aprovada)
-- **Data:** 2026-12-06
-- **Status:** aprovada (Fase 2)
-- **Referência:** `docs/01-especificacao.md` v1.0
+- **Versão:** 1.1 (delta do ciclo de evolução)
+- **Data:** 2026-12-07
+- **Status:** aprovada (Fase 2); v1.1 registra o delta do ciclo de evolução, sem alterar interfaces anteriores sem novo aprovação.
+- **Referência:** `docs/01-especificacao.md` v1.3
 
 ## 1. Plataforma e contexto de uso
 
-- Aplicação web de **página única**, em português do Brasil, para **desktop**.
+- Aplicação web de **página única**, em português do Brasil, para **desktop e mobile**.
 - Executada localmente ao abrir o arquivo no navegador; sem servidor e sem internet.
 - Um único workspace/prompt por navegador.
-- Navegadores-alvo: Chrome, Edge e Firefox recentes; Safari em best-effort.
+- Navegadores-alvo: Chrome, Edge e Firefox recentes; Safari em best-effort; mobile Android com prioridade.
 
 ## 2. Jornadas de usuário
 
@@ -21,7 +21,7 @@
 3. Clica em "Adicionar" ou pressiona Enter; a sessão surge no fim da lista, com foco no conteúdo.
 4. Escreve o conteúdo; o autosave grava a cada alteração.
 5. Repete para as demais sessões.
-6. Reordena arrastando pelo handle.
+6. Reordena arrastando pelo handle (mouse) ou usando botões de seta (mobile).
 7. Clica em "Copiar resultado" e vê a confirmação "Copiado!".
 
 ### J-02 — Retomar e editar um prompt salvo
@@ -33,8 +33,14 @@
 
 ### J-03 — Reordenar e remover
 
-1. Arrasta sessões pelo handle; a ordem é persistida.
+1. Reordena arrastando pelo handle (mouse) ou usando botões de seta (mobile); a ordem é persistida.
 2. Ao remover, confirma a ação; a sessão é apagada do estado e do armazenamento.
+
+### J-06 — Instalar como PWA (prioridade última)
+
+1. Acessa a versão publicada (HTTPS) com manifest e service worker.
+2. Usa o mecanismo de instalação do navegador (ex.: "Adicionar à tela inicial").
+3. A versão instalada abre e funciona offline (cache local).
 
 ### J-04 — Alternar o tema
 
@@ -68,6 +74,7 @@
 
 ### 3.1 Cabeçalho
 
+- Logo/ícone (RF-17) à esquerda do título; gerado via prompt de IA, integrado como SVG inline.
 - Título "Promptador" à esquerda.
 - Botão de alternância de tema (ícone sol/lua) com `aria-label` dinâmico.
 - Botão primário "Copiar resultado"; desabilitado quando nenhuma sessão tem conteúdo, com dica "Nada para copiar".
@@ -88,6 +95,7 @@
 - **Etiqueta da tag** em fonte monoespaçada (ex.: `vaga_1`), refletindo a regra de slug.
 - **Remover** (ícone lixeira) com confirmação antes de apagar.
 - **Conteúdo** em `textarea` multilinha, com placeholder "Escreva o conteúdo desta sessão…".
+- **Setas de reordenação** (mobile, RF-05/RNF-09): botões ↑/↓ como alternativa ao arrastar; acessíveis por teclado.
 - Título inválido durante a edição: a etiqueta mostra "título inválido"; ao sair do campo, o último título válido é restaurado.
 
 ### 3.4 Lista e estado vazio
@@ -99,11 +107,16 @@
 
 - **Adicionar:** insere no fim; autosave.
 - **Editar:** autosave com debounce curto.
-- **Reordenar:** arrastar pelo handle com indicador de destino; ordem persistida.
+- **Reordenar:** arrastar pelo handle com indicador de destino (mouse) ou usar setas (mobile); ordem persistida.
 - **Colapsar/expandir:** estado persistido por sessão.
 - **Remover:** confirmação nativa do navegador no MVP ("Remover a sessão \"{título}\"? Esta ação não pode ser desfeita."); sem undo.
 - **Copiar:** gera o texto, usa Clipboard API com fallback por `textarea`/`execCommand`; exibe "Copiado!" por cerca de 2 s ou mensagem de erro.
 - **Tema:** aplica variáveis CSS no elemento raiz; alternância persistida.
+
+### 3.6 Rodapé
+
+- Atribuição discreta ao usuário: link de texto com rótulo "GitHub" para o repositório, no rodapé da página.
+- Conteúdo estático; sem dados do usuário.
 
 ## 4. Estados e mensagens
 
@@ -139,7 +152,7 @@ Paleta (variáveis CSS):
 
 - Campos com `label` associado (visualmente oculto quando necessário) e botões com `aria-label`.
 - Navegação por teclado para adicionar, editar, colapsar, remover e copiar.
-- Reordenação por arrastar é feita com mouse nesta versão (alternativa por teclado fica para o futuro).
+- Reordenação por arrastar é feita com mouse nesta versão (alternativa por teclado fica para o futuro); no mobile, setas acessíveis por teclado.
 - Foco visível em todos os controles.
 
 ## 7. Rastreabilidade
@@ -155,28 +168,34 @@ Paleta (variáveis CSS):
 | Copiar resultado                             | RF-07, RF-10, RF-11, RF-15 |
 | Tema                                         | RF-12, RF-13, RF-14        |
 | Restauração e tolerância a dados corrompidos | RF-14, RNF-08              |
+| Responsividade mobile                        | RF-16                      |
+| Logo/ícone                                   | RF-17                      |
+| Atribuição                                   | RF-18                      |
+| Instalação PWA                               | RF-19                      |
+| Reordenar com setas (mobile)                 | RF-05, RNF-09              |
 
 ## 8. Prompt para ferramenta de UI com IA — Tela única
 
 ```text
-Crie uma aplicação web de página única em HTML, CSS e JavaScript puro, sem frameworks, sem etapa de build e sem dependências externas. Deve funcionar offline ao abrir o arquivo localmente. Interface em português do Brasil, para desktop, com tema claro e escuro.
+Crie uma aplicação web de página única em HTML, CSS e JavaScript puro, sem frameworks, sem etapa de build e sem dependências externas. Deve funcionar offline ao abrir o arquivo localmente. Interface em português do Brasil, para desktop e mobile (Android), com tema claro e escuro.
 
-Objetivo: montar prompts estruturados em sessões (blocos de título + conteúdo), reordenáveis por arrastar, e copiar o resultado como tags HTML.
+Objetivo: montar prompts estruturados em sessões (blocos de título + conteúdo), reordenáveis por arrastar ou por setas (mobile), e copiar o resultado como tags HTML.
 
-Layout em uma coluna, largura máxima de 900px:
-- Cabeçalho: título "Promptador" à esquerda; à direita, botão de alternância de tema (ícone sol/lua) e botão primário "Copiar resultado".
+Layout em uma coluna, largura máxima de 900px; mobile: ~100% com padding lateral; viewport mínima suportada ~320 px, sem scroll horizontal:
+- Cabeçalho: logo/ícone (gerado via IA, SVG inline) + título "Promptador" à esquerda; à direita, botão de alternância de tema (ícone sol/lua) e botão primário "Copiar resultado".
+- Rodapé: atribuição discreta com link de texto "GitHub" para o repositório; sem dados do usuário.
 - Barra de adição: campo "Título da nova sessão", com sugestões (datalist) dos títulos já usados, e botão "Adicionar". Enter no campo também adiciona.
 - Lista vertical de cartões de sessão.
 
 Cada cartão:
-- Handle de arrastar (⠿), botão colapsar/expandir (chevron), campo de título editável, etiqueta monoespaçada com a tag gerada (ex.: "Vaga 1" → vaga_1) e botão remover (lixeira).
+- Handle de arrastar (⠿), botão colapsar/expandir (chevron), campo de título editável, etiqueta monoespaçada com a tag gerada (ex.: "Vaga 1" → vaga_1) e botão remover (lixeira); no mobile, botões de seta (↑/↓) como alternativa ao arrastar.
 - Corpo expansível com textarea de conteúdo, placeholder "Escreva o conteúdo desta sessão…".
 - Quando colapsado, apenas o cabeçalho do cartão fica visível.
 
 Comportamentos:
 1. Adicionar exige título com slug não vazio; caso contrário, mostre "Informe um título com pelo menos uma letra ou número." e não adicione. Após adicionar, foque o textarea de conteúdo da nova sessão.
 2. Slug do título: minúsculas; sem acentos; pontuação removida; espaços viram "_"; underscores repetidos são colapsados; prefixo "s_" se o resultado começar com dígito. Exemplos: "Vaga 1" → vaga_1; "Ação & Reação" → acao_reacao; "1º Passo" → s_1_passo. A etiqueta atualiza ao digitar. Se o título ficar inválido durante a edição, mostre "título inválido" e restaure o último título válido ao sair do campo.
-3. Arrastar pelo handle reordena; persista a ordem.
+3. Arrastar pelo handle (mouse) ou usar setas (mobile) reordena; persista a ordem.
 4. Remover pede confirmação nativa do navegador; sem desfazer.
 5. Autosave em localStorage a cada alteração: sessões (título, conteúdo, ordem), estado de colapso e tema. Sem botão salvar. Ao abrir, restaure tudo.
 6. Tema inicial segue prefers-color-scheme; a alternância manual persiste e prevalece.

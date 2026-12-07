@@ -1,8 +1,8 @@
 # 01 — Especificação: promptador-html
 
-- **Versão:** 1.2 (reorganização documental)
+- **Versão:** 1.3 (delta do ciclo de evolução)
 - **Data:** 2026-12-07
-- **Status:** aprovada (Fase 1; ajuste de slug aprovado na Fase 5); v1.2 move as listas de ideias para `docs/ideias.md` a pedido do usuário, sem alterar requisitos.
+- **Status:** aprovada (Fase 1 do ciclo de evolução; ajuste de slug aprovado na Fase 5); v1.3 registra o delta aprovado, sem alterar requisitos anteriores.
 - **Porte:** Pequeno
 
 ## 1. Problema
@@ -17,6 +17,7 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 
 - **Pessoa que escreve prompts (usuário principal):** trabalha em desktop, usa o VS Code e quer montar/editar prompts estruturados sem formatar tags manualmente.
 - Uso pessoal e local: um único usuário, sem login, sem compartilhamento e sem sincronização.
+- **Uso no mobile:** mesmo usuário, passa a compor prompts no celular Android, com layout adaptado; desktop com mesma prioridade.
 
 ## 4. Critérios de sucesso (mensuráveis)
 
@@ -25,6 +26,9 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 - **CS-03:** após recarregar ou abrir offline, 100% das sessões, da ordem, do estado de colapso e do tema são restaurados.
 - **CS-04:** a saída copiada contém apenas sessões com conteúdo, na ordem visual, com exatamente uma linha em branco entre blocos.
 - **CS-05:** a página abre e funciona como arquivo local, sem servidor e com zero requisições de rede.
+- **CS-06:** em viewport de 320 px, sem scroll horizontal e com controles utilizáveis; mobile e desktop com mesma prioridade.
+- **CS-07:** o app é instalável como PWA no Chrome Android e a versão instalada funciona offline.
+- **CS-08:** regressão: CS-01 a CS-05 permanecem válidos.
 
 ## 5. Requisitos funcionais
 
@@ -34,7 +38,7 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 | RF-02 | Editar o título de uma sessão existente; a tag correspondente é recalculada. |
 | RF-03 | Editar o conteúdo da sessão em texto livre multilinha. |
 | RF-04 | Remover sessão. |
-| RF-05 | Reordenar sessões arrastando pela UI; a nova ordem é persistida. |
+| RF-05 | Reordenar sessões arrastando pela UI (mouse) ou usando botões de seta (mobile); a nova ordem é persistida. |
 | RF-06 | Colapsar e expandir cada sessão; o estado é persistido. |
 | RF-07 | Gerar e copiar a saída completa: uma tag por sessão, em bloco multilinha, com uma linha em branco entre sessões, na ordem visual. |
 | RF-08 | Converter título em tag: minúsculas; sem acentos; pontuação removida; espaços viram `_`; `_` repetidos são colapsados; `_` nas extremidades são removidos; prefixo `s_` se o resultado começar com dígito. Ex.: "Vaga 1" → `vaga_1`; "Ação & Reação" → `acao_reacao`; "1º Passo" → `s_1_passo`; "_vaga_" → `vaga`. Se o slug resultar vazio, o título é rejeitado com aviso. |
@@ -45,26 +49,30 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 | RF-13 | Alternar entre tema claro e escuro; a preferência é persistida. |
 | RF-14 | Restaurar o estado salvo ao abrir a página. |
 | RF-15 | Exibir confirmação visual após copiar (ex.: "Copiado!"). |
+| RF-16 | Responsividade mobile: layout compatível com viewport de pelo menos 320 px; sem scroll horizontal; controles utilizáveis; mobile e desktop com mesma prioridade. |
+| RF-17 | Prompt de geração de logo/ícone fornecido pelo agente e integração do ícone gerado no shell. |
+| RF-18 | Atribuição discreta ao GitHub: link de texto no rodapé com rótulo "GitHub" para o repositório do usuário. |
+| RF-19 | Instalação como PWA: manifest, service worker e cache; Chrome Android; versão instalada funciona offline. |
 
 ## 6. Requisitos não funcionais
 
 | ID | Requisito |
 | --- | --- |
 | RNF-01 | Funcionar 100% offline: sem backend, banco de dados, login ou requisições de rede; recursos locais/embutidos. |
-| RNF-02 | Suportar navegadores modernos de desktop (Chrome, Edge e Firefox recentes). Mobile fora do escopo. |
+| RNF-02 | Suportar navegadores modernos (Chrome, Edge e Firefox recentes); mobile com mesma prioridade; Safari em modo best-effort. |
 | RNF-03 | Interface em pt-BR, tema claro/escuro simples, com contraste legível e foco visível. |
 | RNF-04 | Manter os dados apenas no navegador (`localStorage`); sem telemetria ou envio externo. |
 | RNF-05 | Renderizar conteúdo do usuário como texto, sem `innerHTML`, evitando injeção de HTML/script. |
 | RNF-06 | Carregar em menos de 1 s e manter interação fluida com pelo menos 50 sessões. |
 | RNF-07 | Implementação simples e auditável, sem dependências externas em tempo de execução. |
 | RNF-08 | Tolerar dados corrompidos no `localStorage`: iniciar vazio e avisar, sem quebrar a página. |
-| RNF-09 | Controles de formulário e botões operáveis por teclado, com rótulos e foco visível; reordenação por arrastar é feita com mouse nesta versão. |
+| RNF-09 | Controles de formulário e botões operáveis por teclado, com rótulos e foco visível; reordenação por arrastar é feita com mouse, com botões de seta como alternativa no mobile. |
 
 ## 7. Restrições
 
 - Sem banco de dados, backend, autenticação, sincronização ou compartilhamento.
 - Sem internet em tempo de execução.
-- Uso em desktop; responsividade mobile fora do escopo.
+- Responsividade para mobile e desktop com mesma prioridade; instalação PWA fora da prioridade atual (última).
 - Limite prático do `localStorage` (cerca de 5 MB por origem); sem exportação nesta versão.
 - Entrega prevista como página HTML autocontida, executável por arquivo local (confirmar na Fase 4).
 
@@ -77,6 +85,9 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 - **P-05:** Na saída, o conteúdo é aparado nas extremidades (espaços e linhas em branco), preservando o interior; sessões colapsadas participam normalmente.
 - **P-06:** Navegadores-alvo: versões recentes de Chrome, Edge e Firefox; Safari em modo best-effort.
 - **P-07:** Um único prompt/workspace por navegador.
+- **P-08:** Mobile e desktop têm a mesma prioridade de suporte.
+- **P-09:** A instalação PWA exige HTTPS (satisfeito pelo GitHub Pages) e service worker.
+- **P-10:** O ícone será gerado por ferramenta de IA, com prompt fornecido pelo agente.
 
 ## 9. Dúvidas em aberto
 
@@ -86,6 +97,8 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 - **Q-04:** Estratégia de fallback de clipboard para `file://` e permissões negadas. (Fase 3/4)
 - **Q-05:** Necessidade real de suporte a Safari; se sim, validar clipboard e drag-and-drop. (confirmar)
 - **Q-06:** Comportamento em erro de quota do `localStorage`. (Fase 5)
+- **Q-07:** Breakpoints além de 320 px são necessários?
+- **Q-08:** Priorização e escopo da instalação PWA na próxima etapa.
 
 ## 10. Ideias podadas ou adiadas
 

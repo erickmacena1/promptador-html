@@ -1,9 +1,9 @@
 # 03 — Arquitetura: promptador-html
 
-- **Versão:** 1.1 (aprovada)
-- **Data:** 2026-12-06
-- **Status:** aprovada (Fase 3; ajuste de slug aprovado na Fase 5)
-- **Referências:** `docs/01-especificacao.md` v1.0; `docs/02-interfaces.md` v1.0
+- **Versão:** 1.2 (delta do ciclo de evolução)
+- **Data:** 2026-12-07
+- **Status:** aprovada (Fase 3; ajuste de slug aprovado na Fase 5); v1.2 registra o delta do ciclo de evolução.
+- **Referências:** `docs/01-especificacao.md` v1.3; `docs/02-interfaces.md` v1.1
 
 ## 1. Visão geral
 
@@ -43,8 +43,9 @@ Aplicação web estática de página única, executada localmente no navegador, 
 | Persistência | Serializar/desserializar JSON versionado no `localStorage`, autosave com debounce, tolerância a corrupção e quota | RF-12, RF-14, RNF-08 |
 | Clipboard | Copiar a saída com Clipboard API e fallback por `textarea`/`execCommand`; reportar sucesso/erro | RF-07, RF-15, RNF-01 |
 | Tema | Resolver tema inicial, aplicar variáveis CSS e persistir a escolha | RF-12, RF-13, RF-14 |
-| Drag-and-drop | Reordenar cartões pelo handle, com indicador de destino e persistência da ordem | RF-05, RF-12 |
+| Drag-and-drop | Reordenar cartões pelo handle (mouse) ou com setas (mobile), com indicador de destino e persistência da ordem | RF-05, RF-12 |
 | Feedback | Mensagens de cópia, título inválido, dados corrompidos e falha de persistência | RF-15, RNF-08 |
+| Instalação PWA | Manifest, service worker (cache-first) e cache local para instalação e uso offline | RF-19 |
 
 Integrações externas: **nenhuma**. Recursos (CSS, JS, ícones) são locais; sem fontes, CDNs ou chamadas de rede.
 
@@ -151,6 +152,7 @@ Conteúdo da próxima sessão...
 | Remover | Confirmação → filtrar sessão → autosave → renderizar |
 | Copiar | `buildOutput` → Clipboard API ou fallback → feedback "Copiado!" ou erro |
 | Tema | Alternar `theme` → aplicar atributo/variáveis → autosave |
+| Instalação PWA | Cache de pré-cache local → service worker ativa (cache-first) → versão instalada serve assets do cache |
 
 Autosave com debounce curto (sugestão: 300 ms) para não gravar a cada tecla. O estado em memória permanece a fonte da verdade; falha de persistência não bloqueia a edição, apenas avisa.
 
@@ -171,7 +173,7 @@ Autosave com debounce curto (sugestão: 300 ms) para não gravar a cada tecla. O
 - Usar a API nativa de HTML5 Drag and Drop, acionada por um handle dedicado (mouse).
 - `dataTransfer` carrega o `id` da sessão; o `drop` calcula antes/depois do cartão alvo e chama a função pura de reordenação.
 - Indicador visual de inserção e persistência imediata da ordem.
-- Toque/mobile e alternativa por teclado ficam fora do MVP.
+- Mobile: alternativa por botões de seta (↑/↓); arrastar por toque e alternativa por teclado ficam fora do MVP.
 
 ## 9. Dados sensíveis
 
@@ -204,6 +206,7 @@ O empacotamento físico (arquivo único versus `index.html` + módulos) será de
 - **A-05:** Títulos inválidos em edição não são persistidos; restaura-se o último válido.
 - **A-06:** Domínio em funções puras, com storage injetável para testes.
 - **A-07:** Sem re-render global durante a digitação; atualizações pontuais de DOM.
+- **A-08:** Instalação como PWA com manifest e service worker nativos (cache-first local), sem dependências.
 
 ## 12. Pendências
 

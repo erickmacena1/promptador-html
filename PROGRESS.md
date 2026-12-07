@@ -5,13 +5,15 @@
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0).
-- **Fase atual:** 9 — Execução (E1–E4 concluídas; M1 e M2 aprovados; MVP integrado em `main` e publicado no GitHub Pages).
-- **Etapa atual:** Etapa 4 — Reordenação, acessibilidade e acabamento (concluída; M2 aprovado em 2026-12-06).
-- **Próximo passo:** revisão independente após o M2, em contexto limpo, conforme `docs/prompts/revisao.md`; depois, decisão do usuário sobre os achados.
+- **Fase atual:** 7 — Preparação do ciclo de evolução (concluída).
+- **Etapa atual:** — (aguardando a Fase 8 concluir a geração dos prompts; etapas do ciclo C-E1/C-E2/C-E3 definidas no plano).
+- **Próximo passo:** concluir a Fase 8 — gerar os prompts de execução das etapas C-E1, C-E2 e C-E3 em `docs/prompts/`; depois, iniciar a Fase 9 com o prompt de C-E1 em sessão nova.
 - **Atualizado em:** 2026-12-07.
 
 ## Pendências
 
+- [ ] Concluir a Fase 8 — gerar os prompts de execução das etapas do ciclo.
+- [ ] Iniciar a Fase 9 com o prompt da etapa C-E1 em sessão nova.
 - [ ] Executar a revisão independente após o M2 e decidir sobre os achados; correções só com aprovação do usuário.
 - [ ] Definir a licença do repositório.
 
@@ -38,6 +40,8 @@
 - **D-019:** Fluxo de Git por etapa em branch `etapa-NN`, com commits convencionais em pt-BR citando requisitos e sem push/merge/rebase. Ver [AGENTS.md](AGENTS.md).
 - **D-020:** DnD HTML5 somente pelo handle e com mouse, com indicador visual, cálculo antes/depois pelo meio do cartão e gravação imediata da ordem; sem alternativa por teclado/toque. Ver [docs/03](docs/03-arquitetura.md).
 - **D-021:** Sugestões derivadas dos títulos válidos atuais, sem duplicatas case-insensitive e na ordem de primeira aparição; acessibilidade revisada com labels, ARIA, foco visível e tabulação nativa. Ver [docs/02](docs/02-interfaces.md).
+- **D-022:** Responsividade mobile com prioridade igual à desktop (mobile e desktop têm a mesma prioridade).
+- **D-023:** Instalação PWA com manifest e service worker nativos (cache-first), sem dependências; ADR-006.
 
 ## Validações
 
@@ -58,3 +62,9 @@
 | 9    | Etapa 3 — persistência, tema e restauração              | humano       | 2026-12-06 |
 | 9    | Etapa 4 — reordenação, acessibilidade e acabamento (M2) | humano       | 2026-12-06 |
 | 9b   | Integração de E3/E4 em `main` e publicação no Pages     | agente       | 2026-12-06 |
+| 1    | Ciclo de evolução — especificação v1.3 (delta)          | humano       | 2026-12-07 |
+| 2    | Ciclo de evolução — análise de impacto                  | humano       | 2026-12-07 |
+| 3    | Ciclo de evolução — interfaces v1.1 (delta)             | humano       | 2026-12-07 |
+| 4    | Ciclo de evolução — arquitetura v1.2 + ADR-006          | humano       | 2026-12-07 |
+| 5    | Ciclo de evolução — qualidade e testes v1.2 (delta)     | humano       | 2026-12-07 |
+| 6    | Ciclo de evolução — plano de etapas (seção 10)          | humano       | 2026-12-07 |

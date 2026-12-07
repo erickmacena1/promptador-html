@@ -253,3 +253,29 @@ Além da definição global de `docs/05-qualidade-e-testes.md`:
 - [x] Fase 8: prompts de execução por etapa e prompt de revisão (2026-12-06).
 - [x] Fase 9: E1–E4 executadas; M1 e M2 aprovados em 2026-12-06.
 - [ ] Revisão independente após o M2 (`docs/prompts/revisao.md`).
+
+## 10. Ciclo de evolução — Novas funcionalidades (2026-12-07)
+
+### C-E1 — Responsividade mobile e reordenação por setas
+
+- **Objetivo:** adaptar o app a telas móveis (viewport ≥ 320 px, sem scroll horizontal, controles utilizáveis; desktop com mesma prioridade) e oferecer setas como alternativa de reordenação no mobile.
+- **Requisitos:** RF-05, RF-16, RNF-02, RNF-09; critérios CS-06, CS-08.
+- **Dependências e riscos:** sem dependências; risco baixo.
+- **Critérios de aceite:** CS-06, CS-08; `npm run ci` verde; fora de escopo: arrastar por toque.
+- **Testes:** roteiro humano (checklist de regressão); sem novo teste automatizado de layout (política atual).
+
+### C-E2 — Logo/ícone e atribuição
+
+- **Objetivo:** integrar logo/ícone gerado via IA e atribuição com link no rodapé.
+- **Requisitos:** RF-17, RF-18; critério CS-08.
+- **Dependências e riscos:** ajuste justificado no `security.test.js` (exceção para URL externa); risco médio.
+
+### C-E3 — Instalação PWA
+
+- **Objetivo:** instalação como PWA com manifest e service worker cache-first.
+- **Requisitos:** RF-19; ADR-006.
+- **Dependências e riscos:** alto (HTTPS via Pages, cache); decisão ADR-006.
+
+## 11. Pendências do ciclo de evolução
+
+- [ ] Revisão independente após as etapas do ciclo e decisão do usuário sobre achados.

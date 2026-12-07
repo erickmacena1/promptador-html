@@ -1,8 +1,8 @@
 # 05 — Qualidade, testes e segurança: promptador-html
 
-- **Versão:** 1.1 (aprovada; ajuste de processo em 2026-12-07)
-- **Data:** 2026-12-06; ajuste de processo em 2026-12-07
-- **Status:** aprovada (Fase 5); v1.1 atualiza o registro de estado e o relatório final, sem alterar gates.
+- **Versão:** 1.2 (delta do ciclo de evolução)
+- **Data:** 2026-12-07
+- **Status:** aprovada (Fase 5); v1.2 registra o delta do ciclo de evolução, sem alterar gates.
 - **Referências:** `docs/01-especificacao.md`, `docs/02-interfaces.md`, `docs/03-arquitetura.md`, `docs/04-tecnologias.md`
 
 ## 1. Princípios
@@ -175,6 +175,8 @@ Regras cobertas: NFD/acentos, minúsculas, remoção de não-ASCII/pontuação, 
 - `@import` ou `url(http...)` no CSS.
 
 É uma proteção contra regressões acidentais, não uma prova de segurança; a revisão e o roteiro humano complementam.
+
+Com a RF-18 (atribuição com link ao repositório), a regra de "URL externa" passa a ter exceção justificada para o link de atribuição aprovado pelo usuário humano; demais URLs continuam proibidas no código-fonte. A exceção é registrada no teste e justificada no ciclo de evolução.
 
 ## 6. Segurança
 
