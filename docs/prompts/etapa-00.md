@@ -1,6 +1,6 @@
 # Prompt da Etapa 0 — Preparação do projeto (Fase 7)
 
-- **Versão:** 1.1 (Fase 8; nota de Git em 2026-12-06)
+- **Versão:** 1.2 (Fase 8; regras de estado atualizadas em 2026-12-07)
 - **Data:** 2026-12-06
 - **Status:** histórico — etapa já executada e aprovada em 2026-12-06
 - **Uso:** registro do que foi feito. **Não execute este prompt novamente** sem autorização
@@ -77,6 +77,7 @@ primeiro deploy do Pages. O CI é a fonte de verdade.
 
 ## 7. Relatório e parada
 
-Ao final, registrar em `PROGRESS.md` o que foi criado, os comandos executados, os resultados, as
-pendências (por exemplo, ativação do Pages e licença) e as decisões tomadas. Apresentar o
-relatório e **parar para aprovação**; não iniciar a Etapa 1 sem "aprovado".
+Ao final, substituir o estado em `PROGRESS.md` (apenas estado atual e ponteiros, sem hashes, IDs
+de CI, contagem de testes, lista de arquivos ou detalhes de implementação) e acrescentar a entrada
+curta em `docs/historico.md` (2 a 4 linhas: entrega, commit e data). Apresentar o relatório curto
+e **parar para aprovação**; não iniciar a Etapa 1 sem "aprovado".

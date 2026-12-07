@@ -1,17 +1,17 @@
 # 06 — Plano de etapas: promptador-html
 
-- **Versão:** 1.0 (aprovada)
-- **Data:** 2026-12-06
-- **Status:** aprovada (Fase 6)
-- **Referências:** `docs/01-especificacao.md` v1.1, `docs/02-interfaces.md` v1.0, `docs/03-arquitetura.md` v1.1, `docs/04-tecnologias.md` v1.1, `docs/05-qualidade-e-testes.md` v1.0
+- **Versão:** 1.1 (aprovada; ajuste de processo em 2026-12-07)
+- **Data:** 2026-12-06; ajuste de processo em 2026-12-07
+- **Status:** aprovada (Fase 6); v1.1 atualiza o registro de estado e o relatório final, sem alterar etapas ou requisitos.
+- **Referências:** `docs/01-especificacao.md` v1.2, `docs/02-interfaces.md` v1.0, `docs/03-arquitetura.md` v1.1, `docs/04-tecnologias.md` v1.1, `docs/05-qualidade-e-testes.md` v1.1
 
 ## 1. Premissas do plano
 
 - Porte **Pequeno**: poucas etapas, cada uma com escopo fechado e entrega verificável.
 - A **Etapa 0** é a preparação da Fase 7; as etapas 1–4 são a execução (Fase 9).
 - O agente executa os gates em toda etapa e **para ao fim de cada etapa** para o usuário aprovar a continuação.
-- Cada etapa roda em uma branch `etapa-NN`, com commits locais convencionais citando requisitos; o agente não faz push, merge nem rebase. Ao fim, a árvore fica limpa e o hash do commit é informado.
-- Os **marcos** M1 e M2 exigem roteiro de teste humano e "aprovado" registrado em `PROGRESS.md`.
+- Cada etapa roda em uma branch `etapa-NN`, com commits locais convencionais citando requisitos; o agente não faz push, merge nem rebase. Ao fim, a árvore fica limpa, `PROGRESS.md` é substituído pelo estado atual, `docs/historico.md` recebe a entrada curta da etapa e o hash do commit final é informado no relatório.
+- Os **marcos** M1 e M2 exigem roteiro de teste humano e "aprovado" registrado na tabela de validações do `PROGRESS.md`.
 - Nenhuma etapa altera requisitos, adiciona dependências ou enfraquece gates sem aprovação.
 - O plano pode ser ajustado durante a execução; mudanças são registradas em `PROGRESS.md` e nos documentos afetados.
 
@@ -165,14 +165,14 @@ Fluxo: `E0 → E1 → E2 → M1 → E3 → E4 → M2 → revisão/retrospectiva`
 - Cobre adicionar/editar/remover/colapsar/copiar, validação de título, sugestões, estado vazio e segurança básica.
 - Limitações esperadas: sem persistência, sem tema e sem reordenação.
 - O teste humano é feito sobre o commit final da branch `etapa-02`, com a árvore limpa.
-- O marco só fecha com "aprovado" do usuário; registrar em `PROGRESS.md`.
+- O marco só fecha com "aprovado" do usuário; registrar na tabela de validações do `PROGRESS.md`.
 
 ### M2 — MVP completo (fim da Etapa 4)
 
 - Roteiro: `docs/testes/marco-02.md`.
 - Cobre todos os RF, persistência, tema, reordenação, corrupção de dados, 50 sessões, segurança, clipboard, `file://` e Pages, Chrome/Edge/Firefox.
 - O teste humano é feito sobre o commit final da branch `etapa-04`, com a árvore limpa.
-- O marco só fecha com "aprovado" do usuário; registrar em `PROGRESS.md`.
+- O marco só fecha com "aprovado" do usuário; registrar na tabela de validações do `PROGRESS.md`.
 
 ### Revisão independente
 
@@ -242,13 +242,14 @@ Além da definição global de `docs/05-qualidade-e-testes.md`:
 - [ ] Escopo da etapa implementado; fora de escopo intocado.
 - [ ] Branch `etapa-NN` e commits convencionais com IDs de requisitos; árvore limpa e hash informado.
 - [ ] Testes novos/atualizados; `npm run ci` verde.
-- [ ] Relatório da etapa (arquivos, comandos, requisitos, pendências) e `PROGRESS.md` atualizados.
+- [ ] Relatório curto da etapa (resumo, requisitos, gates, branch/commit e pendências), `PROGRESS.md` substituído e entrada em `docs/historico.md`.
 - [ ] Aprovação do usuário para seguir (e, em marco, roteiro humano aprovado).
 - [ ] Nenhuma dependência nova sem aprovação; nenhum gate enfraquecido.
 - [ ] Nenhum push, merge ou rebase realizado sem decisão do usuário.
 
 ## 9. Pendências
 
-- [x] Fase 7: concluir o repositório local, workflows e configuração do remoto/Pages.
+- [x] Fase 7: repositório local, workflows e configuração do remoto/Pages.
 - [x] Fase 8: prompts de execução por etapa e prompt de revisão (2026-12-06).
-- [ ] Fase 9: executar E1–E4 e os marcos.
+- [x] Fase 9: E1–E4 executadas; M1 e M2 aprovados em 2026-12-06.
+- [ ] Revisão independente após o M2 (`docs/prompts/revisao.md`).

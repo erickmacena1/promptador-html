@@ -7,7 +7,7 @@
 
 ## 1. Objetivo
 
-Validar o MVP completo: todos os RF, persistência, tema, reordenação, resiliência, segurança e publicação. O marco só fecha com "aprovado" registrado em `PROGRESS.md`.
+Validar o MVP completo: todos os RF, persistência, tema, reordenação, resiliência, segurança e publicação. O marco só fecha com "aprovado" registrado na tabela de validações do `PROGRESS.md`.
 
 ## 2. Ambiente
 

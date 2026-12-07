@@ -1,6 +1,6 @@
 # Prompt da Etapa 1 — Domínio e build
 
-- **Versão:** 1.1 (Fase 8; política de Git ajustada em 2026-12-06)
+- **Versão:** 1.2 (Fase 8; regras de estado atualizadas em 2026-12-07)
 - **Data:** 2026-12-06
 - **Status:** executada em 2026-12-06 (commit `f44e246` em `main`, antes desta política). As
   instruções de Git abaixo valem para reexecuções autorizadas e para as etapas seguintes.
@@ -177,10 +177,10 @@ Função pura auxiliar: retornar `"light"` ou `"dark"`. Se `theme` for exatament
 ### Política de Git
 
 - **Git:** trabalhe numa branch própria da etapa (`etapa-01`). Ao concluir com todos os gates
-  passando, atualize o `PROGRESS.md` e faça o commit (um ou mais, padrão convencional, citando
-  IDs de requisitos). Nunca commite com gate falhando nem desative testes para passar. Não faça
-  push, merge nem rebase: isso é decisão do usuário. Ao terminar, deixe a árvore de trabalho
-  limpa e informe o hash do commit.
+  passando, substitua o estado em `PROGRESS.md`, acrescente a entrada em `docs/historico.md` e
+  faça o commit (um ou mais, padrão convencional, citando IDs de requisitos). Nunca commite com
+  gate falhando nem desative testes para passar. Não faça push, merge nem rebase: isso é decisão
+  do usuário. Ao terminar, deixe a árvore de trabalho limpa e informe o hash do commit.
 - Para uma reexecução autorizada, crie a branch `etapa-01` a partir da base indicada pelo usuário;
   a execução original foi feita em `main` antes desta política e não deve ser reescrita.
 - Antes de editar, confirme que a árvore está limpa. Se houver alterações alheias ou trabalho não
@@ -188,8 +188,9 @@ Função pura auxiliar: retornar `"light"` ou `"dark"`. Se `theme` for exatament
 - Use Conventional Commits em pt-BR (`feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `chore:`),
   citando os IDs de requisitos no assunto ou no corpo. Exemplo:
   `feat(domain): implementa slug e saída (RF-07, RF-08, RF-09)`.
-- Faça commits pequenos e coerentes; o commit final inclui o `PROGRESS.md` atualizado. Rode
-  `npm run ci` antes de cada commit; o hook de pre-commit também executa os gates.
+- Faça commits pequenos e coerentes; o commit final inclui o `PROGRESS.md` substituído e a entrada
+  em `docs/historico.md`. Rode `npm run ci` antes de cada commit; o hook de pre-commit também
+  executa os gates.
 - Não faça push, merge, rebase, tag ou force-push. A integração da branch é decisão do usuário.
 - Ao terminar, `git status --short` deve estar vazio. Informe a branch e o hash curto do commit
   final (`git rev-parse --short HEAD`).
@@ -200,7 +201,7 @@ Função pura auxiliar: retornar `"light"` ou `"dark"`. Se `theme` for exatament
 2. Implementar o domínio e os testes de domínio.
 3. Implementar a varredura de segurança e ajustar os testes de build.
 4. Rodar os gates, corrigir a causa de qualquer falha e revisar o diff completo.
-5. Atualizar `PROGRESS.md`.
+5. Substituir o estado em `PROGRESS.md` e acrescentar a entrada da etapa em `docs/historico.md`.
 
 ## 8. Gates e critérios de aceite
 
@@ -214,20 +215,19 @@ npm run ci
   `unsafe-eval`.
 - `security.test.js` passa.
 - Nenhum requisito fora do escopo foi implementado; nenhuma dependência foi adicionada.
-- `PROGRESS.md` atualizado com arquivos, comandos, resultados e pendências.
+- `PROGRESS.md` substituído (estado atual) e entrada curta em `docs/historico.md`.
 - Branch `etapa-01` com commits convencionais citando requisitos, árvore limpa e hash informado;
   nenhum push, merge ou rebase realizado.
 
 ## 9. Relatório final e parada
 
-Apresente um relatório em pt-BR com:
+Apresente um relatório curto em pt-BR com:
 
-1. Resumo do que foi implementado.
-2. Arquivos criados/alterados.
-3. Comandos executados e resultados (inclua a saída relevante dos gates).
-4. Requisitos cobertos e decisões de implementação.
-5. Branch, hash do commit final, gates e árvore limpa.
-6. Pendências, riscos e limitações conhecidas.
-7. Confirmação de que nada fora do escopo foi alterado.
+1. Resumo do que foi implementado e requisitos cobertos.
+2. Gates executados e resultado.
+3. Branch, hash do commit final e árvore limpa.
+4. Pendências, riscos, limitações e confirmação de que nada fora do escopo foi alterado.
+
+Os detalhes de arquivos e saídas de gate ficam no commit e no CI.
 
 Depois, **pare e peça aprovação**. Não inicie a Etapa 2 sem um "aprovado" explícito do usuário.

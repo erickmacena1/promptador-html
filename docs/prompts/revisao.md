@@ -1,6 +1,6 @@
 # Prompt de revisão independente — promptador-html
 
-- **Versão:** 1.1 (Fase 8; verificação de Git ajustada em 2026-12-06)
+- **Versão:** 1.2 (Fase 8; regras de estado e escopo do revisor em 2026-12-07)
 - **Data:** 2026-12-06
 - **Status:** pronto para uso
 - **Quando usar:** após um marco (M1 ou M2) já aprovado e registrado em `PROGRESS.md`.
@@ -24,7 +24,8 @@ marco como aprovado, pare e informe que a revisão não pode ser concluída até
 - Não confie no relatório do implementador; confira o código e os artefatos.
 - Não altere, formate, corrija, comite, faça push ou atualize `PROGRESS.md`/docs. Não crie
   branches, não faça checkout, merge ou rebase e não aplique patches. Seu único produto é o
-  relatório de achados.
+  relatório de achados. As regras de atualização de `PROGRESS.md` e `docs/historico.md` do
+  `AGENTS.md` não se aplicam ao revisor.
 - Não enfraqueça nem proponha enfraquecer testes ou gates.
 - Não invente requisitos. Se um comportamento não estiver especificado, classifique como
   observação ou dúvida, não como defeito.

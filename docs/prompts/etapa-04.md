@@ -1,6 +1,6 @@
 # Prompt da Etapa 4 — Reordenação, acessibilidade e acabamento
 
-- **Versão:** 1.1 (Fase 8; política de Git ajustada em 2026-12-06)
+- **Versão:** 1.2 (Fase 8; regras de estado atualizadas em 2026-12-07)
 - **Data:** 2026-12-06
 - **Status:** pronto para uso; depende da Etapa 3 aprovada e integrada.
 - **Dependência:** Etapa 3 aprovada e integrada à base pelo usuário.
@@ -111,18 +111,19 @@ estar pronto para o teste humano.
 ### Política de Git
 
 - **Git:** trabalhe numa branch própria da etapa (`etapa-04`). Ao concluir com todos os gates
-  passando, atualize o `PROGRESS.md` e faça o commit (um ou mais, padrão convencional, citando
-  IDs de requisitos). Nunca commite com gate falhando nem desative testes para passar. Não faça
-  push, merge nem rebase: isso é decisão do usuário. Ao terminar, deixe a árvore de trabalho
-  limpa e informe o hash do commit.
+  passando, substitua o estado em `PROGRESS.md`, acrescente a entrada em `docs/historico.md` e
+  faça o commit (um ou mais, padrão convencional, citando IDs de requisitos). Nunca commite com
+  gate falhando nem desative testes para passar. Não faça push, merge nem rebase: isso é decisão
+  do usuário. Ao terminar, deixe a árvore de trabalho limpa e informe o hash do commit.
 - A branch `etapa-04` parte de `main`, que deve conter a Etapa 3 aprovada e integrada pelo
   usuário. Se a etapa anterior não estiver na base ou houver alterações não commitadas, pare e
   peça decisão; não faça merge.
 - Use Conventional Commits em pt-BR (`feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `chore:`),
   citando os IDs de requisitos no assunto ou no corpo. Exemplo:
   `feat(dnd): adiciona reordenação por arrastar (RF-05)`.
-- Faça commits pequenos e coerentes; o commit final inclui o `PROGRESS.md` atualizado. Rode
-  `npm run ci` antes de cada commit; o hook de pre-commit também executa os gates.
+- Faça commits pequenos e coerentes; o commit final inclui o `PROGRESS.md` substituído e a entrada
+  em `docs/historico.md`. Rode `npm run ci` antes de cada commit; o hook de pre-commit também
+  executa os gates.
 - Não faça push, merge, rebase, tag ou force-push. A integração da branch e qualquer push para
   validar o Pages são decisão do usuário.
 - Ao terminar, `git status --short` deve estar vazio. Informe a branch e o hash curto do commit
@@ -150,10 +151,12 @@ npm run build
 
 1. Rode os gates e gere o `dist/` final.
 2. Faça uma verificação de fumaça própria se desejar, mas ela **não substitui** o teste humano.
-3. Atualize `PROGRESS.md` com a Etapa 4 como "concluída; M2 aguardando teste humano". **Não**
-   registre "aprovado" e não invente resultados do roteiro. Faça o commit final na branch
-   `etapa-04` com os gates verdes e confirme que a árvore está limpa.
-4. Apresente o relatório, o caminho de `dist/index.html`, a branch, o hash do commit final, o
+3. Substitua o estado em `PROGRESS.md` com a Etapa 4 como "concluída; M2 aguardando teste
+   humano", sem hashes, contagens, listas de arquivos ou detalhes de implementação, e acrescente
+   a entrada curta em `docs/historico.md` (entrega, commit, data e status do M2). **Não** registre
+   "aprovado" e não invente resultados do roteiro. Faça o commit final na branch `etapa-04` com
+   os gates verdes e confirme que a árvore está limpa.
+4. Apresente o relatório curto, o caminho de `dist/index.html`, a branch, o hash do commit final, o
    build usado e o status do Pages. Se o Pages precisar de push, peça autorização antes de
    qualquer ação remota; não faça push por conta própria.
 5. Peça ao usuário para executar `docs/testes/marco-02.md` em `file://` e, se possível, no Pages,
@@ -171,15 +174,12 @@ feita por conta própria.
 
 ## 8. Relatório final
 
-Apresente em pt-BR:
+Apresente um relatório curto em pt-BR com:
 
-1. Resumo do que foi implementado.
-2. Arquivos criados/alterados.
-3. Comandos executados e resultados dos gates.
-4. Requisitos cobertos (RF/RNF/CS) e decisões de DnD/acessibilidade.
-5. Branch e hash do commit final; árvore limpa.
-6. Validação local e status do Pages.
-7. Limitações conhecidas e pendências.
-8. Confirmação de que nada fora do escopo foi alterado.
+1. Resumo do que foi implementado e requisitos cobertos (RF/RNF/CS).
+2. Gates executados e resultado.
+3. Branch, hash do commit final e árvore limpa; validação local e status do Pages.
+4. Limitações conhecidas e pendências.
+5. Confirmação de que nada fora do escopo foi alterado.
 
 Depois do relatório e do roteiro M2, aguarde a aprovação do usuário.

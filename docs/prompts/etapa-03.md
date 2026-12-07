@@ -1,6 +1,6 @@
 # Prompt da Etapa 3 — Persistência, tema e restauração
 
-- **Versão:** 1.1 (Fase 8; política de Git ajustada em 2026-12-06)
+- **Versão:** 1.2 (Fase 8; regras de estado atualizadas em 2026-12-07)
 - **Data:** 2026-12-06
 - **Status:** pronto para uso; depende do M1 aprovado e da branch da Etapa 2 integrada.
 - **Dependência:** Etapa 2 concluída, **M1 aprovado** e registrado em `PROGRESS.md`, e branch da
@@ -183,18 +183,19 @@ humano.
 ### Política de Git
 
 - **Git:** trabalhe numa branch própria da etapa (`etapa-03`). Ao concluir com todos os gates
-  passando, atualize o `PROGRESS.md` e faça o commit (um ou mais, padrão convencional, citando
-  IDs de requisitos). Nunca commite com gate falhando nem desative testes para passar. Não faça
-  push, merge nem rebase: isso é decisão do usuário. Ao terminar, deixe a árvore de trabalho
-  limpa e informe o hash do commit.
+  passando, substitua o estado em `PROGRESS.md`, acrescente a entrada em `docs/historico.md` e
+  faça o commit (um ou mais, padrão convencional, citando IDs de requisitos). Nunca commite com
+  gate falhando nem desative testes para passar. Não faça push, merge nem rebase: isso é decisão
+  do usuário. Ao terminar, deixe a árvore de trabalho limpa e informe o hash do commit.
 - A branch `etapa-03` parte de `main`, que deve conter a Etapa 2 aprovada no M1 e integrada pelo
   usuário. Se o M1 não estiver aprovado/registrado ou a etapa anterior não estiver na base, pare
   e peça decisão; não faça merge.
 - Use Conventional Commits em pt-BR (`feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `chore:`),
   citando os IDs de requisitos no assunto ou no corpo. Exemplo:
   `feat(persistence): adiciona autosave e restauração (RF-12, RF-13, RF-14)`.
-- Faça commits pequenos e coerentes; o commit final inclui o `PROGRESS.md` atualizado. Rode
-  `npm run ci` antes de cada commit; o hook de pre-commit também executa os gates.
+- Faça commits pequenos e coerentes; o commit final inclui o `PROGRESS.md` substituído e a entrada
+  em `docs/historico.md`. Rode `npm run ci` antes de cada commit; o hook de pre-commit também
+  executa os gates.
 - Não faça push, merge, rebase, tag ou force-push. A integração da branch é decisão do usuário.
 - Ao terminar, `git status --short` deve estar vazio. Informe a branch e o hash curto do commit
   final (`git rev-parse --short HEAD`).
@@ -209,15 +210,15 @@ npm run ci
 
 Todos os testes, o lint, a formatação e o build devem passar. Corrigir a causa de qualquer falha.
 
-Atualizar `PROGRESS.md` com o estado da Etapa 3 (concluída; aguardando aprovação), arquivos,
-comandos, resultados, decisões e pendências. Fazer o commit final na branch `etapa-03` com os
-gates verdes e a árvore limpa. Apresentar o relatório em pt-BR com:
+Substitua o estado em `PROGRESS.md` com a Etapa 3 (concluída; aguardando aprovação), sem hashes,
+contagens, listas de arquivos ou detalhes de implementação, e acrescente a entrada curta em
+`docs/historico.md` (entrega, commit, data e status da aprovação). Faça o commit final na branch
+`etapa-03` com os gates verdes e a árvore limpa. Apresente um relatório curto em pt-BR com:
 
-1. Resumo e arquivos alterados.
-2. Comandos e resultados dos gates.
-3. Requisitos cobertos (RF-12 a RF-14, RNF-08, CS-03) e decisões.
-4. Branch e hash do commit final; árvore limpa.
-5. Como validar manualmente restauração e tema, se desejar.
-6. Riscos/pendências e confirmação de que o fora do escopo ficou intocado.
+1. Resumo e requisitos cobertos (RF-12 a RF-14, RNF-08, CS-03).
+2. Gates executados e resultado.
+3. Branch, hash do commit final e árvore limpa.
+4. Como validar manualmente restauração e tema, se desejar.
+5. Riscos/pendências e confirmação de que o fora do escopo ficou intocado.
 
 **Pare e peça aprovação.** Não inicie a Etapa 4 sem um "aprovado" explícito do usuário.

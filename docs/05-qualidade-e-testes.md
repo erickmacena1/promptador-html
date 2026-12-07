@@ -1,8 +1,8 @@
 # 05 — Qualidade, testes e segurança: promptador-html
 
-- **Versão:** 1.0 (aprovada)
-- **Data:** 2026-12-06
-- **Status:** aprovada (Fase 5)
+- **Versão:** 1.1 (aprovada; ajuste de processo em 2026-12-07)
+- **Data:** 2026-12-06; ajuste de processo em 2026-12-07
+- **Status:** aprovada (Fase 5); v1.1 atualiza o registro de estado e o relatório final, sem alterar gates.
 - **Referências:** `docs/01-especificacao.md`, `docs/02-interfaces.md`, `docs/03-arquitetura.md`, `docs/04-tecnologias.md`
 
 ## 1. Princípios
@@ -65,8 +65,8 @@ Comandos previstos no `package.json`:
 ## 4. Estratégia de testes (política do projeto)
 
 1. **Testes de desenvolvimento (agente):** a cada etapa, o agente escreve/atualiza testes automatizados, executa os gates e corrige antes de entregar. TDD é usado quando fizer sentido (domínio e persistência).
-2. **Testes humanos (padrão em todo marco):** ao fim de cada marco, o agente para, entrega um roteiro com passos, dados e resultados esperados, e aguarda o "aprovado" do usuário. O marco só fecha com essa aprovação registrada em `PROGRESS.md`.
-3. **Verificação final pelo modelo (opcional e NÃO recomendada):** só se o usuário pedir explicitamente. Nesse caso, avisar uma vez que o modelo valida o próprio trabalho e perde falhas de uso real; registrar em `PROGRESS.md` "verificação final feita pelo modelo (não recomendada)". **Não será adotada por iniciativa do agente.**
+2. **Testes humanos (padrão em todo marco):** ao fim de cada marco, o agente para, entrega um roteiro com passos, dados e resultados esperados, e aguarda o "aprovado" do usuário. O marco só fecha com essa aprovação registrada na tabela de validações do `PROGRESS.md`.
+3. **Verificação final pelo modelo (opcional e NÃO recomendada):** só se o usuário pedir explicitamente. Nesse caso, avisar uma vez que o modelo valida o próprio trabalho e perde falhas de uso real; registrar na tabela de validações do `PROGRESS.md` "verificação final feita pelo modelo (não recomendada)". **Não será adotada por iniciativa do agente.**
 4. **Prompts de revisão independente:** rodam em contexto limpo, após os marcos, e listam achados por prioridade. **Não corrigem nada sem aprovação do usuário.** O prompt fica em `docs/prompts/revisao.md` (Fase 8). Não há prompt dedicado de auditoria de segurança nesta versão (porte Pequeno).
 
 ## 5. Testes automatizados
@@ -308,7 +308,7 @@ Cada marco terá um roteiro em `docs/testes/marco-NN.md` (gerado na Fase 6) com:
 - Chrome/Edge e Firefox recentes (Safari best-effort).
 - 50 sessões sem degradação perceptível; carregamento < 1 s.
 - Nenhuma requisição de rede.
-- Aprovação explícita do usuário; registro em `PROGRESS.md`.
+- Aprovação explícita do usuário; registro na tabela de validações do `PROGRESS.md`.
 
 ## 9. Definição de pronto (global)
 
@@ -319,10 +319,10 @@ Uma etapa só é considerada concluída quando:
 - [ ] `npm run ci` passa (lint, formatação, testes, build).
 - [ ] Nenhum gate foi desativado/enfraquecido; nenhuma dependência nova sem aprovação.
 - [ ] Nenhum segredo ou dado sensível foi adicionado.
-- [ ] `PROGRESS.md` foi atualizado (estado, decisões, premissas, pendências).
+- [ ] `PROGRESS.md` foi substituído (estado atual e ponteiros) e `docs/historico.md` recebeu a entrada da etapa.
 - [ ] Em marco: roteiro humano executado, checklist de segurança/visual conferido e "aprovado" registrado.
 
-O relatório final da etapa deve listar: arquivos alterados, comandos executados e resultados, requisitos cobertos, pendências e riscos.
+O relatório final da etapa deve ser curto: resumo, requisitos cobertos, gates, branch/commit e pendências; detalhes ficam no commit e no CI.
 
 ## 10. Riscos de qualidade e mitigação
 

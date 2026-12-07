@@ -4,8 +4,8 @@ Página HTML única, offline e em português para compor prompts estruturados em
 sessão tem título e conteúdo livre; o título vira uma tag HTML na saída (por exemplo, `Vaga 1` →
 `vaga_1`). A ordem dos cartões é a ordem usada ao copiar o resultado.
 
-O MVP está implementado e o marco **M2** (MVP completo) aguarda validação pelo roteiro humano
-[`docs/testes/marco-02.md`](docs/testes/marco-02.md) sobre o commit final da etapa.
+O MVP está implementado e o marco **M2** (MVP completo) foi aprovado em 2026-12-06, após o roteiro
+humano [`docs/testes/marco-02.md`](docs/testes/marco-02.md).
 
 ## Como usar
 
@@ -71,7 +71,8 @@ scripts/build.mjs          build de HTML único + CSP
 scripts/install-hooks.mjs  instalação do hook de pre-commit
 tests/                     testes automatizados
 docs/                      especificação, interfaces, arquitetura, ADRs, qualidade e etapas
-PROGRESS.md                estado atual, decisões, premissas e pendências
+PROGRESS.md                estado atual e ponteiros
+docs/historico.md          registro cronológico curto das etapas concluídas
 AGENTS.md                  regras para agentes que trabalharem neste repositório
 ```
 
@@ -123,6 +124,7 @@ Alterações locais só chegam ao Pages após integração e push autorizados.
 - [Tecnologias](docs/04-tecnologias.md) e [ADRs](docs/adr/)
 - [Qualidade, testes e segurança](docs/05-qualidade-e-testes.md)
 - [Plano de etapas](docs/06-plano-de-etapas.md)
+- [Histórico cronológico](docs/historico.md)
 - [Teste humano do marco 1](docs/testes/marco-01.md) e [marco 2](docs/testes/marco-02.md)
 
 ## Licença

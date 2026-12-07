@@ -1,0 +1,39 @@
+# Histórico — promptador-html
+
+> Registro cronológico curto das etapas concluídas. Apenas consulta; não ler na abertura da sessão.
+> O estado atual e os ponteiros ficam em `PROGRESS.md`.
+
+## Fases 0–6 — Definição (2026-12-06)
+
+Porte Pequeno, escopo do MVP, especificação, interfaces, arquitetura, tecnologias/ADRs, qualidade e plano de etapas aprovados.
+Documentos e setup inicial no commit `789748c`.
+
+## Etapa 0 — Preparação (Fase 7) (2026-12-06)
+
+Repositório, tooling, build único com CSP, CI/Pages, gitleaks, Dependabot, hooks e shell mínimo.
+Publicação validada no GitHub Pages; commits `789748c`–`b44c7ea`.
+
+## Fase 8 — Prompts de execução e revisão (2026-12-06)
+
+Prompts das etapas 0–4 e prompt de revisão independente, com escopo, gates, política de Git e paradas para aprovação.
+Commit `7a217ce`.
+
+## Etapa 1 — Domínio e build (2026-12-06)
+
+Funções puras de domínio, testes unitários e varredura estática de segurança; build único com CSP por hashes.
+Commit `f44e246`; política de Git por etapa ajustada em `c9e3116`/`0357164`; aprovada pelo usuário.
+
+## Etapa 2 — Sessões, saída e cópia (M1) (2026-12-06)
+
+Sessões em memória, adicionar/editar/remover/colapsar, sugestões, cópia com fallback e shell da Fase 2.
+Commits `42370b9`–`99e3d9b`; M1 aprovado pelo usuário.
+
+## Etapa 3 — Persistência, tema e restauração (2026-12-06)
+
+Persistência versionada com validação e storage injetável, autosave com debounce, restauração, tema claro/escuro e avisos.
+Commits `fdf7069`–`b8a1804`; aprovada pelo usuário.
+
+## Etapa 4 — Reordenação, acessibilidade e acabamento (M2) (2026-12-06)
+
+Drag-and-drop por mouse, acessibilidade, desempenho com 50 sessões, README final e publicação no Pages.
+Commits `6bf393f`–`9696344`; M2 aprovado pelo usuário.

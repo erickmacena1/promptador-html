@@ -1,9 +1,9 @@
 # AGENTS.md — regras para agentes
 
-Este arquivo vale para qualquer agente de IA que trabalhe no `promptador-html`. O estado vivo do
-projeto está em `PROGRESS.md`; o produto, as interfaces, a arquitetura e os requisitos aprovados
-estão em `docs/01` a `docs/04`. Não invente requisitos nem antecipe funcionalidades de etapas
-futuras.
+Este arquivo vale para qualquer agente de IA que trabalhe no `promptador-html`. O estado atual do
+projeto está em `PROGRESS.md`; o histórico cronológico, apenas para consulta, em
+`docs/historico.md`. O produto, as interfaces, a arquitetura e os requisitos aprovados estão em
+`docs/01` a `docs/04`. Não invente requisitos nem antecipe funcionalidades de etapas futuras.
 
 ## 1. Projeto
 
@@ -64,29 +64,45 @@ O CI é a fonte de verdade. O hook de pre-commit é conveniência local, não su
   gate falhar, corrija a causa ou pare e peça decisão.
 - Não adicione dependências sem aprovação. O runtime deve continuar com zero dependências.
 - O agente não aprova o próprio trabalho. M1 e M2 só fecham com o roteiro humano aplicado e o
-  "aprovado" registrado em `PROGRESS.md`.
+  "aprovado" registrado na tabela de validações do `PROGRESS.md`.
 - Verificação final pelo modelo é opcional, **não recomendada** e só pode ocorrer por pedido
-  explícito do usuário. Se acontecer, registre em `PROGRESS.md` que foi feita pelo modelo e que não
-  é recomendada. Nunca adote isso por conta própria.
+  explícito do usuário. Se acontecer, registre na tabela de validações do `PROGRESS.md` que foi
+  feita pelo modelo e que não é recomendada. Nunca adote isso por conta própria.
 - Revisões independentes rodam em contexto limpo, listam achados por prioridade e **não corrigem
   nada sem aprovação**.
 
-## 6. Fluxo de trabalho
+## 6. Estado e histórico
+
+- `PROGRESS.md` guarda só o estado atual e ponteiros: porte, fase e etapa atuais, próximo passo,
+  pendências abertas, decisões em uma linha com link para o ADR ou documento, e a tabela de
+  validações (fase, entrega, quem validou, data). Atualize substituindo: remova o que ficou
+  obsoleto e resolva contradições. Nunca registre nele hashes de arquivos, IDs de execução de CI,
+  contagem de testes, lista de arquivos alterados nem detalhes de implementação. Isso fica no
+  commit, no CI e no código.
+- `docs/historico.md` é um registro cronológico curto: 2 a 4 linhas por etapa concluída com o que
+  foi entregue, o commit e a data. Serve só para consulta; não leia na abertura da sessão.
+- Ao fim de cada execução, substitua o estado em `PROGRESS.md`, acrescente a entrada curta em
+  `docs/historico.md`, faça o commit conforme a regra de Git e entregue o relatório curto.
+- Os prompts de etapa também exigem a atualização de `docs/historico.md` ao final.
+
+## 7. Fluxo de trabalho
 
 1. Leia `PROGRESS.md`, `docs/05-qualidade-e-testes.md` e `docs/06-plano-de-etapas.md`; confirme a
-   fase/etapa atual e a aprovação da etapa anterior.
+   fase/etapa atual e a aprovação da etapa anterior. Não leia `docs/historico.md` na abertura.
 2. Confirme que a árvore está limpa e crie/alterne para a branch `etapa-NN` a partir da base
    aprovada. Se houver alterações alheias ou a base não contiver a etapa anterior, pare e peça
    decisão.
 3. Trabalhe apenas no escopo da etapa aprovada; não altere nada fora dele.
 4. Atualize testes e documentação afetada.
 5. Rode `npm run ci`.
-6. Atualize `PROGRESS.md` (fase, etapa, decisões, premissas, pendências e validações) antes do
-   commit final.
+6. Atualize `PROGRESS.md` substituindo o conteúdo (estado atual e ponteiros, conforme §6) e
+   acrescente a entrada curta da etapa em `docs/historico.md` antes do commit final.
 7. Faça commits pequenos e coerentes na branch da etapa, em pt-BR e no padrão Conventional
-   Commits, citando os IDs de requisitos; o commit final inclui o `PROGRESS.md` atualizado.
+   Commits, citando os IDs de requisitos; o commit final inclui o `PROGRESS.md` e o
+   `docs/historico.md` atualizados.
 8. Confirme `git status --short` vazio e informe a branch e o hash curto do commit final.
-9. Pare e apresente o relatório da etapa; não avance sem "aprovado".
+9. Pare e apresente o relatório curto da etapa (resumo, requisitos cobertos, gates, branch/commit
+   e pendências); não avance sem "aprovado".
 
 Commits locais de implementação são autorizados apenas no escopo da etapa e na branch
 `etapa-NN`, conforme o prompt da etapa. Ajustes de documentação/processo podem ser commitados na
