@@ -37,3 +37,8 @@ Commits `fdf7069`–`b8a1804`; aprovada pelo usuário.
 
 Drag-and-drop por mouse, acessibilidade, desempenho com 50 sessões, README final e publicação no Pages.
 Commits `6bf393f`–`9696344`; M2 aprovado pelo usuário.
+
+## Reorganização documental (2026-12-07)
+
+Ideias podadas movidas para `docs/ideias.md` (commit `4e807b6`); estado atual e histórico separados em `PROGRESS.md` e `docs/historico.md`.
+Regras de estado e relatório curto aplicadas em `68fa228`.
