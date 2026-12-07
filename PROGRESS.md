@@ -5,16 +5,17 @@
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0).
-- **Fase atual:** 9 — Execução do ciclo de evolução (fases 0 a 8 concluídas; C-E1 pronta, aguardando execução).
-- **Etapa atual:** C-E1 — Responsividade mobile e reordenação por setas (prompt desta etapa: `docs/prompts/etapa-05.md`).
-- **Próximo passo:** iniciar a Fase 9 com o prompt `docs/prompts/etapa-05.md` em sessão nova, contexto limpo; após concluir, seguir C-E2 (`docs/prompts/etapa-06.md`) e C-E3 (`docs/prompts/etapa-07.md`).
+- **Fase atual:** 9 — Execução do ciclo de evolução (fases 0 a 8 concluídas; C-E1 concluída, aguardando aprovação humana).
+- **Etapa atual:** C-E1 — Responsividade mobile e reordenação por setas (concluída em 2026-12-07; implementação na branch `etapa-05`).
+- **Próximo passo:** após a aprovação humana do C-E1, iniciar a Fase 9 com o prompt `docs/prompts/etapa-06.md` (C-E2) em sessão nova, contexto limpo; depois, C-E3 (`docs/prompts/etapa-07.md`).
 - **Atualizado em:** 2026-12-07.
 
 ## Pendências
 
-- [ ] Iniciar a Fase 9 com o prompt `docs/prompts/etapa-05.md` (C-E1) em sessão nova.
+- [ ] Aprovar a Etapa C-E1 (responsividade mobile e reordenação por setas) com o roteiro humano aplicado.
 - [ ] Executar a revisão independente após as etapas do ciclo.
 - [ ] Definir a licença do repositório.
+- [ ] Iniciar a Fase 9 com o prompt `docs/prompts/etapa-06.md` (C-E2) em sessão nova, após a aprovação.
 
 ## Decisões
 
@@ -41,6 +42,7 @@
 - **D-021:** Sugestões derivadas dos títulos válidos atuais, sem duplicatas case-insensitive e na ordem de primeira aparição; acessibilidade revisada com labels, ARIA, foco visível e tabulação nativa. Ver [docs/02](docs/02-interfaces.md).
 - **D-022:** Responsividade mobile com prioridade igual à desktop (mobile e desktop têm a mesma prioridade).
 - **D-023:** Instalação PWA com manifest e service worker nativos (cache-first), sem dependências; ADR-006.
+- **D-024:** Setas ↑/↓ como alternativa de reordenação no mobile (RF-05 alterado); arrastar por mouse preservado; arrastar por toque fora do escopo. Ver [interfaces](docs/02-interfaces.md) e [arquitetura](docs/03-arquitetura.md).
 
 ## Validações
 

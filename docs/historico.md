@@ -41,3 +41,7 @@ Prettier configurado com `proseWrap: "never"` e parágrafos dos documentos reuni
 ## Ciclo de evolução — Novas funcionalidades (2026-12-07)
 
 Fases 1 a 6 concluídas com aprovação humana: especificação v1.3 (delta), impacto, interfaces v1.1 (delta), arquitetura v1.2 + ADR-006, qualidade e testes v1.2 (delta) e plano de etapas com as etapas C-E1/C-E2/C-E3. Entrega das etapas prevista em sequência por risco crescente.
+
+## Ciclo C-E1 — Responsividade mobile e reordenação por setas (2026-12-07)
+
+Setas ↑/↓ como alternativa de reordenação no mobile com persistência da nova ordem (RF-05) e layout ajustado para viewport mínima de 320 px sem scroll horizontal (RF-16, CS-06). Commits `9c48fa9`–`75b18bb`; `npm run ci` verde. Aguardando aprovação humana.
