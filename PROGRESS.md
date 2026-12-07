@@ -5,16 +5,15 @@
 ## Estado
 
 - **Porte:** Pequeno (aprovado na Fase 0).
-- **Fase atual:** 7 — Preparação do ciclo de evolução (concluída).
-- **Etapa atual:** — (aguardando a Fase 8 concluir a geração dos prompts; etapas do ciclo C-E1/C-E2/C-E3 definidas no plano).
-- **Próximo passo:** concluir a Fase 8 — gerar os prompts de execução das etapas C-E1, C-E2 e C-E3 em `docs/prompts/`; depois, iniciar a Fase 9 com o prompt de C-E1 em sessão nova.
+- **Fase atual:** 9 — Execução do ciclo de evolução (fases 0 a 8 concluídas; C-E1 pronta, aguardando execução).
+- **Etapa atual:** C-E1 — Responsividade mobile e reordenação por setas (aguardando sessão nova com `docs/prompts/etapa-05.md`).
+- **Próximo passo:** iniciar a Fase 9 com o prompt da etapa C-E1 em sessão nova, contexto limpo; após concluir, seguir C-E2 e C-E3.
 - **Atualizado em:** 2026-12-07.
 
 ## Pendências
 
-- [ ] Concluir a Fase 8 — gerar os prompts de execução das etapas do ciclo.
 - [ ] Iniciar a Fase 9 com o prompt da etapa C-E1 em sessão nova.
-- [ ] Executar a revisão independente após o M2 e decidir sobre os achados; correções só com aprovação do usuário.
+- [ ] Executar a revisão independente após as etapas do ciclo.
 - [ ] Definir a licença do repositório.
 
 ## Decisões
@@ -45,26 +44,28 @@
 
 ## Validações
 
-| Fase | Entrega                                                 | Validado por | Data       |
-| ---- | ------------------------------------------------------- | ------------ | ---------- |
-| 0    | Porte Pequeno e escopo do MVP                           | humano       | 2026-12-06 |
-| 1    | Especificação v1.0 (atual v1.2)                         | humano       | 2026-12-06 |
-| 2    | Interfaces v1.0                                         | humano       | 2026-12-06 |
-| 3    | Arquitetura v1.0 (atual v1.1)                           | humano       | 2026-12-06 |
-| 4    | Tecnologias v1.1 + ADRs 001–005                         | humano       | 2026-12-06 |
-| 5    | Qualidade e testes v1.0 + ajuste de slug (D-015/P-08)   | humano       | 2026-12-06 |
-| 6    | Plano de etapas v1.0 + roteiros M1/M2                   | humano       | 2026-12-06 |
-| 7    | Setup local, CI e hooks                                 | humano       | 2026-12-06 |
-| 7b   | Publicação no GitHub Pages                              | agente       | 2026-12-06 |
-| 8    | Prompts de execução e revisão                           | humano       | 2026-12-06 |
-| 9    | Etapa 1 — domínio e build                               | humano       | 2026-12-06 |
-| 9    | Etapa 2 — sessões, saída e cópia (M1)                   | humano       | 2026-12-06 |
-| 9    | Etapa 3 — persistência, tema e restauração              | humano       | 2026-12-06 |
-| 9    | Etapa 4 — reordenação, acessibilidade e acabamento (M2) | humano       | 2026-12-06 |
-| 9b   | Integração de E3/E4 em `main` e publicação no Pages     | agente       | 2026-12-06 |
-| 1    | Ciclo de evolução — especificação v1.3 (delta)          | humano       | 2026-12-07 |
-| 2    | Ciclo de evolução — análise de impacto                  | humano       | 2026-12-07 |
-| 3    | Ciclo de evolução — interfaces v1.1 (delta)             | humano       | 2026-12-07 |
-| 4    | Ciclo de evolução — arquitetura v1.2 + ADR-006          | humano       | 2026-12-07 |
-| 5    | Ciclo de evolução — qualidade e testes v1.2 (delta)     | humano       | 2026-12-07 |
-| 6    | Ciclo de evolução — plano de etapas (seção 10)          | humano       | 2026-12-07 |
+| Fase | Entrega                                                  | Validado por | Data       |
+| ---- | -------------------------------------------------------- | ------------ | ---------- |
+| 0    | Porte Pequeno e escopo do MVP                            | humano       | 2026-12-06 |
+| 1    | Especificação v1.0 (atual v1.2)                          | humano       | 2026-12-06 |
+| 2    | Interfaces v1.0                                          | humano       | 2026-12-06 |
+| 3    | Arquitetura v1.0 (atual v1.1)                            | humano       | 2026-12-06 |
+| 4    | Tecnologias v1.1 + ADRs 001–005                          | humano       | 2026-12-06 |
+| 5    | Qualidade e testes v1.0 + ajuste de slug (D-015/P-08)    | humano       | 2026-12-06 |
+| 6    | Plano de etapas v1.0 + roteiros M1/M2                    | humano       | 2026-12-06 |
+| 7    | Setup local, CI e hooks                                  | humano       | 2026-12-06 |
+| 7b   | Publicação no GitHub Pages                               | agente       | 2026-12-06 |
+| 8    | Prompts de execução e revisão                            | humano       | 2026-12-06 |
+| 9    | Etapa 1 — domínio e build                                | humano       | 2026-12-06 |
+| 9    | Etapa 2 — sessões, saída e cópia (M1)                    | humano       | 2026-12-06 |
+| 9    | Etapa 3 — persistência, tema e restauração               | humano       | 2026-12-06 |
+| 9    | Etapa 4 — reordenação, acessibilidade e acabamento (M2)  | humano       | 2026-12-06 |
+| 9b   | Integração de E3/E4 em `main` e publicação no Pages      | agente       | 2026-12-06 |
+| 1    | Ciclo de evolução — especificação v1.3 (delta)           | humano       | 2026-12-07 |
+| 2    | Ciclo de evolução — análise de impacto                   | humano       | 2026-12-07 |
+| 3    | Ciclo de evolução — interfaces v1.1 (delta)              | humano       | 2026-12-07 |
+| 4    | Ciclo de evolução — arquitetura v1.2 + ADR-006           | humano       | 2026-12-07 |
+| 5    | Ciclo de evolução — qualidade e testes v1.2 (delta)      | humano       | 2026-12-07 |
+| 6    | Ciclo de evolução — plano de etapas (seção 10)           | humano       | 2026-12-07 |
+| 7    | Ciclo de evolução — preparação do ciclo                  | humano       | 2026-12-07 |
+| 8    | Ciclo de evolução — geração dos prompts (C-E1/C-E2/C-E3) | humano       | 2026-12-07 |
