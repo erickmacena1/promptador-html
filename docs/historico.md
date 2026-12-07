@@ -33,3 +33,7 @@ Drag-and-drop por mouse, acessibilidade, desempenho com 50 sessões, README fina
 ## Reorganização documental (2026-12-07)
 
 Ideias podadas movidas para `docs/ideias.md` (commit `4e807b6`); estado atual e histórico separados em `PROGRESS.md` e `docs/historico.md`. Regras de estado e relatório curto aplicadas em `68fa228`.
+
+## Padronização de Markdown (2026-12-07)
+
+Prettier configurado com `proseWrap: "never"` e parágrafos dos documentos reunidos em uma linha (commit `efaee2c`).
