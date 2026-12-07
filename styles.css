@@ -314,7 +314,8 @@ p {
 }
 
 .session-tag {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
   max-width: 14rem;
   overflow: hidden;
   padding: 0.15rem 0.45rem;
@@ -428,6 +429,18 @@ p {
 
   .session-tag {
     max-width: 8rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .drag-handle {
+    display: none;
+  }
+}
+
+@media (pointer: fine) {
+  .move-button {
+    display: none;
   }
 }
 
