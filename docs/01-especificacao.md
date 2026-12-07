@@ -1,8 +1,8 @@
 # 01 — Especificação: promptador-html
 
-- **Versão:** 1.1 (aprovada)
-- **Data:** 2026-12-06
-- **Status:** aprovada (Fase 1; ajuste de slug aprovado na Fase 5)
+- **Versão:** 1.2 (reorganização documental)
+- **Data:** 2026-12-07
+- **Status:** aprovada (Fase 1; ajuste de slug aprovado na Fase 5); v1.2 move as listas de ideias para `docs/ideias.md` a pedido do usuário, sem alterar requisitos.
 - **Porte:** Pequeno
 
 ## 1. Problema
@@ -76,7 +76,7 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 - **P-04:** As sugestões de título vêm dos títulos existentes, únicos e sem diferenciar maiúsculas/minúsculas.
 - **P-05:** Na saída, o conteúdo é aparado nas extremidades (espaços e linhas em branco), preservando o interior; sessões colapsadas participam normalmente.
 - **P-06:** Navegadores-alvo: versões recentes de Chrome, Edge e Firefox; Safari em modo best-effort.
-- **P-07:** Um único prompt/workspace por navegador; múltiplos documentos ficam para o futuro.
+- **P-07:** Um único prompt/workspace por navegador.
 
 ## 9. Dúvidas em aberto
 
@@ -87,34 +87,16 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 - **Q-05:** Necessidade real de suporte a Safari; se sim, validar clipboard e drag-and-drop. (confirmar)
 - **Q-06:** Comportamento em erro de quota do `localStorage`. (Fase 5)
 
-## 10. Fora de escopo (MVP)
+## 10. Ideias podadas ou adiadas
 
-- Banco de dados, backend, autenticação, sincronização e compartilhamento.
-- Responsividade mobile e arrastar por toque.
-- Markdown com destaque de sintaxe.
-- Encadeamento/aninhamento de sessões.
-- PWA/instalação.
-- Múltiplos prompts salvos.
-- Importação/exportação, histórico/undo e atalhos de teclado.
-- Lista fixa ou gerenciável de seções comuns (nesta versão, apenas sugestões dos títulos já usados).
+As ideias fora do escopo, adiadas ou descartadas ficam em `docs/ideias.md`, arquivo de consulta;
+consultar apenas quando o usuário pedir. Não repetir esses itens nesta especificação nem no
+`PROGRESS.md`. As restrições inegociáveis permanecem na §7.
 
-## 11. Nice to have (talvez nesta versão)
+## 11. Riscos
 
-- Nenhum item pendente: as sugestões de títulos foram incorporadas ao MVP.
-
-## 12. Futuro (versões posteriores)
-
-- Responsividade mobile e reordenação por toque.
-- Sessões aninhadas.
-- Markdown com destaque de sintaxe.
-- PWA instalável e pacote baixável.
-- Lista de sessões comuns gerenciável.
-- Múltiplos prompts salvos, importação/exportação e undo.
-
-## 13. Riscos
-
-- **R-01 — Perda de dados:** limpar os dados do navegador apaga o prompt. Mitigação: autosave e documentação; exportação fica para o futuro.
+- **R-01 — Perda de dados:** limpar os dados do navegador apaga o prompt. Mitigação: autosave e documentação.
 - **R-02 — Clipboard bloqueado:** `file://` ou permissão negada podem impedir a cópia. Mitigação: fallback e mensagem de erro.
 - **R-03 — Drag-and-drop:** bugs de reordenação e persistência. Mitigação: testes automatizados de ordenação e roteiro manual.
 - **R-04 — Tag inválida:** título que gera slug vazio. Mitigação: rejeitar com aviso (RF-08).
-- **R-05 — Escopo crescer:** extras puxarem o MVP para Médio. Mitigação: manter a lista de fora de escopo e revisar a cada marco.
+- **R-05 — Escopo crescer:** extras puxarem o MVP para Médio. Mitigação: manter as ideias podadas em `docs/ideias.md` e revisar a cada marco.
