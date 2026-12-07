@@ -418,6 +418,11 @@ p {
     row-gap: 0.25rem;
   }
 
+  .title-field {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
   .drag-handle {
     width: 1.25rem;
     height: 1.75rem;
