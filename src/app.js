@@ -278,7 +278,14 @@
     collapseButton.setAttribute('aria-expanded', String(!session.collapsed));
   }
 
-  function updateSessionLabels(session, collapseButton, removeButton, dragHandle) {
+  function updateSessionLabels(
+    session,
+    collapseButton,
+    removeButton,
+    dragHandle,
+    moveUpButton,
+    moveDownButton,
+  ) {
     const action = session.collapsed ? 'Expandir' : 'Recolher';
 
     collapseButton.setAttribute('aria-label', `${action} sessão: ${session.title}`);
@@ -287,6 +294,8 @@
       'aria-label',
       `Arraste a sessão "${session.title}" para reordenar com o mouse`,
     );
+    moveUpButton.setAttribute('aria-label', `Mover a sessão "${session.title}" para a frente`);
+    moveDownButton.setAttribute('aria-label', `Mover a sessão "${session.title}" para trás`);
   }
 
   function setTag(tag, session) {
@@ -301,6 +310,8 @@
     const fragment = sessionTemplate.content.cloneNode(true);
     const card = fragment.querySelector('.session-card');
     const dragHandle = fragment.querySelector('.drag-handle');
+    const moveUpButton = fragment.querySelector('.move-up-button');
+    const moveDownButton = fragment.querySelector('.move-down-button');
     const collapseButton = fragment.querySelector('.collapse-button');
     const titleLabel = fragment.querySelector('[data-role="title-label"]');
     const titleField = fragment.querySelector('[data-role="title"]');
@@ -330,14 +341,28 @@
     contentField.value = session.content;
     setTag(tag, session);
     applyCollapsedState(session, body, collapseButton);
-    updateSessionLabels(session, collapseButton, removeButton, dragHandle);
+    updateSessionLabels(
+      session,
+      collapseButton,
+      removeButton,
+      dragHandle,
+      moveUpButton,
+      moveDownButton,
+    );
 
     titleField.addEventListener('input', () => {
       if (isValidTitle(titleField.value)) {
         session.title = titleField.value.trim();
         setTag(tag, session);
         titleField.removeAttribute('aria-invalid');
-        updateSessionLabels(session, collapseButton, removeButton, dragHandle);
+        updateSessionLabels(
+          session,
+          collapseButton,
+          removeButton,
+          dragHandle,
+          moveUpButton,
+          moveDownButton,
+        );
         renderSuggestions();
         scheduleSave();
         return;
@@ -353,7 +378,14 @@
       titleField.value = session.title;
       setTag(tag, session);
       titleField.removeAttribute('aria-invalid');
-      updateSessionLabels(session, collapseButton, removeButton, dragHandle);
+      updateSessionLabels(
+        session,
+        collapseButton,
+        removeButton,
+        dragHandle,
+        moveUpButton,
+        moveDownButton,
+      );
       renderSuggestions();
     });
 
@@ -366,7 +398,14 @@
     collapseButton.addEventListener('click', () => {
       session.collapsed = !session.collapsed;
       applyCollapsedState(session, body, collapseButton);
-      updateSessionLabels(session, collapseButton, removeButton, dragHandle);
+      updateSessionLabels(
+        session,
+        collapseButton,
+        removeButton,
+        dragHandle,
+        moveUpButton,
+        moveDownButton,
+      );
       scheduleSave();
     });
 
@@ -391,6 +430,9 @@
       renderSuggestions();
       scheduleSave();
     });
+
+    moveUpButton.addEventListener('click', () => moveSession(session, -1));
+    moveDownButton.addEventListener('click', () => moveSession(session, 1));
 
     return { fragment, contentField };
   }
@@ -528,6 +570,26 @@
     event.preventDefault();
     clearDragState();
   });
+
+  function moveSession(session, offset) {
+    const index = state.sessions.indexOf(session);
+
+    if (index === -1) {
+      return false;
+    }
+
+    const targetIndex = index + offset;
+
+    if (targetIndex < 0 || targetIndex > state.sessions.length - 1) {
+      return false;
+    }
+
+    state.sessions = reorderById(state.sessions, session.id, targetIndex);
+    reorderSessionCards();
+    saveNow();
+
+    return true;
+  }
 
   function addSession(title) {
     const session = {
