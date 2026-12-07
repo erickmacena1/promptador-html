@@ -44,4 +44,4 @@ Fases 1 a 6 concluídas com aprovação humana: especificação v1.3 (delta), im
 
 ## Ciclo C-E1 — Responsividade mobile e reordenação por setas (2026-12-07)
 
-Setas ↑/↓ como alternativa de reordenação no mobile com persistência da nova ordem (RF-05) e layout ajustado para viewport mínima de 320 px sem scroll horizontal (RF-16, CS-06); corrigidos achados de layout (handle de arraste oculto no mobile, setas ocultas no desktop, tag com shrink). Commits `9c48fa9`–`93b29ed`; `npm run ci` verde. Aguardando aprovação humana.
+Setas ↑/↓ como alternativa de reordenação no mobile com persistência da nova ordem (RF-05) e layout ajustado para viewport mínima de 320 px sem scroll horizontal (RF-16, CS-06); correções de achados (handle de arraste oculto no mobile, setas ocultas no desktop, tag com shrink e, depois, layout de tag em segunda linha no mobile). Commits `9c48fa9`–`9b7ae5a`; `npm run ci` verde. Aguardando aprovação humana.
