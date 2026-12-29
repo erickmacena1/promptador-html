@@ -9,8 +9,8 @@
 
 Validar manualmente os fluxos críticos do app no estado final: sessões, sugestões, saída e cópia, tema, persistência, resiliência, reordenação, responsividade mobile, segurança, acessibilidade e publicação.
 
-- Cobre os fluxos J-01 a J-06 da especificação e o contrato visual e de interação do ciclo 02 (RF-04, RF-08, RF-17, RF-18, RF-19 e RF-20).
-- O PWA (J-06, RF-19, CS-07) é coberto pelo Bloco J em `http://localhost:8080/`/Pages HTTPS; a instalação real em dispositivo e o prompt nativo ficam registrados quando houver Chrome Android/desktop disponível (ver `docs/testes/marco-03.md`).
+- Cobre os fluxos J-01 a J-06 de `docs/02-interfaces.md` §2 e o contrato visual e de interação do ciclo 02 (RF-04, RF-08, RF-17, RF-18, RF-19 e RF-20).
+- O PWA (J-06, RF-19, CS-07) é coberto pelo Bloco J em `http://localhost:8080/`/Pages HTTPS; a instalação real em dispositivo e o prompt nativo ficam registrados quando houver Chrome Android/desktop disponível (bloco J8), e os passos não executáveis permanecem como limitações conhecidas em `docs/01-especificacao.md` §11 e no README.
 - Este roteiro não registra resultados de execuções anteriores; a cada execução, registre o resultado no relatório da entrega/ciclo e na tabela de validações do `PROGRESS.md`.
 
 ## 2. Ambiente e dados de teste

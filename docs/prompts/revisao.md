@@ -36,7 +36,6 @@ Leia integralmente:
 - `docs/05-qualidade-e-testes.md`
 - `docs/06-plano-de-etapas.md`
 - `docs/testes/regressao.md`
-- `docs/testes/marco-03.md` (quando a entrega for C-E3/M3)
 - `docs/design/estilo-base.md`, as capturas em `docs/design/telas/` e os ícones em `docs/design/icones/`
 - `README.md`
 - `index.html`, `styles.css`, `manifest.webmanifest`, `assets/icons/`
@@ -53,7 +52,7 @@ Identifique no início qual entrega ou ciclo está sendo revisado, com base no `
 ### 4.1 Escopo e rastreabilidade
 
 - Confira cada RF/RNF/CS aplicável à entrega e a rastreabilidade em `docs/06-plano-de-etapas.md` e `docs/02-interfaces.md` §7.
-- Verifique se o fora de escopo continua fora: aninhamento, markdown, múltiplos prompts, importação/exportação, undo, lista fixa de seções, atalhos, reordenação por teclado no desktop, arrastar por toque, aviso manual de nova versão e tela de ajuda de instalação. RF-17 a RF-20 pertencem ao ciclo 02; confira o escopo da entrega revisada.
+- Verifique se o fora de escopo continua fora: aninhamento, markdown, múltiplos prompts, importação/exportação, undo, lista fixa de seções, atalhos, reordenação por teclado no desktop, arrastar por toque, aviso manual de nova versão e tela de ajuda de instalação. RF-17 a RF-20 fazem parte do escopo atual; confira o escopo da entrega revisada.
 - Verifique se nenhum requisito aprovado foi alterado silenciosamente e se nenhuma decisão foi inventada no código/documentação.
 - Confira se a documentação e `PROGRESS.md` descrevem o que realmente foi entregue, sem aprovação fabricada.
 

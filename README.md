@@ -2,7 +2,7 @@
 
 Página HTML única, offline e em português para compor prompts estruturados em **sessões**. Cada sessão tem título e conteúdo livre; o título vira uma tag HTML na saída (por exemplo, `Vaga 1` → `vaga_1` e `Pós-venda` → `pos_venda`). A ordem dos cartões é a ordem usada ao copiar o resultado.
 
-O app funciona em desktop e mobile (a partir de 320 px). O MVP e os ciclos de evolução C-E1 (responsividade mobile e setas de reordenação), C-E2 (identidade visual "folha de prova", marca, link GitHub, remoção por pressão contínua e hífen em tag) e C-E3 (PWA instalável, cache offline e botão "Instalar app") estão implementados; o estado atual e o próximo passo ficam em `PROGRESS.md`.
+O app funciona em desktop e mobile (a partir de 320 px). O MVP e os ciclos de evolução C-E1 (responsividade mobile e setas de reordenação), C-E2 (identidade visual "folha de prova", marca, link GitHub, remoção por pressão contínua e hífen em tag) e C-E3 (PWA instalável, cache offline e botão "Instalar app") estão implementados; o estado atual e o próximo passo ficam em `PROGRESS.md`. A versão declarada no manifesto do pacote (`package.json`) é `0.1.0`.
 
 ## Como usar
 
@@ -67,7 +67,7 @@ PROGRESS.md                estado atual e ponteiros
 docs/historico.md          registro cronológico curto por ciclo
 docs/ideias.md             ideias podadas ou adiadas (consulta)
 docs/testes/regressao.md   roteiro manual consolidado de regressão
-docs/design/               estilo-base e capturas de referência
+docs/design/               estilo-base, capturas reais do app, marca e referências históricas
 docs/adr/README.md         índice dos ADRs
 docs/prompts/README.md     índice dos prompts
 AGENTS.md                  regras para agentes que trabalharem neste repositório
@@ -94,7 +94,7 @@ AGENTS.md                  regras para agentes que trabalharem neste repositóri
 
 ## Limitações conhecidas
 
-- **PWA:** a instalação e o cache offline exigem contexto seguro (GitHub Pages HTTPS ou `localhost`) e navegador compatível; em `file://` o app funciona como arquivo local sem instalação. O botão/linha "Instalar app" só aparece quando o navegador permite instalar, e a atualização de cache ocorre na próxima abertura/recarga, sem aviso na interface. A instalação real em dispositivo depende do prompt nativo de cada navegador (ver `docs/testes/marco-03.md`).
+- **PWA:** a instalação e o cache offline exigem contexto seguro (GitHub Pages HTTPS ou `localhost`) e navegador compatível; em `file://` o app funciona como arquivo local sem instalação. O botão/linha "Instalar app" só aparece quando o navegador permite instalar, e a atualização de cache ocorre na próxima abertura/recarga, sem aviso na interface. A instalação real em dispositivo depende do prompt nativo de cada navegador; a instalação e a atualização em Chrome Android/desktop não foram verificadas em dispositivo nesta versão (passos no roteiro de regressão manual).
 - Reordenação por toque e por teclado no desktop estão fora desta versão; no mobile há setas ↑/↓.
 - Sem importação/exportação, undo, múltiplos prompts, aninhamento de sessões ou markdown.
 - Os dados ficam apenas no navegador e podem ser perdidos ao limpar o armazenamento local.
@@ -107,7 +107,7 @@ O workflow `.github/workflows/ci.yml` executa lint, formatação, testes, build,
 
 A publicação está ativa em <https://erickmacena1.github.io/promptador-html/>. Cada push para `main`, após os gates, atualiza o Pages. O app também pode ser testado localmente via `file://` (`dist/promptador.html`) ou `http://localhost:8080/` (`dist/index.html`, PWA). Alterações locais só chegam ao Pages após integração e push autorizados.
 
-O repositório usa fluxo de PR ativo; a configuração de `.github/CODEOWNERS` e da proteção da `main` com checks obrigatórios está registrada como pendência em `PROGRESS.md`.
+O repositório usa fluxo de PR ativo com o check obrigatório **Qualidade**, ruleset de proteção da `main` e `.github/CODEOWNERS` aplicados; a pendência operacional de credencial do `gh` com escopo mínimo está registrada em `PROGRESS.md`.
 
 ## Documentação
 

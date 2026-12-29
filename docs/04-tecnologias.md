@@ -28,7 +28,7 @@ Versões exatas de Node e das dependências de desenvolvimento ficam em `package
 ```text
 .
 ├── index.html              # página de desenvolvimento (scripts clássicos)
-├── styles.css              # estilos do shell na nova identidade visual
+├── styles.css              # estilos do shell na identidade "folha de prova"
 ├── manifest.webmanifest    # manifesto do PWA (fonte)
 ├── assets/icons/           # ícones aprovados copiados de docs/design/icones/
 ├── src/
@@ -60,9 +60,9 @@ Versões exatas de Node e das dependências de desenvolvimento ficam em `package
 │   ├── 05-qualidade-e-testes.md
 │   ├── 06-plano-de-etapas.md
 │   ├── adr/                # ADRs 001–007 e README.md
-│   ├── design/             # briefing, estilo-base, entregas do designer, telas/, icones/ e referencia/
-│   ├── prompts/            # README.md, prompts de etapa e revisao.md
-│   ├── testes/             # regressao.md e roteiros de marco
+│   ├── design/             # estilo-base, telas/, icones/ e referencia/
+│   ├── prompts/            # README.md e revisao.md
+│   ├── testes/             # regressao.md
 │   ├── historico.md
 │   └── ideias.md
 ├── package.json
@@ -78,7 +78,7 @@ Versões exatas de Node e das dependências de desenvolvimento ficam em `package
 - `index.html` usa `<script defer src="src/domain.js">`, `src/persistence.js` e `src/app.js` (scripts clássicos), funcionando via `file://`.
 - `src/domain.js` e `src/persistence.js` usam exportação UMD-lite: `module.exports` no Node e namespace em `window` no navegador.
 - `src/sw.js` é um script clássico de service worker; o build substitui o marcador de versão do cache por um hash determinístico e gera `dist/sw.js`.
-- `dist/index.html` é a entrada PWA do GitHub Pages (referencia manifest, favicon e ícones locais e registra o service worker); `dist/promptador.html` é a cópia autocontida para baixar/abrir por `file://`, sem referências PWA externas. O restante do HTML/CSS/JS é comum aos dois (ADR-007).
+- `dist/index.html` é a entrada PWA do GitHub Pages (referencia manifest, favicon e ícones locais e registra o service worker); `dist/promptador.html` é a cópia autocontida para baixar/abrir por `file://`, sem referências PWA no `<head>` (manifest, favicons/ícones e registro). O CSS e o JS são comuns aos dois (ADR-007); o registro do service worker no JS só ocorre em contexto seguro HTTP/HTTPS e é ignorado em `file://`.
 - `dist/` também contém `manifest.webmanifest`, `sw.js` e `icons/`; o workflow do Pages publica todo o diretório.
 
 ## 3. Alternativas e trade-offs
@@ -179,7 +179,7 @@ Legenda: custo = esforço de implementação/manutenção; curva = aprendizado; 
 - **Chrome DevTools MCP** (disponível no ambiente): navegação, captura de tela, inspeção de console e rede, emulação de viewport/dispositivo, tema e rede offline (`Offline`), além de Lighthouse. Cobre a verificação visual, de console e de comportamento offline do PWA sem instalar novos pacotes.
 - **Pré-requisito de interface:** etapas com interface exigem agente de execução com modelo capaz de ver imagens (para comparar capturas com `docs/design/telas/`).
 - **Limitação assumida:** a instalação PWA real em Chrome Android/desktop e o prompt nativo de instalação continuam validados no roteiro humano (`docs/testes/regressao.md`); o agente verifica manifest, service worker, cache offline e botão pela emulação/Lighthouse e pelo DevTools.
-- Nenhuma ferramenta nova é necessária neste ciclo; nenhum segredo ou permissão adicional é envolvido.
+- Nenhuma ferramenta adicional ou segredo é necessário para a verificação.
 
 ## 4. Adequação a agentes de IA
 

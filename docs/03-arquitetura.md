@@ -66,7 +66,7 @@ Integrações externas: **nenhuma**. Recursos (CSS, JS, ícones, manifest e serv
 
 ## 3. Modelo de dados
 
-Chave de persistência: `promptador-html:state:v1` (sem migração neste ciclo; formato e validação preservados).
+Chave de persistência: `promptador-html:state:v1` (sem migração; formato e validação preservados).
 
 ```json
 {
@@ -182,7 +182,7 @@ Autosave com debounce curto (300 ms) para não gravar a cada tecla. O estado em 
 - Falha de quota/`SecurityError`: capturar, manter o estado em memória e mostrar aviso não bloqueante; a próxima alteração tenta gravar novamente.
 - Dados corrompidos: iniciar vazio com aviso; não sobrescrever até a primeira alteração válida.
 - Múltiplas abas: não suportado no MVP; prevalece a última gravação. Fora de escopo.
-- Nenhuma migração de dados neste ciclo; o formato v1 permanece compatível.
+- Nenhuma migração de dados; o formato v1 permanece compatível.
 
 ## 7. Clipboard e tema
 
@@ -199,6 +199,7 @@ Autosave com debounce curto (300 ms) para não gravar a cada tecla. O estado em 
 - **Manifest:** `manifest.webmanifest` com `name`, `short_name`, `lang`, `start_url`, `scope`, `display: standalone`, cores (Papel/Tinta) e ícones 192/512 `any`, `maskable` e `monochrome`, referenciando os arquivos em `dist/icons/`.
 - **Service worker:** `sw.js` gerado a partir de `src/sw.js` com versão de cache injetada pelo build (hash determinístico dos artefatos). Na instalação, pré-cacheia o app shell local (`index.html`, manifest e ícones); em `fetch`, responde do cache (cache-first) e usa a rede só como fallback para recursos locais; em `activate`, remove caches com versão antiga e assume o controle dos clientes.
 - **Registro:** apenas em contexto seguro (`http:`/`https:` com suporte a `serviceWorker`); em `file://` ou sem suporte, ignorar sem erro e manter o app funcionando como arquivo local.
+- **HTMLs de distribuição:** `dist/index.html` e `dist/promptador.html` compartilham o mesmo CSS e JS; apenas o primeiro tem as referências PWA no `<head>` (manifest, favicons/ícones e registro do service worker). O JS compartilhado só registra o service worker em contexto seguro HTTP/HTTPS, de modo que `promptador.html` aberto por `file://` não registra nada (ADR-007).
 - **Atualização:** uma nova publicação gera novo hash de cache; o navegador baixa o novo `sw.js`, ativa e a próxima abertura/recarga usa a versão nova, sem aviso na interface.
 - **Instalação:** manifest + service worker habilitam a instalação no Chrome Android/desktop; o botão "Instalar app" usa o evento de instalação quando disponível, fica oculto quando o app já está instalado (`display-mode: standalone`) ou sem suporte; o mecanismo do navegador continua disponível.
 - **Falha de cache:** erros de `cache`/`fetch` são tratados sem quebrar o app; se o cache estiver indisponível, a requisição segue para a rede local (ou o app continua com o arquivo local em `file://`).
@@ -209,7 +210,7 @@ Autosave com debounce curto (300 ms) para não gravar a cada tecla. O estado em 
 - Sem telemetria, analytics, fontes externas, CDNs ou qualquer requisição de rede externa; o service worker só busca recursos locais da mesma origem e nunca envia dados do usuário.
 - Renderização sempre por `textContent`/`value`; nunca `innerHTML` com dados do usuário (RNF-05).
 - Sem segredos no código ou no repositório; `.env` não é necessário.
-- O `localStorage` é legível por scripts da mesma origem; o artefato de distribuição recebe CSP restritiva com hashes SHA-256 gerada pelo build — agora com `manifest-src 'self'`, `worker-src 'self'` e `img-src 'self' data:` (ver `docs/05-qualidade-e-testes.md` §6.2).
+- O `localStorage` é legível por scripts da mesma origem; o artefato de distribuição recebe CSP restritiva com hashes SHA-256 gerada pelo build, com `manifest-src 'self'`, `worker-src 'self'` e `img-src 'self' data:` (ver `docs/05-qualidade-e-testes.md` §6.2).
 - O link "GitHub" é estático, aponta para a URL aprovada (RF-18) e é a única URL externa permitida no código-fonte; o registro de segurança tem exceção estreita para ela.
 
 ## 11. Testabilidade

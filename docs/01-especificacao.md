@@ -77,7 +77,7 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 - Sem internet em tempo de execução.
 - Responsividade para mobile e desktop com mesma prioridade; instalação PWA em RF-19.
 - Limite prático do `localStorage` (cerca de 5 MB por origem); sem exportação nesta versão.
-- Entrega como página HTML autocontida, executável por arquivo local e publicada no GitHub Pages.
+- Entrega como página HTML autocontida, executável por arquivo local, e como PWA publicado no GitHub Pages (ADR-007).
 
 **Fora de escopo:** aninhamento de sessões, markdown, múltiplos prompts, importação/exportação, undo, reordenação por teclado no desktop, arrastar por toque, aviso manual de nova versão, tela de ajuda de instalação para navegadores sem suporte e personalização de marca pelo usuário.
 
@@ -93,7 +93,7 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 - **P-08:** Mobile e desktop têm a mesma prioridade de suporte.
 - **P-09:** A instalação PWA exige HTTPS (satisfeito pelo GitHub Pages) e service worker.
 - **P-10:** A marca/ícone serão gerados por ferramenta de IA, com prompt fornecido pelo agente.
-- **P-11:** O redesign cobre todas as telas, estados, temas e tamanhos; layout e identidade visual são definidos pelo designer, preservando RF-01 a RF-19 e os textos/mensagens atuais com os ajustes aprovados neste ciclo: remoção por pressão contínua (RF-04), hífen em tag (RF-08), rótulo de tema "Alternar para tema escuro/claro", "Mais opções" e "Segure para remover".
+- **P-11:** O redesign cobre todas as telas, estados, temas e tamanhos; layout e identidade visual estão em `docs/design/estilo-base.md`, preservando RF-01 a RF-19 e os textos/mensagens de `docs/02-interfaces.md` §4 (incluindo remoção por pressão contínua, hífen em tag e os rótulos "Alternar para tema escuro/claro", "Mais opções" e "Segure para remover").
 - **P-12:** O link "GitHub" (RF-18) aponta para `https://github.com/erickmacena1/promptador-html` em nova aba com `rel="noopener noreferrer"`; sem rodapé dedicado, com posição definida pelo design.
 - **P-13:** O PWA usa manifest e service worker nativos (ADR-006), com cache versionado por build e atualização automática na próxima abertura/recarga, sem aviso na interface.
 - **P-14:** O service worker atua em HTTPS (GitHub Pages) ou localhost; aberto por `file://`, o app continua funcionando offline como arquivo único, sem instalação PWA.
@@ -121,3 +121,4 @@ As ideias fora do escopo, adiadas ou descartadas ficam em `docs/ideias.md`, arqu
 - Sem importação/exportação, undo, múltiplos prompts ou aninhamento; múltiplas abas não são sincronizadas.
 - Os dados ficam apenas no `localStorage` (~5 MB) e podem ser perdidos ao limpar o navegador.
 - Safari é suportado em modo best-effort.
+- A instalação e a atualização reais do PWA em Chrome Android/desktop não foram verificadas em dispositivo nesta versão; o roteiro manual (`docs/testes/regressao.md`) cobre esses passos.

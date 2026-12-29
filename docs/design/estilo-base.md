@@ -3,7 +3,7 @@
 - **Versão:** 2.0
 - **Data:** 2026-12-29
 - **Status:** vigente
-- **Referências:** `docs/01-especificacao.md` v1.6, `docs/02-interfaces.md` v2.0, `docs/design/briefing.md`, `docs/design/estilo-base-ciclo02.md` (entrega do designer), capturas e ícones indexados em `docs/02-interfaces.md` §8.
+- **Referências:** `docs/01-especificacao.md` v1.6, `docs/02-interfaces.md` v2.0, capturas e ícones indexados em `docs/02-interfaces.md` §8; exportações originais do Stitch em `docs/design/referencia/` como histórico.
 
 ## 1. Direção visual
 
@@ -64,7 +64,7 @@
 
 ## 7. Marca
 
-- Símbolo "Sinal de prova" (pilcrow ¶ geométrico), com 12 arquivos em `docs/design/icones/` e contrato de uso em `docs/design/prompt-marca.md`; descrição e índice em `docs/02-interfaces.md` §5 e §8.
+- Símbolo "Sinal de prova" (pilcrow ¶ geométrico), com 12 arquivos em `docs/design/icones/`; descrição em `docs/02-interfaces.md` §5 e índice em §8.2.
 - No cabeçalho, usar o SVG inline `marca-simbolo-cor.svg` no tema claro ou `marca-simbolo-cor-escuro.svg` no tema escuro, em 28 px no desktop, 24 px no mobile e 20 px na tarja do menu; `marca-simbolo-mono.svg` para uso monocromático.
-- Favicon e ícones do PWA usam o tile Tinta com o símbolo; ver arquivos e usos em `docs/02-interfaces.md` §8.
-- As capturas de referência usam um placeholder geométrico; a marca final deve substituí-lo sem alterar layout, tamanhos ou cores de contorno.
+- Favicon e ícones do PWA usam o tile Tinta com o símbolo; ver arquivos e usos em `docs/02-interfaces.md` §8.2.
+- As capturas de `docs/design/telas/` são capturas reais do app com a marca final e dados sintéticos; as exportações originais do Stitch ficam em `docs/design/referencia/` como histórico.

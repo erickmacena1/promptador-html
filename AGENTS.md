@@ -8,7 +8,7 @@ Ponto de entrada curto para agentes. Leia `AGENTS.md` e `PROGRESS.md` no início
 - Stack: HTML5, CSS3 e JavaScript ES2022 vanilla, sem framework, com zero dependências em tempo de execução.
 - Estado atual, pendências e ponteiros: `PROGRESS.md`.
 - Documentos vivos: [especificação](docs/01-especificacao.md), [interfaces](docs/02-interfaces.md), [arquitetura](docs/03-arquitetura.md), [tecnologias](docs/04-tecnologias.md), [qualidade e testes](docs/05-qualidade-e-testes.md), [plano de etapas](docs/06-plano-de-etapas.md) e [estilo base](docs/design/estilo-base.md).
-- Consulta: [ADRs](docs/adr/README.md), [prompts](docs/prompts/README.md), [regressão manual](docs/testes/regressao.md), [roteiro do marco M3](docs/testes/marco-03.md), [histórico](docs/historico.md) e [ideias](docs/ideias.md).
+- Consulta: [ADRs](docs/adr/README.md), [prompts](docs/prompts/README.md), [regressão manual](docs/testes/regressao.md), [histórico](docs/historico.md) e [ideias](docs/ideias.md).
 - Não invente requisitos nem antecipe funcionalidades fora do escopo aprovado; IDs de requisitos, ADRs, etapas e marcos nunca são renumerados nem reutilizados.
 
 ## Comandos

@@ -7,8 +7,6 @@ Arquivo de consulta; consultar apenas quando o usuário pedir. Não ler na abert
 
 ## Nice to have (talvez nesta versão)
 
-- Nenhum item pendente.
-
 ## Futuro (versões posteriores)
 
 - **Encadeamento de sessões (sessões com filhos)** — Fase 0, 2026-12-06; motivo: muda o modelo para árvore, a interface e a saída.
@@ -16,7 +14,7 @@ Arquivo de consulta; consultar apenas quando o usuário pedir. Não ler na abert
 - **Lista de sessões comuns gerenciável pelo usuário** — Fase 1, 2026-12-06; motivo: no MVP, as sugestões dos títulos já usados bastam.
 - **Vários prompts salvos, com nome** — Fase 1, 2026-12-06; motivo: o MVP tem um único prompt/workspace; exigiria gestão de documentos.
 - **Importar e exportar o prompt** — Fase 1 (reafirmada na Fase 4), 2026-12-06; motivo: fora do MVP; útil para backup e portabilidade.
-- **Desfazer remoção (undo/histórico)** — Fase 2, 2026-12-06; motivo: a confirmação nativa cobre a remoção; undo exige histórico.
+- **Desfazer remoção (undo/histórico)** — Fase 2, 2026-12-06; reavaliada no fechamento 02, 2026-12-29; motivo: a remoção no ponteiro por pressão contínua (RF-04) não tem desfazer; undo exige histórico.
 - **Reordenar por teclado no desktop, substituindo o arrastar por mouse** — Fase 2, 2026-12-06; reavaliada no fechamento 01, 2026-12-29; motivo: arrastar no desktop tem uso pior e seria substituído por teclado.
 - **Reavaliar TypeScript se a complexidade crescer** — Fase 4, 2026-12-06; motivo: sem checagem de tipos no porte Pequeno.
 - **Barra inferior fixa ou botão flutuante de copiar no mobile** — Designer, ciclo 02, 2026-12-29; motivo: fora do escopo; o cabeçalho fixo mantém "Copiar resultado" acessível.

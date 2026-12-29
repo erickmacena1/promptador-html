@@ -142,14 +142,14 @@ Mobile (<48rem):
 
 ### 3.7 Estado vazio, cópia e avisos
 
-- **Sem sessões:** a lista é substituída por um slot tracejado com a mesma largura dos cartões, borda 1 px tracejada em Régua, fundo Folha, raio 10 px, altura mínima de 8 rem (7 rem em mobile) e padding 24 px 16 px, com a mensagem exata `Nenhuma sessão ainda. Adicione a primeira acima.` centralizada em 16 px Grafite; sem ilustração.
+- **Sem sessões:** a lista é substituída por um slot tracejado com a mesma largura dos cartões, borda 1 px tracejada em Régua, fundo Folha, raio 10 px, altura mínima de 8 rem (7 rem em `<30rem`) e padding 24 px 16 px, com a mensagem exata `Nenhuma sessão ainda. Adicione a primeira acima.` centralizada em 16 px Grafite; sem ilustração.
 - **Aviso/toast:** fixo na parte inferior central, acima da área segura (`env(safe-area-inset-bottom)`), largura máxima de `26rem`, largura `calc(100vw - 2rem)` no mobile, fundo Folha, borda 1 px Grafite, raio 10 px, sombra discreta, padding 12 px 14 px, ícone de 20 px (check em Tinta-verde para sucesso; alerta em Ferrugem para erro) e texto em 14 px/500 Tinta com quebra de linha; não é clicável e não bloqueia o conteúdo (`pointer-events: none`); sem botão de fechar.
 - Mensagens preservadas: `Copiado!` (~2 s), `Não foi possível copiar. Tente novamente.`, `Não foi possível restaurar os dados salvos. Começando um novo prompt.`, `Não foi possível acessar o armazenamento local. As alterações não serão salvas.` (~6 s) e `Não foi possível salvar as alterações. O prompt continua nesta sessão.` (~6 s); a região `aria-live` existente é preservada e cada aviso combina ícone, cor e texto.
 
 ### 3.8 PWA: instalação, offline e atualização
 
 - `dist/index.html` (GitHub Pages) referencia `manifest.webmanifest`, favicon e ícones locais e registra o service worker apenas em contexto seguro (HTTP/HTTPS); em `file://` o registro é ignorado sem erro e o app continua funcionando offline como arquivo local.
-- `dist/promptador.html` é a cópia autocontida para baixar/compartilhar, sem referências PWA externas (ADR-007).
+- `dist/promptador.html` é a cópia autocontida para baixar/compartilhar, sem referências PWA no `<head>` (manifest, favicons/ícones e registro); compartilha o CSS e o JS de `dist/index.html`, cujo registro do service worker só ocorre em contexto seguro HTTP/HTTPS e é ignorado em `file://` (ADR-007).
 - O service worker usa estratégia cache-first para o app shell local, com cache versionado por build e limpeza de caches antigos no `activate`; a atualização entra na próxima abertura/recarga, sem aviso.
 - O botão "Instalar app" aparece quando o navegador permite a instalação (evento de instalação disponível), fica oculto quando já instalado (modo standalone) ou sem suporte e não exibe mensagens novas; acioná-lo abre o prompt nativo de instalação.
 
@@ -189,21 +189,19 @@ Mobile (<48rem):
 | Cópia com erro | "Não foi possível copiar. Tente novamente." |
 | Remoção no ponteiro | Pressão contínua de 600 ms com anel de progresso; sem diálogo; sem undo. |
 | Remoção por teclado/tecnologia assistiva | Confirmação nativa: `Remover a sessão "{título}"? Esta ação não pode ser desfeita.` |
-| Dados corrompidos | Aviso discreto "Não foi possível restaurar os dados salvos. Começando um novo prompt." e estado vazio. |
-| Armazenamento indisponível | Aviso discreto "Não foi possível acessar o armazenamento local. As alterações não serão salvas." por ~6 s; edição continua em memória. |
+| Dados corrompidos ou ilegíveis | Estado vazio e aviso discreto "Não foi possível restaurar os dados salvos. Começando um novo prompt." (JSON inválido, versão desconhecida ou falha de leitura do `localStorage`). |
+| Armazenamento indisponível | Sem acesso à propriedade `localStorage`: aviso discreto "Não foi possível acessar o armazenamento local. As alterações não serão salvas." por ~6 s; edição continua em memória. |
 | Falha ao salvar | Aviso discreto "Não foi possível salvar as alterações. O prompt continua nesta sessão." por ~6 s; a próxima alteração tenta gravar novamente. |
 | Tema | Claro/escuro, persistido; inicial segue `prefers-color-scheme`; rótulo "Alternar para tema escuro/claro". |
 | Instalar app | Botão visível só quando instalável; oculto quando instalado ou sem suporte; sem mensagens novas. |
 | Menu mobile | "Mais opções", "Alternar para tema escuro/claro", "Instalar app" (condicional), "GitHub". |
 
-Textos novos aprovados neste ciclo: `Mais opções` (`aria-label` do gatilho), `Segure para remover` (descrição da lixeira) e `Alternar para tema escuro` / `Alternar para tema claro` (substitui o antigo `Ativar tema...`).
-
 ## 5. Identidade visual e marca
 
 - O sistema visual completo (paleta, tipografia, espaçamento, raios, sombras, componentes e acessibilidade) está em `docs/design/estilo-base.md` v2.0.
-- **Marca:** símbolo "Sinal de prova" (pilcrow ¶ geométrico), com arquivos em `docs/design/icones/` e contrato em `docs/design/prompt-marca.md`. No cabeçalho, usar `marca-simbolo-cor.svg` no tema claro ou `marca-simbolo-cor-escuro.svg` no tema escuro, inline, em 28 px no desktop, 24 px no mobile e 20 px na tarja do menu; `marca-simbolo-mono.svg` para uso monocromático.
+- **Marca:** símbolo "Sinal de prova" (pilcrow ¶ geométrico), com arquivos em `docs/design/icones/` e uso em `docs/design/estilo-base.md` §7. No cabeçalho, usar `marca-simbolo-cor.svg` no tema claro ou `marca-simbolo-cor-escuro.svg` no tema escuro, inline, em 28 px no desktop, 24 px no mobile e 20 px na tarja do menu; `marca-simbolo-mono.svg` para uso monocromático.
 - **Resumo de tokens:** Papel `#F3F2ED`/`#131512`, Folha `#FDFCF8`/`#1B1E1A`, Tinta `#191B17`/`#EEEBE0`, Grafite `#5E6259`/`#A7AC9F`, Régua `#D8D6CB`/`#343830`, Tinta-verde `#1C6B58`/`#6FD0B6`, Ferrugem `#A93122`/`#FF9180` (claro/escuro).
-- As capturas de referência usam um placeholder geométrico da marca; os SVGs finais o substituem sem alterar layout, tamanhos ou contornos.
+- As capturas de referência em `docs/design/telas/` são capturas reais do app com a marca final e dados sintéticos; as exportações originais do Stitch ficam em `docs/design/referencia/` como histórico.
 
 ## 6. Acessibilidade
 
@@ -237,24 +235,20 @@ Textos novos aprovados neste ciclo: `Mais opções` (`aria-label` do gatilho), `
 
 ### 8.1 Capturas do ciclo 02 (vigentes)
 
-Todas em `docs/design/telas/`, claras geradas no Stitch e escuras derivadas pela troca dos tokens de cor (originais preservados em `docs/design/referencia/stitch-ciclo02/`).
+Todas em `docs/design/telas/`, capturas reais do app com dados sintéticos nos temas claro e escuro; as exportações originais do Stitch ficam em `docs/design/referencia/stitch-ciclo02/` como histórico. O botão/linha "Instalar app" aparece nas capturas quando o navegador permite a instalação.
 
 | Claro | Escuro | Layout e estado | Tamanho | Requisitos |
 | --- | --- | --- | --- | --- |
 | `01-sessoes-claro-desktop-1280x800.png` | `01-sessoes-escuro-desktop-1280x800.png` | Sessões com 3 cartões (expandido, colapsado, expandido vazio); barra de adição; "Instalar app" visível | 1280×800 | RF-01, RF-02, RF-03, RF-06, RF-07, RF-08, RF-17, RF-18, RF-19, RF-20 |
-| `02-vazio-claro-desktop-1280x800.png` | `02-vazio-escuro-desktop-1280x800.png` | Sem sessões; slot tracejado; cópia desabilitada com dica | 1280×800 | RF-01, RF-07, RF-14, RF-19, RF-20 |
-| `03-titulos-erro-claro-desktop-1280x800.png` | `03-titulos-erro-escuro-desktop-1280x800.png` | Erro de título na barra e título inválido no cartão | 1280×800 | RF-01, RF-02, RF-08, RF-20, RNF-09 |
+| `02-vazio-claro-desktop-1280x800.png` | `02-vazio-escuro-desktop-1280x800.png` | Sem sessões; slot tracejado; cópia desabilitada com dica; "Instalar app" visível | 1280×800 | RF-01, RF-07, RF-14, RF-19, RF-20 |
+| `03-titulos-erro-claro-desktop-1280x800.png` | `03-titulos-erro-escuro-desktop-1280x800.png` | Erro de título na barra e título inválido no cartão; "Instalar app" visível | 1280×800 | RF-01, RF-02, RF-08, RF-20, RNF-09 |
 | `04-sessoes-claro-mobile-320x640.png` | `04-sessoes-escuro-mobile-320x640.png` | Sessões no mobile com dois cartões | 320×640 | RF-01, RF-03, RF-05, RF-06, RF-16, RF-20, CS-06 |
-| `05-menu-opcoes-claro-mobile-320x640.png` | `05-menu-opcoes-escuro-mobile-320x640.png` | Menu "Mais opções" aberto | 320×640 | RF-13, RF-17, RF-18, RF-19, RF-20, RNF-09, CS-06 |
+| `05-menu-opcoes-claro-mobile-320x640.png` | `05-menu-opcoes-escuro-mobile-320x640.png` | Menu "Mais opções" aberto (tema, "Instalar app" e "GitHub") | 320×640 | RF-13, RF-17, RF-18, RF-19, RF-20, RNF-09, CS-06 |
 | `06-vazio-claro-mobile-320x640.png` | `06-vazio-escuro-mobile-320x640.png` | Estado vazio no mobile | 320×640 | RF-01, RF-07, RF-16, RF-20, CS-06 |
 
 Estados derivados (sem captura própria): cópia com sucesso/erro, avisos de armazenamento/corrupção, arraste, remoção por pressão contínua, título inválido no mobile, lista de 50 sessões e zoom 200%; regras em §3.
 
-### 8.2 Capturas do ciclo 01 (substituídas)
-
-As 4 capturas antigas do ciclo 01 foram removidas do repositório por estarem substituídas pelo conjunto acima; permanecem apenas no histórico do Git.
-
-### 8.3 Arquivos da marca (`docs/design/icones/`)
+### 8.2 Arquivos da marca (`docs/design/icones/`)
 
 | Arquivo | Formato | Tamanho | Uso |
 | --- | --- | --- | --- |
@@ -271,4 +265,4 @@ As 4 capturas antigas do ciclo 01 foram removidas do repositório por estarem su
 | `marca-icone-mono-192.png` | PNG RGBA | 192×192 | Manifest PWA (`monochrome`) |
 | `marca-icone-mono-512.png` | PNG RGBA | 512×512 | Manifest PWA (`monochrome`) |
 
-Contrato de marca e prompts em `docs/design/prompt-marca.md`; arquivos finais não incluem `.ico`/`.icns` (sem empacotamento desktop).
+Arquivos da marca em `docs/design/icones/`; descrição e uso em §5, `docs/design/estilo-base.md` §7 e `manifest.webmanifest`; arquivos finais não incluem `.ico`/`.icns` (sem empacotamento desktop).

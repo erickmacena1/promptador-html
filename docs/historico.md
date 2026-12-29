@@ -14,21 +14,22 @@
 
 - Documentação do ciclo: especificação v1.3, interfaces v1.1, arquitetura v1.2, qualidade v1.2 e ADR-006 (PWA).
 - C-E1 entregue e aprovado em 2026-12-29: responsividade mobile (RF-16) e setas de reordenação no mobile (RF-05), com regressão CS-08.
-- C-E2 (logo/ícone e atribuição) e C-E3 (PWA) não executados; correções pendentes para o próximo ciclo, a ser replanejado com o toolkit.
+- C-E2 (logo/ícone e atribuição) e C-E3 (PWA) não executados; correções pendentes entraram no replanejamento do ciclo 02.
 - Decisão estrutural: PWA nativa com manifest e service worker cache-first, sem dependências (ADR-006, Vigente).
 - Fechamento 01 concluído em 2026-12-29: documentos vivos, ADRs, prompts, design e roteiro de regressão cristalizados.
 
 ## Ciclo 02 — Redesign "folha de prova" e PWA (2026-12-29)
 
-- C-E2 (etapa 06) executada e integrada em `ciclo-02` em 2026-12-29: redesign visual "folha de prova" em todas as telas, estados, temas e tamanhos; marca "Sinal de prova" inline no cabeçalho e na tarja do menu; link "GitHub" estático no cabeçalho desktop e no menu mobile, sem rodapé; remoção por pressão contínua de 600 ms com confirmação nativa para teclado/tecnologia assistiva; hífen convertido em `_` no slug.
-- Testes de domínio, build e segurança atualizados para hífen, nova marcação, rótulos e exceção única da URL do GitHub; roteiro de regressão e README ajustados.
-- C-E3 (etapa 07, marco M3) implementada na branch `etapa-07` em 2026-12-29 e aguardando validação humana: manifest e ícones aprovados em `assets/icons/`; service worker nativo cache-first com versão determinística e limpeza de cache antigo no `activate`; build gera `dist/index.html` (PWA), `dist/promptador.html` autocontido, `dist/manifest.webmanifest`, `dist/sw.js` e `dist/icons/` com CSP ampliada; botão/linha "Instalar app" condicional no cabeçalho desktop e no menu mobile, com registro do service worker apenas em contexto seguro.
-- Testes `tests/pwa.test.js` criados e `tests/build.test.js`/`tests/security.test.js` atualizados; `docs/testes/regressao.md`, `docs/testes/marco-03.md` e README ajustados para PWA, offline, instalação e atualização.
-- Marco M3 aprovado pelo responsável em 2026-12-29 após validação registrada na issue #17; PR #16 integrado por squash em `ciclo-02` e tag `marco-03` criada; próximo passo é o fechamento do ciclo em sessão nova.
+- C-E2 (etapa 06) entregue em 2026-12-29: redesign visual "folha de prova" em todas as telas, estados, temas e tamanhos; marca "Sinal de prova" inline no cabeçalho e na tarja do menu; link "GitHub" estático no cabeçalho desktop e no menu mobile, sem rodapé; remoção por pressão contínua de 600 ms com confirmação nativa para teclado/tecnologia assistiva; hífen convertido em `_` no slug (PR #15).
+- C-E3 (etapa 07, marco M3) entregue em 2026-12-29: manifest e ícones em `assets/icons/`; service worker nativo cache-first com versão determinística e limpeza no `activate`; build gera `dist/index.html` (PWA), `dist/promptador.html` autocontido, manifest, `sw.js` e `icons/`; botão/linha "Instalar app" condicional e registro só em contexto seguro; testes de PWA criados; M3 aprovado na issue #17 (PR #16; tag `marco-03`).
+- Decisão estrutural: ADR-007 (distribuição PWA, CSP ampliada e exceções estreitas de segurança) substitui ADR-002 e ADR-005; ADR-006 mantido.
+- Testes de domínio, build, segurança e PWA atualizados; roteiro manual consolidado em `docs/testes/regressao.md` e capturas substituídas por capturas reais do app.
+- Fechamento 02 concluído em 2026-12-29: documentos vivos cristalizados e pendências de credencial `gh` com escopo mínimo e licença mantidas.
 
 ## Retrospectiva
 
-- O projeto começou em versão antiga do toolkit; o fechamento 01 migrou `AGENTS.md`, `PROGRESS.md`, `docs/historico.md`, índices, design e prompts para o padrão atual.
-- Aprendizado: etapas não executadas (C-E2/C-E3) devem ficar explícitas como correções pendentes e entrar no replanejamento do próximo ciclo.
-- Regra acrescentada durante o desenvolvimento: política de testes e separação de estado/histórico; as regras compartilhadas têm dono único em `.agents/instrucoes/`.
-- Ajuste de processo: planejar o próximo ciclo com o prompt de evolução do toolkit e manter licença e proteção do GitHub como pendências rastreadas.
+- O projeto começou em versão antiga do toolkit; o fechamento 01 migrou `AGENTS.md`, `PROGRESS.md`, `docs/historico.md`, índices, design e prompts para o padrão atual. No ciclo 02, commits em `.agents/workflows/designer.md` e `.agents/toolkit.json` foram aceitos como sincronização intencional do toolkit, sem ação no fechamento.
+- Aprendizado: validar o roteiro de marco item a item antes de aprovar; no M3 a aprovação ficou na issue #17 e itens de regressão/segurança ficaram sem marcação.
+- Aprendizado: documentos intermediários do designer (briefing, descrição de telas, notas, prompts e entrega inicial) precisam ser podados ao fim do ciclo para não competir com `estilo-base.md`, `docs/02-interfaces.md` e imagens.
+- Regra acrescentada ao `AGENTS.md` no ciclo: exceções estreitas de segurança para a URL do GitHub e para o `fetch` local do `src/sw.js`, com CSP ampliada (`manifest-src`, `worker-src`, `img-src`).
+- Ajuste de processo: consolidar o roteiro de marco em `docs/testes/regressao.md` e manter itens não executáveis (dispositivo real, navegadores não executados) como limitações conhecidas.

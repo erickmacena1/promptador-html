@@ -167,7 +167,7 @@ Regras cobertas: NFD/acentos, minúsculas, hífen `-` → `_`, remoção de não
 `build.test.js` gera os artefatos em diretório temporário e verifica:
 
 - `dist/index.html` e `dist/promptador.html` existem; compartilham o mesmo CSS e os mesmos três módulos JS inlinados (ordem `domain` → `persistence` → `app`) e diferem apenas nas referências PWA do `<head>` (ADR-007);
-- `index.html` da distribuição referencia `manifest.webmanifest`, favicon/ícones locais e registra o service worker; `promptador.html` não tem referências PWA externas;
+- `index.html` da distribuição referencia `manifest.webmanifest`, favicon/ícones locais e registra o service worker; `promptador.html` não tem referências PWA no `<head>` (manifest, favicons/ícones e registro); o JS compartilhado só registra o service worker em contexto HTTP/HTTPS e o ignora em `file://`;
 - não há `<script src=`, `<link rel="stylesheet" href=` nem URLs externas no artefato, exceto o link "GitHub" aprovado em `index.html` (`rel="noopener noreferrer"`, `target="_blank"`);
 - a meta CSP está presente e **não** contém `unsafe-inline` nem `unsafe-eval`;
 - os hashes SHA-256 de `script-src` e `style-src` conferem com o conteúdo inline; a CSP inclui `manifest-src 'self'`, `worker-src 'self'`, `img-src 'self' data:` e `connect-src 'none'`;
@@ -195,21 +195,13 @@ Regras cobertas: NFD/acentos, minúsculas, hífen `-` → `_`, remoção de não
 - atributos `style=` inline no HTML;
 - `@import` ou `url(http...)` no CSS.
 
-**Exceções aprovadas neste ciclo (estreitas e justificadas):**
+**Exceções aprovadas (estreitas e justificadas):**
 
 - **RF-18 — URL externa:** somente a string exata `https://github.com/erickmacena1/promptador-html` é permitida, apenas em `index.html` (e no HTML de desenvolvimento), dentro de um `<a>` com rótulo "GitHub", `target="_blank"` e `rel="noopener noreferrer"`; qualquer outra URL `http(s)://` em qualquer fonte (incluindo `manifest.webmanifest`, `src/sw.js` e CSS) continua proibida. O teste deve garantir que a exceção não seja usada para ampliar a regra (por exemplo, só esse valor e um único uso).
 - **RF-19 — `fetch` do service worker:** `fetch(` é permitido somente em `src/sw.js`, para pré-cache e resposta cache-first de recursos locais da mesma origem; qualquer `fetch` em `index.html`, `styles.css`, `manifest.webmanifest` ou nos demais `src/*.js` continua proibido. O teste estático deve verificar que o `sw.js` não contém URLs absolutas/externas nem recursos de outras origens.
 - **`manifest-src`, `worker-src` e `img-src 'self'` na CSP** são adicionados por necessidade do PWA, sem `unsafe-inline`/`unsafe-eval`.
 
-É uma proteção contra regressões acidentais, não uma prova de segurança; a revisão e o roteiro humano complementam. As exceções devem permanecer explícitas no teste e justificadas no ciclo.
-
-### 5.8 Mudanças em testes existentes neste ciclo (aprovadas com a Fase 5)
-
-- `tests/domain.test.js`: a expectativa de `Pós-venda` muda de `posvenda` para `pos_venda` e entram casos de hífen (`A-B` → `a_b`, `A - B` → `a_b`) — requisito RF-08 alterado e aprovado.
-- `tests/build.test.js`: sai a exigência de HTMLs byte a byte idênticos (ADR-007) e a proibição total de `http(s)://`/`<link href=`; entram a verificação dos artefatos PWA, a CSP ampliada, o link "GitHub" aprovado, a nova marcação/estrutura de interface (marca, menu, botão "Instalar app", rótulo "Alternar para tema escuro/claro") e a determinação da versão de cache (RF-17 a RF-20; ADR-007).
-- `tests/security.test.js`: passam a escanear `manifest.webmanifest` e `src/sw.js` e ganham as duas exceções estreitas acima (RF-18 e `fetch` local do service worker) — requisitos RF-18/RF-19 novos.
-- `tests/persistence.test.js` não muda (formato v1 preservado).
-- Nenhum teste é removido, desativado ou enfraquecido fora dessas mudanças justificadas; os demais casos existentes permanecem.
+É uma proteção contra regressões acidentais, não uma prova de segurança; a revisão e o roteiro humano complementam. As exceções devem permanecer explícitas no teste e justificadas no documento de segurança.
 
 ## 6. Segurança
 
@@ -319,7 +311,7 @@ push/PR → quality (lint, format, test, build, audit, gitleaks)
 - `deploy`: `needs: quality`, somente em push para `main`; permissões `pages: write` e `id-token: write`; ambiente `github-pages`; concorrência `pages` sem cancelar em andamento; ações oficiais de Pages; publica todo o `dist/`.
 - Nenhum segredo extra: `GITHUB_TOKEN`.
 - O Pages está configurado em **Settings → Pages → Source: GitHub Actions**.
-- Fluxo de PR ativo: proteção da `main` e da `ciclo-NN` com o check obrigatório **Qualidade** e `.github/CODEOWNERS`; configuração pendente no GitHub, registrada no `PROGRESS.md` (Fase 7).
+- Fluxo de PR ativo: proteção da `main` e da `ciclo-NN` com o check obrigatório **Qualidade** e `.github/CODEOWNERS` aplicados; a pendência operacional de credencial do `gh` com escopo mínimo está registrada no `PROGRESS.md`.
 
 ### 7.2 Pre-commit
 
@@ -339,7 +331,7 @@ push/PR → quality (lint, format, test, build, audit, gitleaks)
 - O roteiro manual consolidado fica em `docs/testes/regressao.md` e cobre os fluxos críticos, dados de teste, resultados esperados e checklists visual e de segurança no estado final.
 - O roteiro é atualizado quando o comportamento muda e não registra resultados de execuções.
 - Critérios mínimos de validação:
-  - fluxos J-01 a J-06 da especificação executados (incluindo PWA instalado e offline);
+  - fluxos J-01 a J-06 de `docs/02-interfaces.md` §2 executados (incluindo PWA instalado e offline);
   - build `dist/` aberto por `file://` (via `promptador.html`/`index.html` conforme aplicável) e pelo Pages em HTTPS;
   - Chrome/Edge e Firefox recentes (Safari best-effort);
   - viewport de 320 px sem scroll horizontal, com menu "Mais opções", setas no mobile e handle no desktop;
@@ -360,7 +352,7 @@ Uma etapa só é considerada concluída quando:
 - [ ] Nenhum segredo ou dado sensível foi adicionado.
 - [ ] `PROGRESS.md` foi substituído (estado atual e ponteiros) e `docs/historico.md` recebeu a entrada da etapa.
 - [ ] Em etapa com interface: verificação visual feita com Chrome DevTools e comparação com as capturas de `docs/design/telas/`.
-- [ ] Em marco/entrega com interface: roteiro de marco/regressão conferido e "aprovado" registrado.
+- [ ] Em marco/entrega com interface: roteiro de regressão conferido e "aprovado" registrado.
 
 O relatório final da etapa deve ser curto: resumo, requisitos cobertos, gates, branch/commit e pendências; detalhes ficam no commit e no CI.
 
