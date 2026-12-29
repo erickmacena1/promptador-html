@@ -2,9 +2,9 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo 02 (evolução) em planejamento — Fase 2 (análise de impacto)
+- **Estado:** ciclo 02 (evolução) em planejamento — Fase 2 (análise de impacto em revisão)
 - **Escopo do ciclo 02:** corrigir RF-17, RF-18 e RF-19 (C-E2/C-E3), redesign visual completo (RF-20) com nova marca e botão "Instalar app".
-- **Próximo passo:** concluir a análise de impacto e decidir os ADRs de build/PWA e CSP.
+- **Próximo passo:** aprovação da Fase 2 e do ADR-007; depois seguir para o briefing de design (Fase 3).
 - **Linha de base (ciclo 02):** `npm run ci` verde em 2026-12-29.
 - **Atualizado em:** 2026-12-29
 

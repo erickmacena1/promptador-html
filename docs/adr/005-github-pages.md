@@ -1,6 +1,6 @@
 # ADR-005 — Publicação no GitHub Pages
 
-- **Status:** Vigente
+- **Status:** Substituído por 007
 - **Data:** 2026-12-06
 - **Decisores:** humano + agente
 
