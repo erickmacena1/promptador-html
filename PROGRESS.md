@@ -2,14 +2,13 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo 02 (evolução) — C-E3 (etapa-07, marco M3) implementada na branch `etapa-07` com PR aberto para `ciclo-02`; aguardando validação humana do marco M3 (sem integração nem tag).
-- **Próximo passo:** validar o roteiro `docs/testes/marco-03.md`; com o "aprovado", integrar o PR da `etapa-07` em `ciclo-02`, remover a branch e criar a tag `marco-03`; então invocar a skill `fechamento` em sessão nova.
+- **Estado:** ciclo 02 (evolução) — C-E3 (etapa-07, marco M3) aprovada (issue #17); PR #16 integrado em `ciclo-02` por squash e tag `marco-03` criada; desenvolvimento do ciclo concluído.
+- **Próximo passo:** invocar a skill `fechamento` em sessão nova na branch `ciclo-02`.
 - **Escopo do ciclo 02:** RF-04 (remoção por pressão contínua), RF-08 (hífen → `_`), RF-17 (marca), RF-18 (link GitHub sem rodapé), RF-19/CS-07 (PWA instalável, cache offline e botão "Instalar app") e RF-20 (redesign visual completo); etapas C-E2 e C-E3 (M3) em `docs/06-plano-de-etapas.md` §5.
 - **Atualizado em:** 2026-12-29
 
 ## Pendências abertas
 
-- Validação humana do marco M3 (`docs/testes/marco-03.md`) antes de integrar a `etapa-07` em `ciclo-02` e criar a tag `marco-03`.
 - Trocar a credencial do `gh` por token fine-grained sem permissão de administração (hoje o token clássico tem escopo `repo` e herda admin); o ruleset e o check obrigatório **Qualidade** já estão aplicados.
 - Definir a licença do repositório.
 
@@ -37,3 +36,4 @@
 | Evolução — Ciclo 02 | Fase 6 — plano de etapas v1.5 e roteiro M3 | humano | 2026-12-29 |
 | Evolução — Ciclo 02 | Fase 7 — preparação (AGENTS/PROGRESS/CODEOWNERS, ruleset e check Qualidade) | humano | 2026-12-29 |
 | Evolução — Ciclo 02 | Fase 8 — prompts das etapas 06 (C-E2) e 07 (C-E3/M3) e revisão | humano | 2026-12-29 |
+| Evolução — Ciclo 02 | Fase 9 — C-E3 (etapa 07) e marco M3 aprovado (issue #17) | humano | 2026-12-29 |
