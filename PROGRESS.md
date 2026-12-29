@@ -2,14 +2,14 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo 02 (evolução) em planejamento — Fase 7 (preparação do ciclo)
-- **Próximo passo:** aplicar a configuração pendente no GitHub (publicar `ciclo-02`, proteção/rulesets e CODEOWNERS); depois gerar os prompts (Fase 8).
+- **Estado:** ciclo 02 (evolução) — planejamento concluído (Fase 8 aprovada); pronto para execução (Fase 9)
+- **Próximo passo:** publicar os commits de `ciclo-02` no remoto (fluxo de PR ativo) e executar C-E2 (`etapa-06`) em sessão nova com `executar-etapa 06`; depois C-E3 (`etapa-07`, marco M3) em outra sessão. Ao fim do marco aprovado, invocar a skill `fechamento` em sessão nova.
 - **Escopo do ciclo 02:** RF-04 (remoção por pressão contínua), RF-08 (hífen → `_`), RF-17 (marca), RF-18 (link GitHub sem rodapé), RF-19/CS-07 (PWA instalável, cache offline e botão "Instalar app") e RF-20 (redesign visual completo); etapas C-E2 e C-E3 (M3) em `docs/06-plano-de-etapas.md` §5.
 - **Atualizado em:** 2026-12-29
 
 ## Pendências abertas
 
-- Configurar no GitHub: publicar `ciclo-02`, aplicar `.github/CODEOWNERS` (arquivo preparado), ruleset/proteção da `main` e da `ciclo-02` com o check obrigatório **Qualidade**, sem aprovação humana obrigatória em todo PR (Code Owners restrito aos arquivos de CI/gates), bloqueando force-push/remoção e com bypass apenas de administrador.
+- Trocar a credencial do `gh` por token fine-grained sem permissão de administração (hoje o token clássico tem escopo `repo` e herda admin); o ruleset e o check obrigatório **Qualidade** já estão aplicados.
 - Definir a licença do repositório.
 
 ## Decisões vigentes
@@ -34,3 +34,5 @@
 | Evolução — Ciclo 02 | Fase 4 — arquitetura v1.4 e tecnologias v1.3 | humano | 2026-12-29 |
 | Evolução — Ciclo 02 | Fase 5 — qualidade v1.4 e exceções de segurança | humano | 2026-12-29 |
 | Evolução — Ciclo 02 | Fase 6 — plano de etapas v1.5 e roteiro M3 | humano | 2026-12-29 |
+| Evolução — Ciclo 02 | Fase 7 — preparação (AGENTS/PROGRESS/CODEOWNERS, ruleset e check Qualidade) | humano | 2026-12-29 |
+| Evolução — Ciclo 02 | Fase 8 — prompts das etapas 06 (C-E2) e 07 (C-E3/M3) e revisão | humano | 2026-12-29 |
