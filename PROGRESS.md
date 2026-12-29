@@ -2,9 +2,9 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo 02 (evolução) em planejamento — Fase 1 (entrevista)
-- **Escopo do ciclo 02:** corrigir RF-17, RF-18 e RF-19 (C-E2/C-E3) e refazer todas as telas do zero com o designer, incluindo marca/ícone novos.
-- **Próximo passo:** concluir a entrevista da Fase 1 e revisar o delta da especificação.
+- **Estado:** ciclo 02 (evolução) em planejamento — Fase 1 (delta da especificação em revisão)
+- **Escopo do ciclo 02:** corrigir RF-17, RF-18 e RF-19 (C-E2/C-E3), redesign visual completo (RF-20) com nova marca e botão "Instalar app".
+- **Próximo passo:** aprovação da Fase 1; depois seguir para a análise de impacto (Fase 2).
 - **Linha de base (ciclo 02):** `npm run ci` verde em 2026-12-29.
 - **Atualizado em:** 2026-12-29
 

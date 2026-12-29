@@ -1,8 +1,8 @@
 # 01 — Especificação: promptador-html
 
-- **Versão:** 1.4
+- **Versão:** 1.5
 - **Data:** 2026-12-29
-- **Status:** aprovada
+- **Status:** em revisão
 - **Porte:** Pequeno
 
 ## 1. Problema
@@ -18,6 +18,7 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 - **Pessoa que escreve prompts (usuário principal):** trabalha em desktop, usa o VS Code e quer montar/editar prompts estruturados sem formatar tags manualmente.
 - Uso pessoal e local: um único usuário, sem login, sem compartilhamento e sem sincronização.
 - **Uso no mobile:** mesmo usuário, passa a compor prompts no celular Android, com layout adaptado; desktop com mesma prioridade.
+- **Uso instalado (PWA):** o mesmo usuário pode instalar o app no Chrome Android e no desktop e usá-lo offline como aplicativo.
 
 ## 4. Critérios de sucesso (mensuráveis)
 
@@ -27,8 +28,9 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 - **CS-04:** a saída copiada contém apenas sessões com conteúdo, na ordem visual, com exatamente uma linha em branco entre blocos.
 - **CS-05:** a página abre e funciona como arquivo local, sem servidor e com zero requisições de rede.
 - **CS-06:** em viewport de 320 px, sem scroll horizontal e com controles utilizáveis; mobile e desktop com mesma prioridade.
-- **CS-07:** o app é instalável como PWA no Chrome Android e a versão instalada funciona offline.
-- **CS-08:** regressão: CS-01 a CS-05 permanecem válidos.
+- **CS-07:** o app é instalável como PWA no Chrome Android e no desktop (pelo botão "Instalar app" quando disponível ou pelo mecanismo do navegador) e a versão instalada funciona offline, com atualização automática na próxima abertura/recarga.
+- **CS-08:** regressão: CS-01 a CS-07 permanecem válidos após o redesign e a PWA.
+- **CS-09:** a nova identidade visual e as telas redesenhadas cobrem todas as telas, estados, tamanhos e temas de `docs/02-interfaces.md`, mantendo RF-01 a RF-19 e acessibilidade.
 
 ## 5. Requisitos funcionais
 
@@ -50,9 +52,10 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 | RF-14 | Restaurar o estado salvo ao abrir a página. |
 | RF-15 | Exibir confirmação visual após copiar (ex.: "Copiado!"). |
 | RF-16 | Responsividade mobile: layout compatível com viewport de pelo menos 320 px; sem scroll horizontal; controles utilizáveis; mobile e desktop com mesma prioridade. |
-| RF-17 | Prompt de geração de logo/ícone fornecido pelo agente e integração do ícone gerado no shell. |
-| RF-18 | Atribuição discreta ao GitHub: link de texto no rodapé com rótulo "GitHub" para o repositório do usuário. |
-| RF-19 | Instalação como PWA: manifest, service worker e cache; Chrome Android; versão instalada funciona offline. |
+| RF-17 | Nova marca (logo/ícone) gerada a partir de prompt fornecido pelo agente, integrada como SVG inline no cabeçalho e como favicon e ícones do manifest do PWA. |
+| RF-18 | Atribuição discreta ao GitHub: link de texto com rótulo "GitHub" para o repositório do usuário, em nova aba, integrado à interface sem barra de rodapé; posição definida pelo design. |
+| RF-19 | Instalação como PWA: manifest, service worker cache-first e cache offline; botão "Instalar app" exibido apenas quando o navegador permitir a instalação (oculto quando já instalado ou sem suporte), sem prejuízo do mecanismo próprio do navegador; Chrome Android e desktop; versão instalada funciona offline; atualização automática na próxima abertura/recarga. |
+| RF-20 | Redesign visual completo: nova identidade visual (marca, paleta, tipografia, layout e componentes) aplicada a todas as telas e estados, desktop e mobile, temas claro e escuro, mantendo RF-01 a RF-19, acessibilidade e os textos/mensagens atuais. |
 
 ## 6. Requisitos não funcionais
 
@@ -72,11 +75,11 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 
 - Sem banco de dados, backend, autenticação, sincronização ou compartilhamento.
 - Sem internet em tempo de execução.
-- Responsividade para mobile e desktop com mesma prioridade; instalação PWA prevista em RF-19.
+- Responsividade para mobile e desktop com mesma prioridade; instalação PWA em RF-19.
 - Limite prático do `localStorage` (cerca de 5 MB por origem); sem exportação nesta versão.
 - Entrega como página HTML autocontida, executável por arquivo local e publicada no GitHub Pages.
 
-**Fora de escopo:** aninhamento de sessões, markdown, múltiplos prompts, importação/exportação, undo, reordenação por teclado no desktop e arrastar por toque.
+**Fora de escopo:** aninhamento de sessões, markdown, múltiplos prompts, importação/exportação, undo, reordenação por teclado no desktop, arrastar por toque, aviso manual de nova versão, tela de ajuda de instalação para navegadores sem suporte e personalização de marca pelo usuário.
 
 ## 8. Premissas
 
@@ -89,7 +92,12 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 - **P-07:** Um único prompt/workspace por navegador.
 - **P-08:** Mobile e desktop têm a mesma prioridade de suporte.
 - **P-09:** A instalação PWA exige HTTPS (satisfeito pelo GitHub Pages) e service worker.
-- **P-10:** O ícone será gerado por ferramenta de IA, com prompt fornecido pelo agente.
+- **P-10:** A marca/ícone serão gerados por ferramenta de IA, com prompt fornecido pelo agente.
+- **P-11:** O redesign cobre todas as telas, estados, temas e tamanhos; layout e identidade visual são definidos pelo designer, preservando textos/mensagens atuais e RF-01 a RF-19.
+- **P-12:** O link "GitHub" (RF-18) aponta para `https://github.com/erickmacena1/promptador-html` em nova aba com `rel="noopener noreferrer"`; sem rodapé dedicado, com posição definida pelo design.
+- **P-13:** O PWA usa manifest e service worker nativos (ADR-006), com cache versionado por build e atualização automática na próxima abertura/recarga, sem aviso na interface.
+- **P-14:** O service worker atua em HTTPS (GitHub Pages) ou localhost; aberto por `file://`, o app continua funcionando offline como arquivo único, sem instalação PWA.
+- **P-15:** A marca nova é reaproveitada no logo/ícone do cabeçalho, no favicon e nos ícones do manifest do PWA.
 
 ## 9. Ideias podadas ou adiadas
 
@@ -102,10 +110,13 @@ As ideias fora do escopo, adiadas ou descartadas ficam em `docs/ideias.md`, arqu
 - **R-03 — Drag-and-drop:** bugs de reordenação e persistência. Mitigação: testes automatizados de ordenação e roteiro manual.
 - **R-04 — Tag inválida:** título que gera slug vazio. Mitigação: rejeitar com aviso (RF-08).
 - **R-05 — Escopo crescer:** extras puxarem o MVP para Médio. Mitigação: manter as ideias podadas em `docs/ideias.md` e revisar a cada marco.
+- **R-06 — Cache/serviço desatualizado ou corrompido:** service worker ou cache antigo servindo versão obsoleta. Mitigação: cache versionado por build, limpeza de caches antigos no `activate`, tolerância a falha de cache e roteiro de atualização.
+- **R-07 — Regressão visual no redesign:** nova identidade visual quebrar fluxos, acessibilidade ou responsividade. Mitigação: contrato em `docs/02-interfaces.md`, verificação visual nas telas/estados/tamanhos e roteiro de regressão.
 
 ## 11. Limitações conhecidas
 
-- RF-17 (logo/ícone), RF-18 (atribuição GitHub no rodapé) e RF-19/CS-07 (PWA) estão aprovados, mas ainda não implementados; ficam como correções pendentes para o próximo ciclo.
+- A instalação PWA e o service worker exigem HTTPS (GitHub Pages) ou localhost; via `file://` o app continua funcionando offline como arquivo local, sem instalação.
+- A atualização do PWA é automática na próxima abertura/recarga; não há aviso imediato de nova versão.
 - Reordenação por toque e por teclado no desktop não existem nesta versão; no mobile há setas ↑/↓.
 - Sem importação/exportação, undo, múltiplos prompts ou aninhamento; múltiplas abas não são sincronizadas.
 - Os dados ficam apenas no `localStorage` (~5 MB) e podem ser perdidos ao limpar o navegador.
