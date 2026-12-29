@@ -2,9 +2,9 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo 02 (evolução) em planejamento — Fase 1 (delta da especificação em revisão)
+- **Estado:** ciclo 02 (evolução) em planejamento — Fase 2 (análise de impacto)
 - **Escopo do ciclo 02:** corrigir RF-17, RF-18 e RF-19 (C-E2/C-E3), redesign visual completo (RF-20) com nova marca e botão "Instalar app".
-- **Próximo passo:** aprovação da Fase 1; depois seguir para a análise de impacto (Fase 2).
+- **Próximo passo:** concluir a análise de impacto e decidir os ADRs de build/PWA e CSP.
 - **Linha de base (ciclo 02):** `npm run ci` verde em 2026-12-29.
 - **Atualizado em:** 2026-12-29
 
@@ -38,3 +38,4 @@
 | Inicial — MVP | E0–E4; M1 e M2 | humano | 2026-12-06 |
 | Evolução — Novas funcionalidades | C-E1 — responsividade mobile e setas (RF-05, RF-16) | humano | 2026-12-29 |
 | Evolução — Ciclo 02 | Fase 0 — triagem e escopo (porte Média; redesign completo) | humano | 2026-12-29 |
+| Evolução — Ciclo 02 | Fase 1 — especificação v1.5 (RF-17 a RF-20) | humano | 2026-12-29 |
