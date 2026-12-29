@@ -1,6 +1,6 @@
 # Notas das ferramentas de design — promptador-html (ciclo 02)
 
-- **Versão:** 1.1 (rascunho)
+- **Versão:** 1.2 (rascunho)
 - **Data da consulta:** 2026-12-29
 - **Ferramentas indicadas no briefing:** Google Stitch (telas) e ChatGPT (marca, Etapa B)
 
@@ -49,6 +49,13 @@
 - São 6 telas de referência, todas no tema claro, cobrindo sessões e vazio no desktop e no mobile, erros de título e o menu "Mais opções"; os demais estados (tema escuro, avisos, arraste, remoção, 50 itens, zoom 200% etc.) são derivados das telas geradas e descritos em `descricao-telas-ciclo02.md`, sem gerações extras; a saída esperada é PNG em `docs/design/telas/`.
 - O tema escuro não consome telas próprias: deriva-se pela troca dos tokens de cor de `estilo-base-ciclo02.md`, aplicada ao final pelo prompt de ajuste de tema escuro, se desejado.
 - Nenhuma limitação do Stitch gerou item fora de escopo ou adiado nesta etapa; a exportação de código do Stitch não será usada como implementação do app.
+
+### 1.5 Resultado da geração e organização
+
+- O Stitch entregou 6 PNGs em `docs/design/stitch_promptador_web_interface/` (sem molduras), exportados em 1280×1024 e 320×884; a área abaixo de 800 px/640 px era fundo Papel uniforme (`#F3F2ED`), então as imagens foram recortadas para 1280×800 e 320×640, sem escala, e salvas em `docs/design/telas/` com os nomes planejados.
+- Verificação visual: textos em pt-BR conforme as strings, cabeçalho, cartões, barra de adição, menu "Mais opções", estados vazio e de erro presentes; paleta principal fiel (`#F3F2ED`, `#FDFCF8`, `#191B17`, `#D8D6CB`, `#5E6259`, com `#A93122` nos erros).
+- Divergência menor: nas capturas, o texto da etiqueta de tag saiu em Grafite em vez de Tinta-verde; o contrato de implementação continua sendo Tinta-verde em `estilo-base-ciclo02.md` e `descricao-telas-ciclo02.md`. O placeholder da marca gerado pelo Stitch será substituído na Etapa B.
+- As 4 capturas do ciclo 01 em `docs/design/telas/` foram removidas por terem sido substituídas por este conjunto; a pasta de exportação bruta do Stitch foi removida após a organização.
 
 ## 2. ChatGPT (marca, Etapa B)
 
