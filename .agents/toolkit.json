@@ -1,0 +1,36 @@
+{
+  "toolkit": {
+    "id": "dev-workflow",
+    "layoutVersion": 1,
+    "sourcePath": "/home/erick/projetos/dev-workflow",
+    "preparedAt": "2026-12-29T00:26:29Z",
+    "updatedAt": "2026-12-29T00:26:29Z"
+  },
+  "components": {
+    "instrucoes/agentes-e-relatorios.md": { "sha256": "45c09c2d90a6d2d8d8eb8866b4a2183f02aaea518aea1efca674477bdd3ea1b8" },
+    "instrucoes/conduta-e-contexto.md": { "sha256": "c096fc7d038e98695666d912d21cafd3e5908559e602a2f8492232852be4a2c4" },
+    "instrucoes/estado-e-memoria.md": { "sha256": "524054bb8d18477ea5089ecb022aa101f7cb2c688725828d6ec2cd1d25c89c8d" },
+    "instrucoes/execucao-e-verificacao.md": { "sha256": "575303205dfc623ab7be7ccad52f1e475af10c9f3fcd07ed9ff0034d6d62af12" },
+    "instrucoes/git-e-entrega.md": { "sha256": "443fbe72658644f73dc1f5cae6fa036e4a3b484c5da7edffa375da81438ab8ed" },
+    "instrucoes/navegacao-e-referencias.md": { "sha256": "4e3a809f5fbdbd3533236a086d1bfe5b3de9d10316e5ce01949c80c8f97d1d99" },
+    "instrucoes/qualidade-testes-e-seguranca.md": { "sha256": "6f1189c74ca4146ab5daaeb04e268ca3fcfed8f9dc56e3b182ed401ad555934b" },
+    "skills/designer/SKILL.md": { "sha256": "3028df19f993c2ecd6fa8116551bf5789c50e66528a62fd275d0005baf7e7c7e" },
+    "skills/evolucao/SKILL.md": { "sha256": "f13cb65270884c3d65a9f77855567de83a299da2d069155ba5770d7c71e1b84d" },
+    "skills/executar-etapa/SKILL.md": { "sha256": "8558050590af970829f8a88983b0070d47150facbb96f2150c9d2c8813e19622" },
+    "skills/fechamento/SKILL.md": { "sha256": "4d13395d9368b7b122f95c78a6dee7c145327aacf2dfb86f6423804b13920627" },
+    "skills/projeto-novo/SKILL.md": { "sha256": "050e4794056477afb5d1ff83b63cfd72613800f4bddbbc66f8e1fed49321f7a9" },
+    "skills/revisao/SKILL.md": { "sha256": "bb0955b3ad4da2aefdf05382caf98e31feccd1233eaf4fcb63186c5f57ab2cfc" },
+    "templates/AGENTS.md": { "sha256": "9209bc68d603180bb1982dfe056ca1b8b0a645ad0d48d93cb01d69c3dccb1e1c" },
+    "templates/PROGRESS.md": { "sha256": "7ff64d6b7c358ec29cac5c669fe27906bc34b5f8fc4d38075581b91353494ce6" },
+    "templates/briefing-design.md": { "sha256": "a6fe3ea2bb491d71e44539b199b95d6f24e07349ec090baa7c4f06ebdcb10e27" },
+    "templates/historico.md": { "sha256": "418120ec6c548e2fd5cc53f531c135ba2e26be841923e7d2faeed09372a16aac" },
+    "templates/ideias.md": { "sha256": "13a1b79dad5fe7c627e60c9b8ea4efd47d415132fbc7c70e9660beca394f426a" },
+    "templates/prompt-etapa.md": { "sha256": "e109c816dff41e1ceb3d9b1162bb08a821d684177632cc2117d1a06eeb703b4c" },
+    "templates/prompt-revisao.md": { "sha256": "c21fb47e34f70fbbb234c14268e3f71a78b671e9914555bf7e8799c52d197bf2" },
+    "templates/roteiro-marco.md": { "sha256": "c4621f24300bb2f96373401f52a0c68d4fe81417f1cec224e0d973d2ba472364" },
+    "workflows/designer.md": { "sha256": "f79dd741753655dfe603ae85c38fd89aa92ca5eae1a4200ae19cffb175a84475" },
+    "workflows/evolucao.md": { "sha256": "cf7879fc87b5fb699216480d80e7e4e7aaa19be0902b20c78b77765603be9f9a" },
+    "workflows/fechamento.md": { "sha256": "aa6942c845408572ada1e513ffdab7ba4e9ecf4bf1d31408162637809cdb0391" },
+    "workflows/projeto-novo.md": { "sha256": "b314d69e6c21ec3de063d7c6a36f880d9da6d04206103039498d255530b51246" }
+  }
+}
