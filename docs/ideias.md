@@ -19,6 +19,6 @@ Arquivo de consulta; consultar apenas quando o usuário pedir. Não ler na abert
 - **Desfazer remoção (undo/histórico)** — Fase 2, 2026-12-06; motivo: a confirmação nativa cobre a remoção; undo exige histórico.
 - **Reordenar por teclado no desktop, substituindo o arrastar por mouse** — Fase 2, 2026-12-06; reavaliada no fechamento 01, 2026-12-29; motivo: arrastar no desktop tem uso pior e seria substituído por teclado.
 - **Reavaliar TypeScript se a complexidade crescer** — Fase 4, 2026-12-06; motivo: sem checagem de tipos no porte Pequeno.
-- **Remover sessão sem confirmação** — Fase 2, 2026-12-06; resgatada no fechamento 01, 2026-12-29; motivo: simplificar a remoção; a decisão vigente (D-008) ainda exige confirmação nativa.
+- **Remover sessão sem confirmação** — Fase 2, 2026-12-06; resgatada no fechamento 01, 2026-12-29; motivo: simplificar a remoção; a decisão vigente em `docs/02-interfaces.md` ainda exige confirmação nativa.
 
 ## Descartadas
