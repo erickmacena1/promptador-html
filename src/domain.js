@@ -24,10 +24,10 @@
     }
 
     const withoutAccents = title.normalize('NFD').replace(COMBINING_MARKS, '');
-    const cleaned = withoutAccents.toLowerCase().replace(/[^a-z0-9_ ]/g, '');
+    const cleaned = withoutAccents.toLowerCase().replace(/[^a-z0-9_ -]/g, '');
     let slug = cleaned
       .trim()
-      .replace(/ +/g, '_')
+      .replace(/[ -]+/g, '_')
       .replace(/_+/g, '_')
       .replace(/^_+|_+$/g, '');
 

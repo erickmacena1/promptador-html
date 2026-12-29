@@ -24,15 +24,27 @@
   const TOAST_DURATION = 2000;
   const WARNING_DURATION = 6000;
   const AUTOSAVE_DELAY = 300;
+  const REMOVE_PRESS_DURATION = 600;
+  const REMOVE_MOVE_THRESHOLD = 8;
+  const REMOVE_CONFIRM_TEMPLATE = 'Remover a sessão "{titulo}"? Esta ação não pode ser desfeita.';
 
   const state = {
     theme: null,
     sessions: [],
   };
 
+  const headerActions = document.querySelector('.header-actions');
+  const githubLink = document.getElementById('github-link');
+  const menuGithubSlot = document.getElementById('menu-github-slot');
+  const copyHintSlot = document.getElementById('copy-hint-slot');
+  const menuButton = document.getElementById('menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const themeMenuButton = document.getElementById('menu-theme-button');
+  const themeMenuLabel = themeMenuButton.querySelector('[data-role="theme-menu-label"]');
   const addForm = document.getElementById('add-form');
   const newTitleInput = document.getElementById('new-title');
   const addError = document.getElementById('add-error');
+  const addErrorMessage = document.getElementById('add-error-text');
   const titleSuggestions = document.getElementById('title-suggestions');
   const emptyState = document.getElementById('empty-state');
   const sessionList = document.getElementById('session-list');
@@ -40,7 +52,12 @@
   const copyButton = document.getElementById('copy-button');
   const copyHint = document.getElementById('copy-hint');
   const toast = document.getElementById('toast');
+  const toastText = document.getElementById('toast-text');
   const sessionTemplate = document.getElementById('session-template');
+  const desktopMedia =
+    typeof globalThis.matchMedia === 'function'
+      ? globalThis.matchMedia('(min-width: 48rem)')
+      : null;
 
   let toastTimer = 0;
   let saveTimer = 0;
@@ -48,6 +65,8 @@
   let draggedSessionId = null;
   let draggedCard = null;
   let dropIndicator = null;
+  let menuOpen = false;
+  let activePressCancel = null;
 
   function getLocalStorage() {
     try {
@@ -83,12 +102,74 @@
     return resolveTheme(state.theme, systemPrefersDark());
   }
 
+  function themeActionLabel(theme) {
+    return theme === 'dark' ? 'Alternar para tema claro' : 'Alternar para tema escuro';
+  }
+
   function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
-    themeButton.setAttribute(
-      'aria-label',
-      theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro',
+
+    const label = themeActionLabel(theme);
+    themeButton.setAttribute('aria-label', label);
+    themeMenuButton.setAttribute('aria-label', label);
+    themeMenuLabel.textContent = label;
+  }
+
+  function isDesktopLayout() {
+    return desktopMedia ? desktopMedia.matches : true;
+  }
+
+  function syncLayout() {
+    if (isDesktopLayout()) {
+      if (menuOpen) {
+        closeMenu();
+      }
+
+      headerActions.insertBefore(githubLink, themeButton);
+      githubLink.removeAttribute('role');
+      headerActions.insertBefore(copyHint, copyButton);
+    } else {
+      menuGithubSlot.append(githubLink);
+      githubLink.setAttribute('role', 'menuitem');
+      copyHintSlot.append(copyHint);
+    }
+  }
+
+  function getMenuItems() {
+    return Array.from(mobileMenu.querySelectorAll('button:not([disabled]), a[href]')).filter(
+      (element) => !element.hidden && element.getClientRects().length > 0,
     );
+  }
+
+  function openMenu() {
+    if (menuOpen || isDesktopLayout()) {
+      return;
+    }
+
+    menuOpen = true;
+    mobileMenu.hidden = false;
+    mobileMenu.classList.add('is-open');
+    menuButton.setAttribute('aria-expanded', 'true');
+
+    const [firstItem] = getMenuItems();
+    if (firstItem) {
+      firstItem.focus();
+    }
+  }
+
+  function closeMenu({ returnFocus = false } = {}) {
+    if (!menuOpen) {
+      return;
+    }
+
+    menuOpen = false;
+    mobileMenu.classList.remove('is-open');
+    mobileMenu.hidden = true;
+    menuButton.setAttribute('aria-expanded', 'false');
+
+    if (returnFocus) {
+      menuButton.focus();
+    }
   }
 
   function persistState() {
@@ -97,7 +178,7 @@
     }
 
     if (storage && !saveState(storage, state)) {
-      showToast(SAVE_WARNING, WARNING_DURATION);
+      showToast(SAVE_WARNING, WARNING_DURATION, 'error');
     }
   }
 
@@ -129,14 +210,14 @@
   }
 
   function showAddError() {
-    addError.textContent = TITLE_ERROR;
+    addErrorMessage.textContent = TITLE_ERROR;
     addError.hidden = false;
     newTitleInput.setAttribute('aria-invalid', 'true');
     newTitleInput.setAttribute('aria-describedby', addError.id);
   }
 
   function clearAddError() {
-    addError.textContent = '';
+    addErrorMessage.textContent = '';
     addError.hidden = true;
     newTitleInput.removeAttribute('aria-invalid');
     newTitleInput.removeAttribute('aria-describedby');
@@ -276,26 +357,10 @@
   function applyCollapsedState(session, body, collapseButton) {
     body.hidden = session.collapsed;
     collapseButton.setAttribute('aria-expanded', String(!session.collapsed));
-  }
-
-  function updateSessionLabels(
-    session,
-    collapseButton,
-    removeButton,
-    dragHandle,
-    moveUpButton,
-    moveDownButton,
-  ) {
-    const action = session.collapsed ? 'Expandir' : 'Recolher';
-
-    collapseButton.setAttribute('aria-label', `${action} sessão: ${session.title}`);
-    removeButton.setAttribute('aria-label', `Remover sessão: ${session.title}`);
-    dragHandle.setAttribute(
+    collapseButton.setAttribute(
       'aria-label',
-      `Arraste a sessão "${session.title}" para reordenar com o mouse`,
+      session.collapsed ? 'Expandir sessão' : 'Recolher sessão',
     );
-    moveUpButton.setAttribute('aria-label', `Mover a sessão "${session.title}" para a frente`);
-    moveDownButton.setAttribute('aria-label', `Mover a sessão "${session.title}" para trás`);
   }
 
   function setTag(tag, session) {
@@ -306,17 +371,195 @@
     tag.classList.remove('is-invalid');
   }
 
+  function removeSession(session, card) {
+    const index = state.sessions.indexOf(session);
+    if (index === -1) {
+      return;
+    }
+
+    state.sessions.splice(index, 1);
+    card.remove();
+    updateEmptyState();
+    updateCopyButton();
+    renderSuggestions();
+    scheduleSave();
+  }
+
+  function confirmRemoveSession(session, card) {
+    const message = REMOVE_CONFIRM_TEMPLATE.replace('{titulo}', () => session.title);
+
+    if (!window.confirm(message)) {
+      return;
+    }
+
+    removeSession(session, card);
+  }
+
+  function setupRemoveButton(removeButton, session, card) {
+    let pressing = false;
+    let pointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let pressTimer = 0;
+    let suppressClick = false;
+    let suppressTimer = 0;
+
+    function removePressListeners() {
+      document.removeEventListener('pointermove', handlePointerMove, true);
+      document.removeEventListener('pointerup', handlePointerUp, true);
+      document.removeEventListener('pointercancel', cancelPress, true);
+      document.removeEventListener('keydown', handleKeyDown, true);
+      window.removeEventListener('scroll', cancelPress, true);
+      window.removeEventListener('blur', cancelPress);
+    }
+
+    function clearPressState() {
+      window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      pressing = false;
+      removeButton.classList.remove('is-pressing');
+      removePressListeners();
+
+      if (pointerId !== null && typeof removeButton.hasPointerCapture === 'function') {
+        try {
+          if (removeButton.hasPointerCapture(pointerId)) {
+            removeButton.releasePointerCapture(pointerId);
+          }
+        } catch {
+          // Ignora falhas de captura de ponteiro já liberada pelo navegador.
+        }
+      }
+
+      pointerId = null;
+
+      if (activePressCancel === cancelPress) {
+        activePressCancel = null;
+      }
+    }
+
+    function scheduleSuppressReset() {
+      window.clearTimeout(suppressTimer);
+      suppressTimer = window.setTimeout(() => {
+        suppressClick = false;
+      }, 0);
+    }
+
+    function cancelPress() {
+      if (!pressing) {
+        if (activePressCancel === cancelPress) {
+          activePressCancel = null;
+        }
+        return;
+      }
+
+      clearPressState();
+      scheduleSuppressReset();
+    }
+
+    function completePress() {
+      if (!pressing) {
+        return;
+      }
+
+      clearPressState();
+      removeSession(session, card);
+    }
+
+    function handlePointerMove(event) {
+      if (!pressing || event.pointerId !== pointerId) {
+        return;
+      }
+
+      const deltaX = event.clientX - startX;
+      const deltaY = event.clientY - startY;
+
+      if (Math.hypot(deltaX, deltaY) > REMOVE_MOVE_THRESHOLD) {
+        cancelPress();
+      }
+    }
+
+    function handlePointerUp(event) {
+      if (!pressing || event.pointerId !== pointerId) {
+        return;
+      }
+
+      cancelPress();
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        cancelPress();
+      }
+    }
+
+    removeButton.addEventListener('pointerdown', (event) => {
+      if (event.isPrimary === false) {
+        return;
+      }
+
+      if (typeof event.button === 'number' && event.button !== 0) {
+        return;
+      }
+
+      if (pressing || activePressCancel) {
+        return;
+      }
+
+      pressing = true;
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startY = event.clientY;
+      suppressClick = true;
+      window.clearTimeout(suppressTimer);
+      activePressCancel = cancelPress;
+      removeButton.classList.add('is-pressing');
+
+      if (typeof removeButton.setPointerCapture === 'function') {
+        try {
+          removeButton.setPointerCapture(event.pointerId);
+        } catch {
+          // A captura é opcional; os ouvintes globais cobrem o gesto.
+        }
+      }
+
+      document.addEventListener('pointermove', handlePointerMove, true);
+      document.addEventListener('pointerup', handlePointerUp, true);
+      document.addEventListener('pointercancel', cancelPress, true);
+      document.addEventListener('keydown', handleKeyDown, true);
+      window.addEventListener('scroll', cancelPress, { capture: true, passive: true });
+      window.addEventListener('blur', cancelPress);
+      pressTimer = window.setTimeout(completePress, REMOVE_PRESS_DURATION);
+    });
+
+    removeButton.addEventListener('click', (event) => {
+      if (suppressClick) {
+        suppressClick = false;
+        window.clearTimeout(suppressTimer);
+        return;
+      }
+
+      if (event.detail !== 0) {
+        return;
+      }
+
+      confirmRemoveSession(session, card);
+    });
+
+    removeButton.addEventListener('contextmenu', (event) => {
+      event.preventDefault();
+    });
+  }
+
   function createSessionCard(session) {
     const fragment = sessionTemplate.content.cloneNode(true);
     const card = fragment.querySelector('.session-card');
-    const dragHandle = fragment.querySelector('.drag-handle');
-    const moveUpButton = fragment.querySelector('.move-up-button');
-    const moveDownButton = fragment.querySelector('.move-down-button');
     const collapseButton = fragment.querySelector('.collapse-button');
     const titleLabel = fragment.querySelector('[data-role="title-label"]');
     const titleField = fragment.querySelector('[data-role="title"]');
     const tag = fragment.querySelector('[data-role="tag"]');
     const removeButton = fragment.querySelector('.remove-button');
+    const moveUpButton = fragment.querySelector('.move-up-button');
+    const moveDownButton = fragment.querySelector('.move-down-button');
     const body = fragment.querySelector('[data-role="body"]');
     const contentLabel = fragment.querySelector('[data-role="content-label"]');
     const contentField = fragment.querySelector('[data-role="content"]');
@@ -341,28 +584,12 @@
     contentField.value = session.content;
     setTag(tag, session);
     applyCollapsedState(session, body, collapseButton);
-    updateSessionLabels(
-      session,
-      collapseButton,
-      removeButton,
-      dragHandle,
-      moveUpButton,
-      moveDownButton,
-    );
 
     titleField.addEventListener('input', () => {
       if (isValidTitle(titleField.value)) {
         session.title = titleField.value.trim();
         setTag(tag, session);
         titleField.removeAttribute('aria-invalid');
-        updateSessionLabels(
-          session,
-          collapseButton,
-          removeButton,
-          dragHandle,
-          moveUpButton,
-          moveDownButton,
-        );
         renderSuggestions();
         scheduleSave();
         return;
@@ -378,14 +605,6 @@
       titleField.value = session.title;
       setTag(tag, session);
       titleField.removeAttribute('aria-invalid');
-      updateSessionLabels(
-        session,
-        collapseButton,
-        removeButton,
-        dragHandle,
-        moveUpButton,
-        moveDownButton,
-      );
       renderSuggestions();
     });
 
@@ -398,38 +617,10 @@
     collapseButton.addEventListener('click', () => {
       session.collapsed = !session.collapsed;
       applyCollapsedState(session, body, collapseButton);
-      updateSessionLabels(
-        session,
-        collapseButton,
-        removeButton,
-        dragHandle,
-        moveUpButton,
-        moveDownButton,
-      );
       scheduleSave();
     });
 
-    removeButton.addEventListener('click', () => {
-      const confirmed = window.confirm(
-        `Remover a sessão "${session.title}"? Esta ação não pode ser desfeita.`,
-      );
-
-      if (!confirmed) {
-        return;
-      }
-
-      const index = state.sessions.indexOf(session);
-      if (index === -1) {
-        return;
-      }
-
-      state.sessions.splice(index, 1);
-      card.remove();
-      updateEmptyState();
-      updateCopyButton();
-      renderSuggestions();
-      scheduleSave();
-    });
+    setupRemoveButton(removeButton, session, card);
 
     moveUpButton.addEventListener('click', () => moveSession(session, -1));
     moveDownButton.addEventListener('click', () => moveSession(session, 1));
@@ -609,9 +800,10 @@
     contentField.focus();
   }
 
-  function showToast(message, duration = TOAST_DURATION) {
+  function showToast(message, duration = TOAST_DURATION, kind = 'success') {
     window.clearTimeout(toastTimer);
-    toast.textContent = message;
+    toast.dataset.kind = kind;
+    toastText.textContent = message;
     toast.hidden = false;
     toastTimer = window.setTimeout(() => {
       toast.hidden = true;
@@ -674,7 +866,7 @@
     const output = buildOutput(state.sessions);
     const copied = await copyText(output);
 
-    showToast(copied ? COPY_SUCCESS : COPY_ERROR);
+    showToast(copied ? COPY_SUCCESS : COPY_ERROR, TOAST_DURATION, copied ? 'success' : 'error');
   }
 
   addForm.addEventListener('submit', (event) => {
@@ -699,20 +891,127 @@
     }
   });
 
-  themeButton.addEventListener('click', () => {
+  menuButton.addEventListener('click', () => {
+    if (menuOpen) {
+      closeMenu({ returnFocus: true });
+    } else {
+      openMenu();
+    }
+  });
+
+  themeMenuButton.addEventListener('click', () => {
+    toggleTheme();
+    closeMenu({ returnFocus: true });
+  });
+
+  mobileMenu.addEventListener('keydown', (event) => {
+    if (!menuOpen) {
+      return;
+    }
+
+    const items = getMenuItems();
+    if (items.length === 0) {
+      return;
+    }
+
+    const currentIndex = items.indexOf(document.activeElement);
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      items[(currentIndex + 1 + items.length) % items.length].focus();
+      return;
+    }
+
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      items[(currentIndex - 1 + items.length) % items.length].focus();
+      return;
+    }
+
+    if (event.key === 'Home') {
+      event.preventDefault();
+      items[0].focus();
+      return;
+    }
+
+    if (event.key === 'End') {
+      event.preventDefault();
+      items[items.length - 1].focus();
+      return;
+    }
+
+    if (event.key === 'Tab') {
+      if (items.length === 1) {
+        event.preventDefault();
+        items[0].focus();
+        return;
+      }
+
+      if (event.shiftKey && currentIndex <= 0) {
+        event.preventDefault();
+        items[items.length - 1].focus();
+        return;
+      }
+
+      if (!event.shiftKey && currentIndex === items.length - 1) {
+        event.preventDefault();
+        items[0].focus();
+      }
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (menuOpen && event.key === 'Escape') {
+      event.preventDefault();
+      closeMenu({ returnFocus: true });
+    }
+  });
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!menuOpen) {
+      return;
+    }
+
+    if (mobileMenu.contains(event.target) || menuButton.contains(event.target)) {
+      return;
+    }
+
+    closeMenu();
+  });
+
+  githubLink.addEventListener('click', () => {
+    if (menuOpen) {
+      closeMenu({ returnFocus: true });
+    }
+  });
+
+  function toggleTheme() {
     const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
 
     state.theme = nextTheme;
     applyTheme(nextTheme);
     scheduleSave();
-  });
+  }
+
+  themeButton.addEventListener('click', toggleTheme);
 
   copyButton.addEventListener('click', handleCopy);
+
+  if (desktopMedia) {
+    const handleLayoutChange = () => syncLayout();
+
+    if (typeof desktopMedia.addEventListener === 'function') {
+      desktopMedia.addEventListener('change', handleLayoutChange);
+    } else if (typeof desktopMedia.addListener === 'function') {
+      desktopMedia.addListener(handleLayoutChange);
+    }
+  }
 
   const loaded = loadState(storage);
   state.theme = loaded.state.theme;
   state.sessions = loaded.state.sessions;
 
+  syncLayout();
   applyTheme(currentTheme());
 
   for (const session of state.sessions) {
@@ -724,8 +1023,8 @@
   updateCopyButton();
 
   if (!storage) {
-    showToast(STORAGE_WARNING, WARNING_DURATION);
+    showToast(STORAGE_WARNING, WARNING_DURATION, 'error');
   } else if (loaded.warning) {
-    showToast(LOAD_WARNING, WARNING_DURATION);
+    showToast(LOAD_WARNING, WARNING_DURATION, 'error');
   }
 })();

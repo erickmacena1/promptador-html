@@ -15,56 +15,171 @@
   </head>
   <body>
     <header class="app-header">
-      <h1 class="app-title">Promptador</h1>
-      <div class="header-actions">
-        <button
-          class="icon-button theme-button"
-          id="theme-button"
-          type="button"
-          aria-label="Ativar tema escuro"
-        >
-          <svg
-            class="icon theme-icon theme-icon-moon"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            focusable="false"
+      <div class="header-inner">
+        <h1 class="app-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="brand-svg brand-svg-light" viewBox="0 0 64 64" focusable="false">
+              <path d="M35 12H26A9 9 0 0 0 17 21V25A9 9 0 0 0 26 34H35Z" fill="#1C6B58" />
+              <rect x="35" y="12" width="12" height="8" fill="#191B17" />
+              <rect x="27" y="34" width="8" height="18" fill="#191B17" />
+              <rect x="39" y="12" width="8" height="40" fill="#191B17" />
+            </svg>
+            <svg class="brand-svg brand-svg-dark" viewBox="0 0 64 64" focusable="false">
+              <path d="M35 12H26A9 9 0 0 0 17 21V25A9 9 0 0 0 26 34H35Z" fill="#6FD0B6" />
+              <rect x="35" y="12" width="12" height="8" fill="#EEEBE0" />
+              <rect x="27" y="34" width="8" height="18" fill="#EEEBE0" />
+              <rect x="39" y="12" width="8" height="40" fill="#EEEBE0" />
+            </svg>
+          </span>
+          <span class="brand-name">Promptador</span>
+        </h1>
+
+        <div class="header-actions">
+          <a
+            class="github-link"
+            id="github-link"
+            href="https://github.com/erickmacena1/promptador-html"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
           >
-            <path
-              d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <svg
-            class="icon theme-icon theme-icon-sun"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            focusable="false"
+          <button
+            class="icon-button theme-button"
+            id="theme-button"
+            type="button"
+            aria-label="Alternar para tema escuro"
           >
-            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
-            <path
-              d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-            />
-          </svg>
-        </button>
-        <span class="copy-hint" id="copy-hint">Nada para copiar</span>
+            <svg
+              class="icon theme-icon theme-icon-moon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg
+              class="icon theme-icon theme-icon-sun"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <span class="copy-hint" id="copy-hint">Nada para copiar</span>
+          <button
+            class="button button-primary copy-button"
+            id="copy-button"
+            type="button"
+            aria-describedby="copy-hint"
+            disabled
+          >
+            <svg class="icon copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect
+                x="9"
+                y="9"
+                width="10"
+                height="10"
+                rx="2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+              />
+              <path
+                d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>Copiar resultado</span>
+          </button>
+          <button
+            class="icon-button menu-button"
+            id="menu-button"
+            type="button"
+            aria-label="Mais opções"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="5" cy="12" r="1.6" fill="currentColor" />
+              <circle cx="12" cy="12" r="1.6" fill="currentColor" />
+              <circle cx="19" cy="12" r="1.6" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" role="menu" aria-label="Mais opções" hidden>
+        <div class="menu-brand" role="presentation">
+          <span class="brand-mark brand-mark-menu" aria-hidden="true">
+            <svg class="brand-svg brand-svg-light" viewBox="0 0 64 64" focusable="false">
+              <path d="M35 12H26A9 9 0 0 0 17 21V25A9 9 0 0 0 26 34H35Z" fill="#1C6B58" />
+              <rect x="35" y="12" width="12" height="8" fill="#191B17" />
+              <rect x="27" y="34" width="8" height="18" fill="#191B17" />
+              <rect x="39" y="12" width="8" height="40" fill="#191B17" />
+            </svg>
+            <svg class="brand-svg brand-svg-dark" viewBox="0 0 64 64" focusable="false">
+              <path d="M35 12H26A9 9 0 0 0 17 21V25A9 9 0 0 0 26 34H35Z" fill="#6FD0B6" />
+              <rect x="35" y="12" width="12" height="8" fill="#EEEBE0" />
+              <rect x="27" y="34" width="8" height="18" fill="#EEEBE0" />
+              <rect x="39" y="12" width="8" height="40" fill="#EEEBE0" />
+            </svg>
+          </span>
+          <span>Promptador</span>
+        </div>
         <button
-          class="button button-primary"
-          id="copy-button"
+          class="menu-item menu-theme-button"
+          id="menu-theme-button"
           type="button"
-          aria-describedby="copy-hint"
-          disabled
+          role="menuitem"
+          aria-label="Alternar para tema escuro"
         >
-          Copiar resultado
+          <span class="menu-item-icon" aria-hidden="true">
+            <svg class="icon theme-icon theme-icon-moon" viewBox="0 0 24 24" focusable="false">
+              <path
+                d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon theme-icon theme-icon-sun" viewBox="0 0 24 24" focusable="false">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span data-role="theme-menu-label">Alternar para tema escuro</span>
         </button>
+        <div class="menu-divider" role="separator"></div>
+        <div class="menu-github-slot" id="menu-github-slot"></div>
       </div>
     </header>
+
+    <div class="mobile-copy-hint-slot" id="copy-hint-slot"></div>
 
     <main class="app-main">
       <form class="add-bar" id="add-form" novalidate>
@@ -80,11 +195,38 @@
             autocomplete="off"
           />
           <datalist id="title-suggestions"></datalist>
+          <p class="form-error" id="add-error" role="alert" hidden>
+            <svg
+              class="icon form-error-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75" />
+              <path
+                d="M12 7.5v5.5M12 16.5v.01"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span id="add-error-text"></span>
+          </p>
         </div>
-        <button class="button button-primary" id="add-button" type="submit">Adicionar</button>
+        <button class="button button-secondary add-button" id="add-button" type="submit">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              d="M12 5v14M5 12h14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>Adicionar</span>
+        </button>
       </form>
-
-      <p class="form-error" id="add-error" role="alert" hidden></p>
 
       <p class="empty-state" id="empty-state">Nenhuma sessão ainda. Adicione a primeira acima.</p>
 
@@ -99,51 +241,99 @@
               role="img"
               aria-label="Arraste para reordenar com o mouse"
               title="Arraste para reordenar com o mouse"
-              >⠿</span
             >
-            <button
-              class="icon-button move-button move-up-button"
-              type="button"
-              aria-label="Mover sessão para frente"
-            >
-              ↑
-            </button>
-            <button
-              class="icon-button move-button move-down-button"
-              type="button"
-              aria-label="Mover sessão para trás"
-            >
-              ↓
-            </button>
+              <svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <circle cx="6" cy="4" r="1.6" fill="currentColor" />
+                <circle cx="14" cy="4" r="1.6" fill="currentColor" />
+                <circle cx="6" cy="10" r="1.6" fill="currentColor" />
+                <circle cx="14" cy="10" r="1.6" fill="currentColor" />
+                <circle cx="6" cy="16" r="1.6" fill="currentColor" />
+                <circle cx="14" cy="16" r="1.6" fill="currentColor" />
+              </svg>
+            </span>
             <button
               class="icon-button collapse-button"
               type="button"
               aria-expanded="true"
               aria-label="Recolher sessão"
             >
-              <span class="chevron" aria-hidden="true">▾</span>
+              <svg
+                class="icon chevron-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="m6 9 6 6 6-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
             </button>
             <div class="title-field">
               <label class="visually-hidden" data-role="title-label">Título da sessão</label>
               <input class="text-input session-title" type="text" data-role="title" />
             </div>
             <span class="session-tag" data-role="tag"></span>
+            <div class="move-controls" aria-label="Reordenar sessão">
+              <button
+                class="icon-button move-button move-up-button"
+                type="button"
+                aria-label="Mover sessão para frente"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    d="M12 19V5M5 12l7-7 7 7"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <button
+                class="icon-button move-button move-down-button"
+                type="button"
+                aria-label="Mover sessão para trás"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    d="M12 5v14M5 12l7 7 7-7"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
             <button
               class="icon-button remove-button"
               type="button"
-              title="Remover"
+              title="Segure para remover"
               aria-label="Remover sessão"
             >
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path
-                  d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
+              <span class="remove-icon" aria-hidden="true">
+                <svg class="remove-ring" viewBox="0 0 24 24" focusable="false">
+                  <circle class="remove-ring-track" cx="12" cy="12" r="11" />
+                  <circle class="remove-ring-progress" cx="12" cy="12" r="11" />
+                </svg>
+                <svg class="icon remove-glyph" viewBox="0 0 24 24" focusable="false">
+                  <path
+                    d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
             </button>
           </div>
           <div class="session-body" data-role="body">
@@ -158,7 +348,48 @@
       </template>
     </main>
 
-    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    <div
+      class="toast"
+      id="toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      data-kind="success"
+      hidden
+    >
+      <svg
+        class="icon toast-icon toast-icon-success"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75" />
+        <path
+          d="m8 12 2.5 2.5L16 9"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <svg
+        class="icon toast-icon toast-icon-error"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75" />
+        <path
+          d="M12 7.5v5.5M12 16.5v.01"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+        />
+      </svg>
+      <span class="toast-text" id="toast-text"></span>
+    </div>
 
     <!-- build:scripts -->
     <script defer src="src/domain.js"></script>

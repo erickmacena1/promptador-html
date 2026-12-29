@@ -18,6 +18,11 @@
 - Decisão estrutural: PWA nativa com manifest e service worker cache-first, sem dependências (ADR-006, Vigente).
 - Fechamento 01 concluído em 2026-12-29: documentos vivos, ADRs, prompts, design e roteiro de regressão cristalizados.
 
+## Ciclo 02 — Redesign "folha de prova" e PWA (2026-12-29)
+
+- C-E2 (etapa 06) executada e integrada em `ciclo-02` em 2026-12-29: redesign visual "folha de prova" em todas as telas, estados, temas e tamanhos; marca "Sinal de prova" inline no cabeçalho e na tarja do menu; link "GitHub" estático no cabeçalho desktop e no menu mobile, sem rodapé; remoção por pressão contínua de 600 ms com confirmação nativa para teclado/tecnologia assistiva; hífen convertido em `_` no slug.
+- Testes de domínio, build e segurança atualizados para hífen, nova marcação, rótulos e exceção única da URL do GitHub; roteiro de regressão e README ajustados.
+
 ## Retrospectiva
 
 - O projeto começou em versão antiga do toolkit; o fechamento 01 migrou `AGENTS.md`, `PROGRESS.md`, `docs/historico.md`, índices, design e prompts para o padrão atual.
