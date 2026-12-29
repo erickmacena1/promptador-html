@@ -2,8 +2,8 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo 02 (evolução) em planejamento — Fase 7 (preparação do ciclo) aprovada; próxima: Fase 8 (geração dos prompts de execução)
-- **Próximo passo:** gerar os prompts de C-E2 (etapa 06) e C-E3 (etapa 07).
+- **Estado:** ciclo 02 (evolução) em planejamento — Fase 8 (geração dos prompts de execução) em revisão
+- **Próximo passo:** aprovar os prompts e executar C-E2 (`etapa-06`) em sessão nova com `executar-etapa 06`; depois C-E3 (`etapa-07`, marco M3) em outra sessão.
 - **Escopo do ciclo 02:** RF-04 (remoção por pressão contínua), RF-08 (hífen → `_`), RF-17 (marca), RF-18 (link GitHub sem rodapé), RF-19/CS-07 (PWA instalável, cache offline e botão "Instalar app") e RF-20 (redesign visual completo); etapas C-E2 e C-E3 (M3) em `docs/06-plano-de-etapas.md` §5.
 - **Atualizado em:** 2026-12-29
 
