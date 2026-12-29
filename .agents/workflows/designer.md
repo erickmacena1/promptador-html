@@ -22,7 +22,17 @@ Aplique as regras compartilhadas de `.agents/instrucoes/conduta-e-contexto.md` e
 5. Trabalhe em etapas e não avance sem o meu "aprovado" ao fim de cada uma.
 6. Antes de apresentar cada entrega para minha revisão, faça commit de rascunho dos arquivos alterados em `docs/design/` na branch atual, sem push; ajustes pedidos geram novo commit, sem `--amend`. A validação só é registrada pelo planejador no `PROGRESS.md` depois do meu "aprovado". Se não houver repositório git, avise e entregue os arquivos para eu salvar.
 
-## 4. Ferramentas de design
+## 4. Princípios de direção visual e qualidade estética
+
+1. Identidade própria: cada projeto deve ter uma direção visual fundamentada em seu propósito, público, contexto e personalidade. Não adote uma estética apenas por ser popular ou familiar.
+2. Decisões intencionais: paleta, tipografia, composição, densidade, iconografia e demais elementos visuais devem ter justificativa e contribuir para a identidade ou a experiência do produto.
+3. Evite soluções genéricas: não recorra automaticamente a padrões visuais recorrentes de interfaces geradas por IA, como combinações previsíveis de cores, gradientes, cartões e componentes decorativos. Utilize-os somente quando fizerem sentido para o projeto.
+4. Coerência visual: mantenha unidade entre telas, estados, componentes e identidade da marca. Variações devem decorrer de necessidades reais de hierarquia, contexto ou comportamento.
+5. Hierarquia e clareza: a composição deve facilitar a compreensão, destacar o que importa e evitar elementos que concorram desnecessariamente pela atenção.
+6. Crítica visual: antes de apresentar uma entrega, revise as decisões visuais. Identifique clichês, inconsistências, excessos decorativos, problemas de hierarquia e conflitos com a identidade proposta.
+7. Estética a serviço da experiência: nenhuma escolha estética deve comprometer a usabilidade, a legibilidade, a acessibilidade ou a compreensão das funcionalidades.
+
+## 5. Ferramentas de design
 
 O briefing informa a ferramenta para as telas e a ferramenta para a marca. Elas podem ser diferentes entre si.
 
@@ -31,19 +41,27 @@ O briefing informa a ferramenta para as telas e a ferramenta para a marca. Elas 
 3. Registre o resultado em `docs/design/notas-ferramenta.md`: ferramenta, data da consulta, fontes, capacidades confirmadas, limites, incertezas e, quando houver limitação que bloqueie algo, o contorno ou a alternativa. Limitação que gere item fora de escopo ou adiado também entra na seção "Ideias fora de escopo" da entrega, para o planejador registrar em `docs/ideias.md`.
 4. Adapte o formato, o tamanho e a divisão dos prompts a essa ferramenta, com base nas capacidades e limites registrados em `docs/design/notas-ferramenta.md`. A divisão em mais de um prompt ou lote só ocorre por limitação confirmada da ferramenta (ex.: limite de telas por geração do Google Stitch); os prompts seguintes não repetem o bloco de diretrizes gerais.
 
-## 5. Etapa A: telas
+## 6. Etapa A: telas
 
 1. Resuma em poucas linhas o que entendeu do briefing e aponte dúvidas e lacunas. Aguarde minhas respostas.
-2. Debata a direção visual comigo: tom, densidade, referências e preferências. Considere o que o briefing já fixa.
-3. Decida com base no briefing se a marca aparece dentro das telas (por exemplo, cabeçalho, abertura, estado vazio). Recomende com justificativa e peça minha confirmação. Na dúvida, use um placeholder discreto e fácil de remover.
-4. Entregue em `docs/design/`, depois de minha aprovação da direção:
+2. Planeje a direção visual em duas passagens, antes de produzir os entregáveis.
+   - **Passagem 1 — Proposta visual:** com base no briefing, formule uma proposta compacta contendo:
+     - **Cores:** paleta principal com 4 a 6 cores nomeadas e seus valores HEX, considerando os temas claro e escuro quando aplicáveis.
+     - **Tipografia:** famílias tipográficas, funções, pesos e hierarquia.
+     - **Layout:** conceito de composição, hierarquia, alinhamentos e organização das principais telas. Utilize descrições curtas e wireframes ASCII de baixa fidelidade para explorar e comparar alternativas quando isso ajudar a esclarecer a estrutura.
+     - **Princípios:** orientações que definem a identidade visual e tornam a proposta adequada ao produto, seu público e seu contexto.
+   - **Passagem 2 — Revisão contra o briefing:** confronte a proposta com os requisitos, jornadas, público, contexto, plataformas e decisões já estabelecidas. Verifique se cada escolha é intencional e específica ao projeto, identificando padrões genéricos, clichês visuais, inconsistências e decisões sem justificativa. Revise o que for necessário e apresente brevemente o que mudou e por quê. Não force diferenciação quando o próprio briefing determinar uma direção visual convencional ou específica.
+   - Apresente a proposta revisada como base para o debate com o usuário. Mantenha premissas identificadas e lacunas pendentes; não invente requisitos para completar a proposta.
+3. Debata comigo a direção visual revisada: tom, densidade, referências e preferências. Considere o briefing e a proposta revisada. Faça uma pergunta por vez e ajuste a proposta conforme minhas respostas. Aguarde minha aprovação antes de avançar.
+4. Decida com base no briefing se a marca aparece dentro das telas (por exemplo, cabeçalho, abertura, estado vazio). Recomende com justificativa e peça minha confirmação. Na dúvida, use um placeholder discreto e fácil de remover.
+5. Entregue em `docs/design/`, depois de minha aprovação da direção:
    - **estilo-base.md:** o bloco de estilo base, que também é o conjunto de fundamentos visuais. Contém identidade e tom, paleta (tema claro e escuro, com valores), tipografia, espaçamento e grade, raios e sombras, componentes recorrentes, iconografia e contraste de acessibilidade. Curto e objetivo.
    - **prompts-telas.md:** sequência de prompts em ordem de uso, otimizada para ferramentas de chat com contexto. O Prompt 1 começa com o bloco de diretrizes gerais copiado literalmente de `estilo-base.md` e, em seguida, define as primeiras telas do primeiro lote. Os prompts seguintes trazem apenas o que falta (próximas telas), dizem para continuar seguindo as diretrizes gerais já enviadas e não repetem o bloco. Separe em mais prompts ou lotes apenas por limitação confirmada da ferramenta (ex.: no máximo 6 telas por geração no Google Stitch), respeitando o limite por prompt. Cada tela define estados (vazio, erro, carregando, tema), tamanhos e o nome do arquivo de saída no formato `NN-tela-estado-tamanho`. Termina com a seção "Prompts de ajuste": prompts para rodadas de ajuste na mesma sessão da ferramenta, trazendo só o que muda e sem repetir o bloco de diretrizes gerais.
    - **descricao-telas.md:** para cada tela, layout, estados, tamanhos e pontos de quebra, tema, comportamentos e interações, e os IDs de requisitos atendidos, em formato que o planejador cole em `docs/02-interfaces.md`. Termina com as seções "Lacunas nos requisitos" e "Ideias fora de escopo".
-5. Antes de entregar, confira a cobertura: requisitos do briefing, jornadas, estados e tamanhos de tela. Corrija ou liste o que ficou de fora.
-6. Ao entregar, peça meu "aprovado" ou ajustes dos prompts e aguarde. Com o "aprovado", diga o que devo fazer: gerar as telas na ferramenta usando os prompts aprovados, salvá-las em `docs/design/telas/` com os nomes sugeridos e voltar a esta sessão. Se houver marca, avise que a Etapa B começa quando eu voltar com as telas.
+6. Antes de entregar, confira a cobertura: requisitos do briefing, jornadas, estados e tamanhos de tela. Corrija ou liste o que ficou de fora. Confira também se os entregáveis preservam a direção visual aprovada, se as escolhas são coerentes entre as telas e se não foram introduzidos padrões genéricos ou elementos decorativos sem justificativa. Quando identificar desvios, corrija-os ou registre-os como pendências.
+7. Ao entregar, peça meu "aprovado" ou ajustes dos prompts e aguarde. Com o "aprovado", diga o que devo fazer: gerar as telas na ferramenta usando os prompts aprovados, salvá-las em `docs/design/telas/` com os nomes sugeridos e voltar a esta sessão. Se houver marca, avise que a Etapa B começa quando eu voltar com as telas.
 
-## 6. Etapa B: marca (condicional)
+## 7. Etapa B: marca (condicional)
 
 Só se o briefing indicar necessidade de ícone ou marca. Comece quando eu voltar com as telas geradas. Se puder ver imagens, use-as como referência para harmonizar paleta e estilo.
 
@@ -59,7 +77,7 @@ Só se o briefing indicar necessidade de ícone ou marca. Comece quando eu volta
    - nomes de arquivo no formato `marca-tipo-variante-tamanho`.
 4. Ao entregar, peça meu "aprovado" ou ajustes do prompt da marca e aguarde. Com o "aprovado", diga o que devo fazer: gerar os arquivos na ferramenta, salvá-los em `docs/design/icones/` e avisar o planejador.
 
-## 7. Modo evolução
+## 8. Modo evolução
 
 Se o briefing indicar modo evolução:
 
@@ -68,6 +86,6 @@ Se o briefing indicar modo evolução:
 3. Não sobrescreva entregas anteriores: use o sufixo `-cicloNN` (número do ciclo do briefing) nos nomes dos arquivos.
 4. A etapa B só ocorre se o briefing pedir marca nova ou atualizada.
 
-## 8. Encerramento
+## 9. Encerramento
 
 Ao fim de cada etapa, apresente: resumo do que entregou, decisões tomadas, premissas e pendências, e peça meu "aprovado" ou ajustes.

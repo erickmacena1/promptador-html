@@ -4,7 +4,7 @@
     "layoutVersion": 1,
     "sourcePath": "/home/erick/projetos/dev-workflow",
     "preparedAt": "2026-12-29T00:26:29Z",
-    "updatedAt": "2026-12-29T00:26:29Z"
+    "updatedAt": "2026-12-29T18:24:18Z"
   },
   "components": {
     "instrucoes/agentes-e-relatorios.md": { "sha256": "45c09c2d90a6d2d8d8eb8866b4a2183f02aaea518aea1efca674477bdd3ea1b8" },
@@ -28,7 +28,7 @@
     "templates/prompt-etapa.md": { "sha256": "e109c816dff41e1ceb3d9b1162bb08a821d684177632cc2117d1a06eeb703b4c" },
     "templates/prompt-revisao.md": { "sha256": "c21fb47e34f70fbbb234c14268e3f71a78b671e9914555bf7e8799c52d197bf2" },
     "templates/roteiro-marco.md": { "sha256": "c4621f24300bb2f96373401f52a0c68d4fe81417f1cec224e0d973d2ba472364" },
-    "workflows/designer.md": { "sha256": "f79dd741753655dfe603ae85c38fd89aa92ca5eae1a4200ae19cffb175a84475" },
+    "workflows/designer.md": { "sha256": "e20ef87e056ac0aab8628f8de56128fd22cc6fe10b660dd519cc827cddf2f593" },
     "workflows/evolucao.md": { "sha256": "cf7879fc87b5fb699216480d80e7e4e7aaa19be0902b20c78b77765603be9f9a" },
     "workflows/fechamento.md": { "sha256": "aa6942c845408572ada1e513ffdab7ba4e9ecf4bf1d31408162637809cdb0391" },
     "workflows/projeto-novo.md": { "sha256": "b314d69e6c21ec3de063d7c6a36f880d9da6d04206103039498d255530b51246" }

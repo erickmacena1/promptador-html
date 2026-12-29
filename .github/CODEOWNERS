@@ -1,0 +1,10 @@
+# Donos dos arquivos de CI, gates e configuração de entrega.
+# Revisão de Code Owners só é exigida quando um PR altera estes caminhos.
+/.github/ @erickmacena1
+/.githooks/ @erickmacena1
+/scripts/ @erickmacena1
+/eslint.config.js @erickmacena1
+/.prettierrc.json @erickmacena1
+/.prettierignore @erickmacena1
+/package.json @erickmacena1
+/package-lock.json @erickmacena1

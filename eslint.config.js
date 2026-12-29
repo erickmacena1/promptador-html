@@ -57,6 +57,21 @@ module.exports = [
     rules: commonRules,
   },
   {
+    files: ['src/sw.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'script',
+      globals: {
+        caches: 'readonly',
+        fetch: 'readonly',
+        Response: 'readonly',
+        self: 'readonly',
+        URL: 'readonly',
+      },
+    },
+    rules: commonRules,
+  },
+  {
     files: ['tests/**/*.js'],
     languageOptions: {
       ecmaVersion: 2022,

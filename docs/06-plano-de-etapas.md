@@ -1,13 +1,13 @@
 # 06 — Plano de etapas: promptador-html
 
-- **Versão:** 1.2
+- **Versão:** 1.5
 - **Data:** 2026-12-29
 - **Status:** aprovada
-- **Referências:** `docs/01-especificacao.md` v1.4, `docs/02-interfaces.md` v1.2, `docs/03-arquitetura.md` v1.3, `docs/04-tecnologias.md` v1.2, `docs/05-qualidade-e-testes.md` v1.3
+- **Referências:** `docs/01-especificacao.md` v1.6, `docs/02-interfaces.md` v2.0, `docs/03-arquitetura.md` v1.4, `docs/04-tecnologias.md` v1.3, `docs/05-qualidade-e-testes.md` v1.4
 
 ## 1. Visão geral
 
-Projeto de porte **Pequeno**, organizado em ciclos com etapas e marcos. A numeração de etapas e marcos continua do último: E0–E4, C-E1, C-E2, C-E3; M1 e M2.
+Projeto de porte **Pequeno**, organizado em ciclos com etapas e marcos. A numeração de etapas e marcos continua do último: E0–E4, C-E1, C-E2, C-E3; M1, M2 e M3.
 
 ## 2. Entregue — ciclo inicial (2026-12-06)
 
@@ -25,49 +25,52 @@ Projeto de porte **Pequeno**, organizado em ciclos com etapas e marcos. A numera
 | --- | --- | --- | --- |
 | C-E1 | Responsividade mobile e setas de reordenação | RF-05, RF-16, RNF-02, RNF-09; CS-06, CS-08 | — (aprovado em 2026-12-29) |
 
-## 4. Pendente
+## 4. Entregue — ciclo 02: Redesign "folha de prova" e PWA (2026-12-29)
 
-- **C-E2:** logo/ícone (RF-17) e atribuição GitHub no rodapé (RF-18), com exceção justificada no teste de segurança.
-- **C-E3:** instalação PWA (RF-19, CS-07) com manifest e service worker cache-first (ADR-006).
-- C-E2 e C-E3 não foram executadas no ciclo; serão replanejadas no próximo ciclo com o toolkit (ver `PROGRESS.md`).
+| Etapa | Objetivo | IDs | Marco |
+| --- | --- | --- | --- |
+| C-E2 | Redesign visual "folha de prova", marca inline, link "GitHub" sem rodapé, remoção por pressão contínua e hífen → `_` | RF-04, RF-08, RF-17, RF-18, RF-20; RNF-02, RNF-03, RNF-09; CS-06, CS-09 | — |
+| C-E3 | PWA instalável, cache offline, atualização automática, ícones do manifest e build com artefatos PWA | RF-17, RF-19; RNF-01, RNF-02, RNF-07, RNF-09; CS-05, CS-07, CS-08, CS-09 | **M3** — aprovado em 2026-12-29 |
 
 ## 5. Rastreabilidade de requisitos
 
-| Requisito | Etapa(s)                                        |
-| --------- | ----------------------------------------------- |
-| RF-01     | E2                                              |
-| RF-02     | E2                                              |
-| RF-03     | E2                                              |
-| RF-04     | E2                                              |
-| RF-05     | E1, E3, E4, C-E1                                |
-| RF-06     | E2, E3                                          |
-| RF-07     | E1, E2                                          |
-| RF-08     | E1                                              |
-| RF-09     | E1, E2                                          |
-| RF-10     | E1                                              |
-| RF-11     | E1, E2                                          |
-| RF-12     | E3                                              |
-| RF-13     | E3                                              |
-| RF-14     | E3                                              |
-| RF-15     | E2                                              |
-| RF-16     | C-E1                                            |
-| RF-17     | C-E2 (pendente)                                 |
-| RF-18     | C-E2 (pendente)                                 |
-| RF-19     | C-E3 (pendente)                                 |
-| RNF-01    | E0, E1, E2, M2                                  |
-| RNF-02    | E4, C-E1, M2                                    |
-| RNF-03    | E2, E4                                          |
-| RNF-04    | E0, E3, M2                                      |
-| RNF-05    | E2, E4, M2                                      |
-| RNF-06    | E4, M2                                          |
-| RNF-07    | E0, E1                                          |
-| RNF-08    | E3                                              |
-| RNF-09    | E2, E4, C-E1                                    |
-| CS-01     | E2, E4, M2                                      |
-| CS-02     | E1                                              |
-| CS-03     | E3, M2                                          |
-| CS-04     | E1, E2, M2                                      |
-| CS-05     | E0, E1, M1, M2                                  |
-| CS-06     | C-E1                                            |
-| CS-07     | C-E3 (pendente)                                 |
-| CS-08     | C-E1, C-E2, C-E3 (parcial; C-E2/C-E3 pendentes) |
+| Requisito | Etapa(s)                 |
+| --------- | ------------------------ |
+| RF-01     | E2, C-E2                 |
+| RF-02     | E2, C-E2                 |
+| RF-03     | E2, C-E2                 |
+| RF-04     | E2, C-E2                 |
+| RF-05     | E1, E3, E4, C-E1, C-E2   |
+| RF-06     | E2, E3, C-E2             |
+| RF-07     | E1, E2, C-E2             |
+| RF-08     | E1, C-E2                 |
+| RF-09     | E1, E2, C-E2             |
+| RF-10     | E1, C-E2                 |
+| RF-11     | E1, E2, C-E2             |
+| RF-12     | E3, C-E2                 |
+| RF-13     | E3, C-E2                 |
+| RF-14     | E3, C-E2                 |
+| RF-15     | E2, C-E2                 |
+| RF-16     | C-E1, C-E2, C-E3         |
+| RF-17     | C-E2, C-E3               |
+| RF-18     | C-E2                     |
+| RF-19     | C-E3                     |
+| RF-20     | C-E2, C-E3               |
+| RNF-01    | E0, E1, E2, M2, C-E3     |
+| RNF-02    | E4, C-E1, C-E2, C-E3     |
+| RNF-03    | E2, E4, C-E2             |
+| RNF-04    | E0, E3, M2               |
+| RNF-05    | E2, E4, M2, C-E2, C-E3   |
+| RNF-06    | E4, M2, C-E2             |
+| RNF-07    | E0, E1, C-E3             |
+| RNF-08    | E3, C-E2                 |
+| RNF-09    | E2, E4, C-E1, C-E2, C-E3 |
+| CS-01     | E2, E4, M2, C-E2         |
+| CS-02     | E1, C-E2                 |
+| CS-03     | E3, M2, C-E2, C-E3       |
+| CS-04     | E1, E2, M2, C-E2         |
+| CS-05     | E0, E1, M1, M2, C-E3     |
+| CS-06     | C-E1, C-E2, C-E3         |
+| CS-07     | C-E3                     |
+| CS-08     | C-E1, C-E2, C-E3         |
+| CS-09     | C-E2, C-E3               |
