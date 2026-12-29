@@ -3,6 +3,7 @@
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
 - **Estado:** ciclo 02 (evolução) em planejamento — Fase 0
+- **Escopo do ciclo 02:** corrigir RF-17, RF-18 e RF-19 (C-E2/C-E3) e refazer todas as telas do zero com o designer, incluindo marca/ícone novos.
 - **Próximo passo:** aprovação da Fase 0 (triagem do porte); depois seguir para a Fase 1.
 - **Linha de base (ciclo 02):** `npm run ci` verde em 2026-12-29.
 - **Atualizado em:** 2026-12-29
