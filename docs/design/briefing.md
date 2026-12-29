@@ -51,7 +51,7 @@ Promptador: página web única, offline e em pt-BR para compor prompts estrutura
 
 ## Modo evolução
 
-- **Telas atuais afetadas:** todas as telas e estados (redesign completo); capturas atuais de referência em `docs/design/telas/estado-vazio.png`, `docs/design/telas/sessoes-claro.png`, `docs/design/telas/sessoes-escuro.png` e `docs/design/telas/mobile-320.png`; contrato atual em `docs/02-interfaces.md` §3–§6.
+- **Telas atuais afetadas:** todas as telas e estados (redesign completo); as capturas do ciclo 01 foram substituídas e removidas (conjunto vigente indexado em `docs/02-interfaces.md` §8); contrato do ciclo em `docs/02-interfaces.md` §3–§6.
 - **Identidade visual que deve ser mantida:** nenhuma — a nova identidade visual completa é o objeto deste ciclo (RF-20); as capturas e o estilo atuais servem apenas como referência do comportamento existente e serão marcados como substituídos.
 
 ## Ferramentas

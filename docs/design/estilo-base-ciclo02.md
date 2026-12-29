@@ -10,7 +10,7 @@
 
 - A identidade visual é substituída por completo (RF-20): paleta, tipografia, superfícies, componentes, cabeçalho e estados foram redesenhados; nada do estilo anterior é mantido como contrato visual.
 - Entram a marca no cabeçalho (RF-17; símbolo "Sinal de prova" em `docs/design/icones/`), o link "GitHub" no cabeçalho no desktop e no menu no mobile (RF-18, sem rodapé), o botão "Instalar app" condicional (RF-19), o menu "Mais opções" no mobile e a remoção por pressão contínua.
-- As capturas do ciclo 01 em `docs/design/telas/` servem apenas como referência de comportamento e devem ser marcadas como substituídas pelo planejador.
+- As capturas do ciclo 01 foram substituídas e removidas; o conjunto vigente está indexado em `docs/02-interfaces.md` §8.
 
 ## 1. Bloco de diretrizes gerais
 

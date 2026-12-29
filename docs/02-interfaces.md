@@ -237,7 +237,7 @@ Textos novos aprovados neste ciclo: `Mais opções` (`aria-label` do gatilho), `
 
 ### 8.1 Capturas do ciclo 02 (vigentes)
 
-Todas em `docs/design/telas/`, claras geradas no Stitch e escuras derivadas pela troca dos tokens de cor (originais preservados em `docs/design/stitch_promptador_web_interface/`).
+Todas em `docs/design/telas/`, claras geradas no Stitch e escuras derivadas pela troca dos tokens de cor (originais preservados em `docs/design/referencia/stitch-ciclo02/`).
 
 | Claro | Escuro | Layout e estado | Tamanho | Requisitos |
 | --- | --- | --- | --- | --- |
@@ -252,12 +252,7 @@ Estados derivados (sem captura própria): cópia com sucesso/erro, avisos de arm
 
 ### 8.2 Capturas do ciclo 01 (substituídas)
 
-| Arquivo | Estado | Situação |
-| --- | --- | --- |
-| `estado-vazio.png` | Desktop 1280×800, estado vazio | Substituída por `02-vazio-claro-desktop-1280x800.png` |
-| `sessoes-claro.png` | Desktop 1280×800, três sessões | Substituída por `01-sessoes-claro-desktop-1280x800.png` |
-| `sessoes-escuro.png` | Desktop 1280×800, tema escuro | Substituída por `01-sessoes-escuro-desktop-1280x800.png` |
-| `mobile-320.png` | Mobile 320 px, duas sessões | Substituída por `04-sessoes-claro-mobile-320x640.png` |
+As 4 capturas antigas do ciclo 01 foram removidas do repositório por estarem substituídas pelo conjunto acima; permanecem apenas no histórico do Git.
 
 ### 8.3 Arquivos da marca (`docs/design/icones/`)
 

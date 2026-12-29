@@ -117,7 +117,7 @@
 | `05-menu-opcoes-claro-mobile-320x640.png` | `05-menu-opcoes-escuro-mobile-320x640.png` | Menu "Mais opções" aberto | 320×640 | Painel com tarja, tema, "Instalar app" e "GitHub"; gatilho aberto em Tinta-verde; sem scrim; no escuro, ícone sol e rótulo "Alternar para tema claro" | RF-13, RF-17, RF-18, RF-19, RF-20, RNF-09, CS-06 |
 | `06-vazio-claro-mobile-320x640.png` | `06-vazio-escuro-mobile-320x640.png` | Estado vazio no mobile | 320×640 | Dica "Nada para copiar" abaixo do cabeçalho; barra empilhada; slot tracejado | RF-01, RF-07, RF-16, RF-20, CS-06 |
 
-As 6 versões escuras foram derivadas das claras pela troca dos tokens de cor de `estilo-base-ciclo02.md`, com os mesmos parâmetros de layout; os arquivos originais do Stitch ficam em `docs/design/stitch_promptador_web_interface/` como histórico de referência.
+As 6 versões escuras foram derivadas das claras pela troca dos tokens de cor de `estilo-base-ciclo02.md`, com os mesmos parâmetros de layout; os arquivos originais do Stitch ficam em `docs/design/referencia/stitch-ciclo02/` como histórico de referência.
 
 ### 3.2 Estados derivados (sem tela própria)
 
