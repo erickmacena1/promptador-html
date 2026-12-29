@@ -1,6 +1,6 @@
 # Descrição das telas — promptador-html (ciclo 02)
 
-- **Versão:** 2.0 (rascunho)
+- **Versão:** 2.1 (rascunho)
 - **Data:** 2026-12-29
 - **Status:** proposto para aprovação
 - **Referências:** `docs/design/briefing.md` (ciclo 02), `estilo-base-ciclo02.md`, `prompts-telas-ciclo02.md` e `docs/02-interfaces.md` (base para consolidação pelo planejador)
@@ -9,6 +9,7 @@
 ## 1. Estrutura geral e premissas
 
 - O produto continua sendo uma tela única, em pt-BR, sem login, sem backend e sem requisições de rede; todas as telas geradas usam dados sintéticos.
+- As 6 capturas de referência são todas no tema claro; o tema escuro e os demais estados não capturados são derivados das telas geradas pelas regras deste documento e pelos tokens de `estilo-base-ciclo02.md`, sem novas gerações.
 - A identidade visual nova ("folha de prova") está em `estilo-base-ciclo02.md`; este documento define estrutura, estados, tamanhos, pontos de quebra, comportamentos e rastreabilidade.
 - Textos e mensagens existentes de `docs/02-interfaces.md` §4 são preservados literalmente; os únicos textos novos de interface são o rótulo acessível "Mais opções" no gatilho do menu mobile e a descrição "Segure para remover" na lixeira.
 - A marca no cabeçalho é um placeholder geométrico neutro até a Etapa B; no SVG final ela ocupará 28 px no desktop, 24 px no cabeçalho mobile e 20 px na tarja do menu, sem mudar layout ou cores.
@@ -103,30 +104,31 @@
 | Zoom 200% (1280×800 → viewport 640×400) | 56 px compacto com menu | Lado a lado (`>=30rem`) | 2 linhas em `<48rem`; handle visível por `pointer: fine`; sem setas | Sem rolagem horizontal |
 | Mobile 320×640 (2x) | 56 px | Empilhada | 2 linhas; setas visíveis; sem handle | Área de toque 44 px; sem rolagem horizontal |
 
-## 3. Inventário de telas geradas
+## 3. Inventário de telas geradas e estados derivados
 
-| Arquivo | Layout e estado | Tema e tamanho | Comportamentos e pontos de quebra | Requisitos |
+### 3.1 Telas de referência (6, todas no tema claro)
+
+| Arquivo | Layout e estado | Tamanho | Comportamentos e pontos de quebra | Requisitos |
 | --- | --- | --- | --- | --- |
-| `01-sessoes-claro-desktop-1280x800.png` | Sessões com 3 cartões: expandido, colapsado e expandido vazio; barra de adição; "Instalar app" visível | Claro, 1280×800 | Cabeçalho inline; handle visível, setas ocultas; tag inline; cartão colapsado só com cabeçalho | RF-01, RF-02, RF-03, RF-06, RF-07, RF-17, RF-18, RF-19, RF-20 |
-| `02-sessoes-escuro-desktop-1280x800.png` | Sessões com cartão expandido e colapsado; sem "Instalar app" | Escuro, 1280×800 | Mesma hierarquia do claro; botão de tema como sol; GitHub inline | RF-06, RF-12, RF-13, RF-14, RF-18, RF-20 |
-| `03-vazio-claro-desktop-1280x800.png` | Sem sessões; slot tracejado; cópia desabilitada com dica | Claro, 1280×800 | Estado vazio; botão desabilitado com "Nada para copiar" à esquerda; "Instalar app" oculto | RF-01, RF-07, RF-14, RF-19, RF-20 |
-| `04-erro-titulo-claro-desktop-1280x800.png` | Erro de título na barra de adição | Claro, 1280×800 | Borda Ferrugem no campo; mensagem com ícone abaixo do campo; cartões normais | RF-01, RF-08, RF-20, RNF-09 |
-| `05-edicao-invalida-claro-desktop-1280x800.png` | Título inválido durante edição no cartão | Claro, 1280×800 | Etiqueta "título inválido" em Ferrugem; sublinha do campo em Ferrugem; restauração ao sair | RF-02, RF-08, RF-20 |
-| `06-arrastando-claro-desktop-1280x800.png` | Arraste pelo handle com marcador de destino | Claro, 1280×800 | Cartão elevado com borda Tinta-verde e sombra; linha de destino de 3 px entre cartões | RF-05, RF-12, RF-20 |
-| `07-copia-sucesso-escuro-desktop-1280x800.png` | Cópia com sucesso; "Instalar app" visível no escuro | Escuro, 1280×800 | Aviso "Copiado!" com check Tinta-verde na base; botão de tema sol | RF-07, RF-13, RF-15, RF-19, RF-20 |
-| `08-copia-erro-claro-desktop-1280x800.png` | Cópia com erro | Claro, 1280×800 | Aviso "Não foi possível copiar. Tente novamente." com alerta Ferrugem | RF-07, RF-15, RF-20, RNF-09 |
-| `09-armazenamento-indisponivel-claro-desktop-1280x800.png` | Armazenamento indisponível | Claro, 1280×800 | Aviso "Não foi possível acessar o armazenamento local. As alterações não serão salvas."; cartões seguem editáveis | RF-14, RF-20, RNF-08, RNF-09 |
-| `10-dados-corrompidos-escuro-desktop-1280x800.png` | Dados corrompidos no escuro | Escuro, 1280×800 | Slot vazio + cópia desabilitada + aviso "Não foi possível restaurar os dados salvos. Começando um novo prompt." | RF-14, RF-20, RNF-08 |
-| `11-sessoes-claro-mobile-320x640.png` | Sessões no mobile com dois cartões | Claro, 320×640 | Cabeçalho compacto sem wordmark; barra empilhada; cartão em 2 linhas; setas ↑/↓ e sem handle | RF-01, RF-03, RF-05, RF-06, RF-16, RF-20, CS-06 |
-| `12-sessoes-escuro-mobile-320x640.png` | Sessões no mobile, tema escuro | Escuro, 320×640 | Mesma disposição do mobile claro; cartões expandido e colapsado | RF-05, RF-12, RF-13, RF-14, RF-16, RF-20, CS-06 |
-| `13-vazio-claro-mobile-320x640.png` | Estado vazio no mobile | Claro, 320×640 | Dica "Nada para copiar" abaixo do cabeçalho; barra empilhada; slot tracejado | RF-01, RF-07, RF-16, RF-20, CS-06 |
-| `14-menu-opcoes-claro-mobile-320x640.png` | Menu "Mais opções" aberto | Claro, 320×640 | Painel com tarja, tema, "Instalar app" e "GitHub"; gatilho aberto em Tinta-verde; sem scrim | RF-13, RF-17, RF-18, RF-19, RF-20, RNF-09, CS-06 |
-| `15-titulo-invalido-escuro-mobile-320x640.png` | Título inválido na edição no mobile escuro | Escuro, 320×640 | Etiqueta "título inválido" na 2ª linha; setas presentes; sem handle | RF-02, RF-08, RF-16, RF-20, CS-09 |
-| `16-erro-titulo-claro-mobile-320x640.png` | Erro de título na barra no mobile | Claro, 320×640 | Campo em Ferrugem; mensagem completa abaixo; botão "Adicionar" em largura total | RF-01, RF-08, RF-16, RF-20, RNF-09, CS-06 |
-| `17-removendo-claro-mobile-320x640.png` | Pressão contínua na lixeira | Claro, 320×640 | Ícone Ferrugem com anel de progresso de 2 px em ~70%; sem diálogo nativo; setas visíveis | RF-04 (revisado), RF-16, RF-20, CS-06 |
-| `18-falha-salvar-escuro-desktop-1280x800.png` | Falha ao salvar no escuro | Escuro, 1280×800 | Aviso "Não foi possível salvar as alterações. O prompt continua nesta sessão." na base | RF-14, RF-20, RNF-08, RNF-09 |
-| `19-cinquenta-sessoes-claro-desktop-1920x1080.png` | Lista longa com 50 sessões | Claro, 1920×1080 | Cabeçalho fixo; coluna de 48 rem; ~10 cartões visíveis com ritmo consistente; sem degradação | RF-05, RF-12, RF-16, RF-20 |
-| `20-zoom200-claro-desktop-640x400.png` | Zoom 200% em desktop (viewport 640×400) | Claro, 640×400 | Cabeçalho compacto com menu; barra lado a lado; cartão em 2 linhas com handle e sem setas; sem rolagem horizontal | RF-05, RF-16, RF-20, RNF-09, CS-06 |
+| `01-sessoes-claro-desktop-1280x800.png` | Sessões com 3 cartões: expandido, colapsado e expandido vazio; barra de adição; "Instalar app" visível | 1280×800 | Cabeçalho inline; handle visível, setas ocultas; tag inline; cartão colapsado só com cabeçalho | RF-01, RF-02, RF-03, RF-06, RF-07, RF-17, RF-18, RF-19, RF-20 |
+| `02-vazio-claro-desktop-1280x800.png` | Sem sessões; slot tracejado; cópia desabilitada com dica | 1280×800 | Estado vazio; "Nada para copiar" à esquerda do botão; "Instalar app" oculto | RF-01, RF-07, RF-14, RF-19, RF-20 |
+| `03-titulos-erro-claro-desktop-1280x800.png` | Erro de título na barra de adição e título inválido durante edição no cartão | 1280×800 | Campo em Ferrugem com mensagem completa abaixo; etiqueta "título inválido" e sublinha em Ferrugem no cartão | RF-01, RF-02, RF-08, RF-20, RNF-09 |
+| `04-sessoes-claro-mobile-320x640.png` | Sessões no mobile com dois cartões | 320×640 | Cabeçalho compacto sem wordmark; barra empilhada; cartão em 2 linhas; setas ↑/↓ e sem handle | RF-01, RF-03, RF-05, RF-06, RF-16, RF-20, CS-06 |
+| `05-menu-opcoes-claro-mobile-320x640.png` | Menu "Mais opções" aberto | 320×640 | Painel com tarja, tema, "Instalar app" e "GitHub"; gatilho aberto em Tinta-verde; sem scrim | RF-13, RF-17, RF-18, RF-19, RF-20, RNF-09, CS-06 |
+| `06-vazio-claro-mobile-320x640.png` | Estado vazio no mobile | 320×640 | Dica "Nada para copiar" abaixo do cabeçalho; barra empilhada; slot tracejado | RF-01, RF-07, RF-16, RF-20, CS-06 |
+
+### 3.2 Estados derivados (sem tela própria)
+
+| Estado | Como derivar das telas e regras | Requisitos |
+| --- | --- | --- |
+| Tema escuro | Trocar os tokens claros pelos escuros de `estilo-base-ciclo02.md` (Papel, Folha, Tinta, Grafite, Régua, Tinta-verde, Ferrugem) nas 6 telas, mantendo layout e hierarquia; botão de tema vira sol e a tag usa Tinta-verde sobre Papel. O prompt de ajuste de tema escuro em `prompts-telas-ciclo02.md` aplica essa troca ao final, se desejado. | RF-12, RF-13, RF-14, RF-20 |
+| Cópia com sucesso ou erro | Sobrepor o aviso da §2.7 na base central de `01`/`04`/`05`: check Tinta-verde para "Copiado!" ou alerta Ferrugem para "Não foi possível copiar. Tente novamente.". | RF-07, RF-15, RF-20, RNF-09 |
+| Armazenamento indisponível, dados corrompidos e falha ao salvar | Sobrepor o aviso correspondente da §2.7 na base de `01`/`02`/`04`/`06`; dados corrompidos usa o estado vazio de `02`/`06` com o aviso de restauração. | RF-14, RF-20, RNF-08, RNF-09 |
+| Arraste e reordenação no desktop | Sobre `01`, aplicar o cartão elevado com borda Tinta-verde, sombra e linha de destino de 3 px entre cartões (§2.5); no mobile, as setas de `04` representam a reordenação. | RF-05, RF-12, RF-20 |
+| Remoção por pressão contínua | Sobre a lixeira de `04`, aplicar o ícone Ferrugem com anel de progresso de 2 px em ~70% (§2.6), sem diálogo nativo; teclado/tecnologia assistiva usa a confirmação nativa. | RF-04 (revisado), RF-16, RF-20, CS-06 |
+| Título inválido e erro de título no mobile | Combinar a etiqueta "título inválido" e a mensagem de erro de `03` com o layout de cartão e barra empilhada de `04`; a mensagem fica abaixo do campo em largura total. | RF-02, RF-08, RF-16, RF-20, RNF-09, CS-06 |
+| Lista longa (50 sessões) em 1920×1080 | Repetir o padrão de cartões de `01` dentro da coluna de 48 rem, com cabeçalho fixo e ~10 cartões visíveis; sem mudança de ritmo ou degradação. | RF-05, RF-12, RF-16, RF-20 |
+| Zoom 200% (viewport 640×400) | Derivar de `01` as regras de `<48rem`: cabeçalho compacto com menu, barra lado a lado (`>=30rem`), cartão em 2 linhas com handle visível por `pointer: fine` e sem setas; sem rolagem horizontal. | RF-05, RF-16, RF-20, RNF-09, CS-06 |
 
 ## 4. Textos preservados e textos novos
 

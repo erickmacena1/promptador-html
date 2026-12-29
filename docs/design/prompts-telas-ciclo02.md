@@ -1,6 +1,6 @@
 # Prompts de telas — promptador-html (ciclo 02)
 
-- **Versão:** 1.0 (rascunho)
+- **Versão:** 1.1 (rascunho)
 - **Data:** 2026-12-29
 - **Status:** proposto para aprovação
 - **Ferramenta:** Google Stitch (Stitch with Google); notas e fontes em `notas-ferramenta-ciclo02.md`
@@ -9,12 +9,12 @@
 ## Como usar
 
 1. Crie um único projeto no Stitch em modo **Web** (não App), com um nome como "Promptador — ciclo 02"; use o modo de maior qualidade/raciocínio disponível e evite o modo Redesign.
-2. Envie os prompts na ordem, um por vez, no mesmo projeto e na mesma sessão; aguarde a geração terminar antes do próximo. O Prompt 1 já contém o bloco de diretrizes gerais copiado literalmente de `estilo-base-ciclo02.md`; os demais não repetem o bloco.
-3. Cada batch pede 4 telas, dentro do limite de 5 telas por geração registrado em `notas-ferramenta-ciclo02.md`. Se o Stitch gerar menos telas, telas misturadas ou textos errados, use um prompt da seção "Prompts de ajuste" ou repita apenas a descrição da tela faltante na mesma sessão.
+2. Envie os prompts na ordem, um por vez, no mesmo projeto e na mesma sessão; aguarde a geração terminar antes do próximo. O Prompt 1 já contém o bloco de diretrizes gerais copiado literalmente de `estilo-base-ciclo02.md`; o Prompt 2 não repete o bloco.
+3. O conjunto tem **6 telas de referência, todas no tema claro** (Prompt 1 com 3 telas e Prompt 2 com 3, dentro do limite de 5 telas por geração registrado em `notas-ferramenta-ciclo02.md`). O tema escuro e os demais estados (avisos, arraste, remoção, 50 itens, zoom 200% etc.) são derivados dessas telas e estão definidos em `descricao-telas-ciclo02.md`, sem consumir novas gerações; ao final, o tema escuro pode ser conferido com o prompt de ajuste de tema escuro.
 4. Salve as telas geradas em `docs/design/telas/` como PNG, com os nomes de arquivo exatos indicados em cada item (formato `NN-tela-estado-tamanho.png`). Use apenas dados sintéticos; não há rodapé em nenhuma tela.
-5. Confira em cada tela: textos em pt-BR exatamente iguais aos entre aspas, paleta e tema corretos, fontes do sistema, sem gradientes/vidro/ícones de biblioteca, cabeçalho fixo e os controles de reordenar/remover conforme a plataforma.
+5. Confira em cada tela: textos em pt-BR exatamente iguais aos entre aspas, paleta clara correta, fontes do sistema, sem gradientes/vidro/ícones de biblioteca, cabeçalho fixo e os controles de reordenar/remover conforme a plataforma.
 
-## Prompt 1 — primeiro lote (4 telas)
+## Prompt 1 — primeiro lote (3 telas)
 
 ```text
 PROMPTADOR — DIRETRIZES GERAIS (CICLO 02)
@@ -26,71 +26,25 @@ Cabeçalho mobile: marca 24 px (nome oculto <24rem), "Copiar resultado" primári
 Componentes: campo Folha, borda Grafite, raio 8, 16 px; barra de adição com "Título da nova sessão" + "Adicionar" (ícone +; lado a lado >=30rem, empilhados antes), erro em Ferrugem abaixo. Cartão Folha, borda Régua, raio 10, lista 12 px: handle de 6 pontos (só pointer:fine), chevron, título inline, tag mono Tinta-verde sobre Papel, lixeira; textarea ("Escreva o conteúdo desta sessão…") separada por régua. Em <48rem o cabeçalho tem 2 linhas: chevron/título/lixeira e tag + setas. Em pointer:coarse: sem handle, setas ↑/↓ 44x44 visíveis; em pointer:fine: handle visível, setas ocultas. Vazio: slot tracejado com "Nenhuma sessão ainda. Adicione a primeira acima." centralizado. Aviso fixo embaixo: máx. 26rem, Folha, borda Grafite, raio 10, sombra discreta, ícone sucesso Tinta-verde ou alerta Ferrugem, texto 14 px.
 Acessibilidade: foco 2 px Tinta-verde (offset 2 px); alvos 44 coarse / 36 fine; temas claro/escuro com mesma hierarquia; nunca só cor; preservar rótulos, aria-live e textos; transições 120 ms respeitam prefers-reduced-motion.
 
-Projeto Promptador: página web única e responsiva. Modo Web, sem moldura de celular, de navegador ou barra de status nativa. Gere as 4 telas separadas abaixo no mesmo projeto, com títulos iguais aos nomes de arquivo, todo texto visível em pt-BR e dados sintéticos. Não crie rodapé.
+Gere as 3 telas separadas abaixo no mesmo projeto, em modo Web, sem moldura de aparelho ou navegador, todas no tema claro, com títulos iguais aos nomes de arquivo, todo texto visível em pt-BR e dados sintéticos. Não crie rodapé.
 
 1. "01-sessoes-claro-desktop-1280x800" (1280×800, claro): cabeçalho desktop fixo com marca geométrica simples de 28 px, "Promptador", link "GitHub", botão fantasma "Instalar app" com ícone de download, ícone de lua e botão primário "Copiar resultado". Abaixo, barra de adição com campo "Título da nova sessão" e botão "Adicionar" com ícone de mais. Três cartões: "Vaga 1" expandido com tag "vaga_1" e conteúdo sintético de duas linhas; "Ação & Reação" colapsado com tag "acao_reacao"; "Pós-venda" expandido vazio com placeholder "Escreva o conteúdo desta sessão…". Handle de 6 pontos visível, sem setas, lixeira no fim do cabeçalho.
 
-2. "02-sessoes-escuro-desktop-1280x800" (1280×800, escuro): mesmo layout com cores escuras; sem "Instalar app"; ícone de sol; dois cartões ("Vaga 1" expandido com conteúdo e "Ação & Reação" colapsado).
+2. "02-vazio-claro-desktop-1280x800" (1280×800, claro): mesmo cabeçalho sem "Instalar app"; barra de adição normal; lista vazia com slot tracejado e a mensagem exata "Nenhuma sessão ainda. Adicione a primeira acima."; "Copiar resultado" desabilitado (discreto, texto Grafite) com a dica "Nada para copiar" à esquerda.
 
-3. "03-vazio-claro-desktop-1280x800" (1280×800, claro): mesmo cabeçalho sem "Instalar app"; barra de adição normal; lista vazia com slot tracejado e a mensagem exata "Nenhuma sessão ainda. Adicione a primeira acima."; "Copiar resultado" desabilitado (discreto, texto Grafite) com a dica "Nada para copiar" à esquerda.
-
-4. "04-erro-titulo-claro-desktop-1280x800" (1280×800, claro): dois cartões com conteúdo; campo da barra de adição com borda Ferrugem e título sintético inválido "???"; abaixo do campo, ícone de alerta e a mensagem exata "Informe um título com pelo menos uma letra ou número." em Ferrugem.
+3. "03-titulos-erro-claro-desktop-1280x800" (1280×800, claro): dois cartões; o primeiro expandido com título "Vaga 1", tag "vaga_1" e conteúdo sintético; o segundo expandido com título em edição "???" e etiqueta exata "título inválido" em Ferrugem, com sublinha do campo em Ferrugem; barra de adição com campo "???" e borda Ferrugem, e abaixo ícone de alerta com a mensagem exata "Informe um título com pelo menos uma letra ou número." em Ferrugem; cabeçalho com "Copiar resultado" habilitado e sem "Instalar app".
 ```
 
-## Prompt 2 — segundo lote (4 telas)
+## Prompt 2 — segundo lote (3 telas)
 
 ```text
-Continue no mesmo projeto e nas diretrizes gerais já enviadas no Prompt 1, sem refazer as telas anteriores. Gere as 4 novas telas separadas abaixo, em modo Web, com títulos iguais aos nomes de arquivo, textos em pt-BR e dados sintéticos.
+Continue no mesmo projeto e nas diretrizes gerais já enviadas no Prompt 1, sem refazer as telas anteriores. Gere as 3 novas telas separadas abaixo, em modo Web, todas no tema claro, com títulos iguais aos nomes de arquivo, textos em pt-BR e dados sintéticos.
 
-1. "05-edicao-invalida-claro-desktop-1280x800" (1280×800, claro): dois cartões; no primeiro, o título está sendo editado para "???" e a etiqueta mostra o texto exato "título inválido" em Ferrugem, com sublinha do campo em Ferrugem; o segundo cartão está normal com conteúdo; cabeçalho desktop com "Copiar resultado" habilitado e sem "Instalar app".
+1. "04-sessoes-claro-mobile-320x640" (viewport 320×640, claro, sem moldura de aparelho): cabeçalho mobile de uma linha com marca de 24 px sem o nome "Promptador", botão primário compacto "Copiar resultado" e gatilho "⋯" de 44x44; barra de adição empilhada com campo "Título da nova sessão" e botão "Adicionar"; dois cartões: "Vaga 1" expandido com tag "vaga_1" e conteúdo sintético em duas linhas, e "Ação & Reação" colapsado com tag "acao_reacao"; cabeçalho de cartão em duas linhas (chevron, título e lixeira; abaixo, tag à esquerda e setas ↑/↓ à direita), sem handle, alvos de 44 px e sem rolagem horizontal.
 
-2. "06-arrastando-claro-desktop-1280x800" (1280×800, claro): três cartões; o terceiro está sendo arrastado pelo handle, com borda Tinta-verde, sombra elevada e cursor de arraste; entre o primeiro e o segundo cartões aparece o marcador de destino de 3 px em Tinta-verde; os demais cartões ficam normais.
+2. "05-menu-opcoes-claro-mobile-320x640" (viewport 320×640, claro, sem moldura de aparelho): tela mobile com um cartão ao fundo e o painel "Mais opções" aberto logo abaixo do cabeçalho, alinhado à direita, com largura de 264 px, fundo Folha, borda Régua, raio 10 px e sombra discreta, sem escurecer o fundo; no topo do painel, tarja com marca de 20 px e "Promptador"; separador; linha com ícone de lua e "Alternar para tema escuro"; linha com ícone de download e "Instalar app"; separador; link de texto sublinhado "GitHub" sem ícone; linhas de 44 px e raio 8 px; gatilho "⋯" aberto com ícone Tinta-verde; "Copiar resultado" habilitado.
 
-3. "07-copia-sucesso-escuro-desktop-1280x800" (1280×800, escuro): cartões com conteúdo; aviso fixo na base central com fundo Folha, borda Grafite, ícone de check em Tinta-verde e o texto exato "Copiado!"; cabeçalho escuro com ícone de sol, "Instalar app" visível e "Copiar resultado" habilitado.
-
-4. "08-copia-erro-claro-desktop-1280x800" (1280×800, claro): cartões com conteúdo; aviso fixo na base central com ícone de alerta em Ferrugem e o texto exato "Não foi possível copiar. Tente novamente."; cabeçalho claro com "Copiar resultado" habilitado e sem "Instalar app".
-```
-
-## Prompt 3 — terceiro lote (4 telas)
-
-```text
-Continue no mesmo projeto e nas diretrizes gerais do Prompt 1, sem refazer as telas anteriores. Gere as 4 novas telas separadas abaixo, em modo Web, com títulos iguais aos nomes de arquivo, textos em pt-BR e dados sintéticos.
-
-1. "09-armazenamento-indisponivel-claro-desktop-1280x800" (1280×800, claro): cartões com conteúdo; aviso fixo na base central com ícone de alerta em Ferrugem e o texto exato "Não foi possível acessar o armazenamento local. As alterações não serão salvas."; cabeçalho claro sem "Instalar app".
-
-2. "10-dados-corrompidos-escuro-desktop-1280x800" (1280×800, escuro): lista vazia com slot tracejado e a mensagem exata "Nenhuma sessão ainda. Adicione a primeira acima."; "Copiar resultado" desabilitado com a dica "Nada para copiar" visível; aviso fixo na base central com ícone de alerta em Ferrugem e o texto exato "Não foi possível restaurar os dados salvos. Começando um novo prompt."; cabeçalho escuro com ícone de sol e sem "Instalar app".
-
-3. "11-sessoes-claro-mobile-320x640" (viewport 320×640, claro, sem moldura de aparelho): cabeçalho mobile de uma linha com marca de 24 px sem o nome "Promptador", botão primário compacto "Copiar resultado" e gatilho "⋯" de 44x44; barra de adição empilhada com campo "Título da nova sessão" e botão "Adicionar"; dois cartões: "Vaga 1" expandido com tag "vaga_1" e conteúdo sintético em duas linhas, e "Ação & Reação" colapsado com tag "acao_reacao"; cabeçalho de cartão em duas linhas (chevron, título e lixeira; abaixo, tag à esquerda e setas ↑/↓ à direita), sem handle, alvos de 44 px e sem rolagem horizontal.
-
-4. "12-sessoes-escuro-mobile-320x640" (viewport 320×640, escuro, sem moldura de aparelho): mesmo layout mobile do item anterior com as cores escuras; um cartão expandido e um colapsado; cabeçalho com marca, "Copiar resultado" habilitado e gatilho "⋯"; sem handle, com setas ↑/↓ e sem rolagem horizontal.
-```
-
-## Prompt 4 — quarto lote (4 telas)
-
-```text
-Continue no mesmo projeto e nas diretrizes gerais do Prompt 1, sem refazer as telas anteriores. Gere as 4 novas telas separadas abaixo, em modo Web, com títulos iguais aos nomes de arquivo, textos em pt-BR e dados sintéticos.
-
-1. "13-vazio-claro-mobile-320x640" (viewport 320×640, claro, sem moldura de aparelho): cabeçalho mobile com marca, "Copiar resultado" desabilitado e gatilho "⋯"; abaixo do cabeçalho, alinhada à direita, uma linha discreta em Grafite com a dica exata "Nada para copiar"; barra de adição empilhada; slot tracejado com a mensagem exata "Nenhuma sessão ainda. Adicione a primeira acima."; sem cartões e sem rolagem horizontal.
-
-2. "14-menu-opcoes-claro-mobile-320x640" (viewport 320×640, claro, sem moldura de aparelho): mesma tela mobile com um cartão ao fundo e o painel "Mais opções" aberto logo abaixo do cabeçalho, alinhado à direita, com largura de 264 px, fundo Folha, borda Régua, raio 10 px e sombra discreta, sem escurecer o fundo; no topo do painel, tarja com marca de 20 px e "Promptador"; separador; linha com ícone de lua e "Alternar para tema escuro"; linha com ícone de download e "Instalar app"; separador; link de texto sublinhado "GitHub" sem ícone; linhas de 44 px e raio 8 px; gatilho "⋯" aberto com ícone Tinta-verde; "Copiar resultado" habilitado.
-
-3. "15-titulo-invalido-escuro-mobile-320x640" (viewport 320×640, escuro, sem moldura de aparelho): um cartão expandido com título em edição "???" e etiqueta com o texto exato "título inválido" em Ferrugem, sublinha do campo em Ferrugem; outro cartão colapsado; cabeçalho mobile escuro com marca, "Copiar resultado" e gatilho "⋯"; setas ↑/↓ visíveis, sem handle e sem rolagem horizontal.
-
-4. "16-erro-titulo-claro-mobile-320x640" (viewport 320×640, claro, sem moldura de aparelho): um cartão com conteúdo; campo da barra de adição com borda Ferrugem e texto "???"; abaixo do campo, ícone de alerta e a mensagem exata "Informe um título com pelo menos uma letra ou número." em Ferrugem; botão "Adicionar" empilhado em largura total; cabeçalho mobile compacto; sem rolagem horizontal.
-```
-
-## Prompt 5 — quinto lote (4 telas)
-
-```text
-Continue no mesmo projeto e nas diretrizes gerais do Prompt 1, sem refazer as telas anteriores. Gere as 4 novas telas separadas abaixo, em modo Web, com títulos iguais aos nomes de arquivo, textos em pt-BR e dados sintéticos.
-
-1. "17-removendo-claro-mobile-320x640" (viewport 320×640, claro, sem moldura de aparelho): tela mobile com dois cartões; no primeiro, o botão de lixeira está pressionado, com o ícone em Ferrugem e um anel de progresso fino de 2 px em Ferrugem preenchendo cerca de 70% ao redor do ícone; sem diálogo ou modal; cabeçalho compacto com "Copiar resultado" habilitado e gatilho "⋯"; setas ↑/↓ visíveis e sem handle.
-
-2. "18-falha-salvar-escuro-desktop-1280x800" (1280×800, escuro): cartões com conteúdo; aviso fixo na base central com fundo Folha, borda Grafite, ícone de alerta em Ferrugem e o texto exato "Não foi possível salvar as alterações. O prompt continua nesta sessão."; cabeçalho escuro com ícone de sol, "Copiar resultado" habilitado e sem "Instalar app".
-
-3. "19-cinquenta-sessoes-claro-desktop-1920x1080" (1920×1080, claro): cabeçalho desktop fixo de 64 px; coluna central de 768 px com lista longa representando 50 sessões, mostrando cerca de 10 cartões visíveis em ritmo consistente (mistura de expandidos e colapsados, títulos e tags de exemplo sintéticos), sem degradação visual e sem rodapé; handle visível e sem setas.
-
-4. "20-zoom200-claro-desktop-640x400" (viewport 640×400, claro, simulando desktop 1280×800 com zoom 200%): layout refluído sem rolagem horizontal; cabeçalho compacto de 56 px com marca de 24 px, "Promptador", "Copiar resultado" e gatilho "⋯"; barra de adição lado a lado (campo e "Adicionar"); um cartão expandido com cabeçalho em duas linhas (handle visível, chevron, título e lixeira; tag na segunda linha, sem setas).
+3. "06-vazio-claro-mobile-320x640" (viewport 320×640, claro, sem moldura de aparelho): cabeçalho mobile com marca, "Copiar resultado" desabilitado e gatilho "⋯"; abaixo do cabeçalho, alinhada à direita, uma linha discreta em Grafite com a dica exata "Nada para copiar"; barra de adição empilhada; slot tracejado com a mensagem exata "Nenhuma sessão ainda. Adicione a primeira acima."; sem cartões e sem rolagem horizontal.
 ```
 
 ## Prompts de ajuste
@@ -102,11 +56,11 @@ Ajuste de textos: em todas as telas afetadas, troque qualquer texto visível que
 ```
 
 ```text
-Ajuste de consistência visual: alinhe as telas afetadas às diretrizes gerais do Prompt 1. Remova sombras decorativas, gradientes, vidro, texturas, cartões aninhados e ícones de biblioteca; use superfícies planas Folha sobre Papel, bordas de 1 px (Régua na estrutura, Grafite nos controles), raios de 10 px em cartões e painéis, 8 px em campos e botões, 4 px em etiquetas; tag em fonte monoespaçada Tinta-verde com fundo Papel; fonte do sistema sem webfonts; ícones em SVG inline de traço fino. Mantenha exatamente a paleta clara ou escura do Prompt 1.
+Ajuste de consistência visual: alinhe as telas afetadas às diretrizes gerais do Prompt 1. Remova sombras decorativas, gradientes, vidro, texturas, cartões aninhados e ícones de biblioteca; use superfícies planas Folha sobre Papel, bordas de 1 px (Régua na estrutura, Grafite nos controles), raios de 10 px em cartões e painéis, 8 px em campos e botões, 4 px em etiquetas; tag em fonte monoespaçada Tinta-verde com fundo Papel; fonte do sistema sem webfonts; ícones em SVG inline de traço fino. Mantenha exatamente a paleta clara do Prompt 1.
 ```
 
 ```text
-Ajuste de tema escuro: aplique a paleta escura exata (Papel #131512, Folha #1B1E1A, Tinta #EEEBE0, Grafite #A7AC9F, Régua #343830, Tinta-verde #6FD0B6, Ferrugem #FF9180) nas telas afetadas, mantendo a mesma hierarquia, contraste e disposição do tema claro. Recoloque a tag em Tinta-verde sobre Papel, o botão primário com fundo Tinta e texto Papel e os avisos em Folha com borda Grafite.
+Ajuste de tema escuro (ao final, opcional): aplique a paleta escura exata (Papel #131512, Folha #1B1E1A, Tinta #EEEBE0, Grafite #A7AC9F, Régua #343830, Tinta-verde #6FD0B6, Ferrugem #FF9180) nas telas claras já geradas, mantendo a mesma hierarquia, contraste e disposição. Recoloque a tag em Tinta-verde sobre Papel, o botão primário com fundo Tinta e texto Papel, o aviso em Folha com borda Grafite e o ícone de tema como sol. Não crie telas novas nem altere textos.
 ```
 
 ```text
@@ -115,10 +69,6 @@ Ajuste do cabeçalho mobile: mantenha o cabeçalho fixo em uma única linha de 5
 
 ```text
 Ajuste do painel "Mais opções": painel ancorado abaixo do cabeçalho à direita, largura de 264 px, Folha, borda Régua, raio 10 px, sombra discreta e sem escurecer o fundo; tarja com marca de 20 px e "Promptador"; linhas de 44 px com raio 8 px e ícone de 20 px; itens "Alternar para tema escuro" (ou "Alternar para tema claro"), "Instalar app" e o link de texto sublinhado "GitHub" sem ícone, separados por réguas; preserve o botão "Copiar resultado" no cabeçalho e o foco visível.
-```
-
-```text
-Ajuste de estados de lista e remoção: em desktop com pointer fino, mostre o handle de 6 pontos e oculte as setas; em pointer grosso, oculte o handle e mostre setas ↑/↓ de 44x44. No cartão em arraste, use borda Tinta-verde, sombra elevada e marcador de destino de 3 px em Tinta-verde entre cartões. Na remoção pressionada, mostre o ícone da lixeira em Ferrugem com anel de progresso fino de 2 px ao redor, sem diálogo nativo.
 ```
 
 ```text

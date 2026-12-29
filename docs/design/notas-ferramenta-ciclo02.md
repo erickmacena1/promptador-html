@@ -1,6 +1,6 @@
 # Notas das ferramentas de design — promptador-html (ciclo 02)
 
-- **Versão:** 1.0 (rascunho)
+- **Versão:** 1.1 (rascunho)
 - **Data da consulta:** 2026-12-29
 - **Ferramentas indicadas no briefing:** Google Stitch (telas) e ChatGPT (marca, Etapa B)
 
@@ -33,20 +33,21 @@
 
 ### 1.3 Limites e incertezas
 
-- **Telas por geração:** relatos de imprensa de 2026-03 citam até 5 telas simultâneas por prompt; a documentação oficial acessível não fixa esse número em uma página de limites. Tratado como limite prático de 5 telas e adotado lote de 4 telas por prompt; **incerto** e sujeito a mudança.
-- **Tamanho máximo de prompt:** não foi encontrado limite numérico oficial; relatos de comunidade citam omissão de componentes acima de ~5.000 caracteres e recomendam prompts curtos. O Prompt 1 foi mantido em ~4.980 caracteres (inclui o bloco literal) e os demais em até ~2.100; **incerto**.
+- **Telas por geração:** relatos de imprensa de 2026-03 citam até 5 telas simultâneas por prompt; a documentação oficial acessível não fixa esse número em uma página de limites. Tratado como limite prático de 5 telas; adotado lote de 3 telas por prompt (2 lotes, 6 telas claras) para economizar gerações; **incerto** e sujeito a mudança.
+- **Tamanho máximo de prompt:** não foi encontrado limite numérico oficial; relatos de comunidade citam omissão de componentes acima de ~5.000 caracteres e recomendam prompts curtos. O Prompt 1 foi mantido em ~4.950 caracteres (inclui o bloco literal), o Prompt 2 em ~1.930 e os ajustes em até ~860; **incerto**.
 - **Idioma:** a documentação oficial exemplifica prompts em inglês e oferece troca de idioma por prompt; relatos de uso no Brasil apontam que rótulos podem sair em inglês mesmo com pedido em português. Os prompts foram escritos em pt-BR com todas as strings visíveis entre aspas e uma regra explícita de idioma; conferir tela a tela e usar o prompt de ajuste de textos; **incerto**.
 - **Dimensões exatas de exportação:** o download exporta imagem e HTML, mas não há confirmação oficial de que a imagem exportada respeite exatamente 320×640 ou 1920×1080 sem moldura; os prompts pedem modo Web e viewport explícito. Se a imagem sair com moldura ou largura diferente, recortar/redimensionar para o tamanho pedido na pasta `docs/design/telas/`; **incerto**.
 - **Fidelidade de tokens:** o Stitch pode usar fontes e cores aproximadas ou gerar classes Tailwind; as telas são referência visual, não código de produção. Conferir a paleta e as fontes do sistema após cada lote; **mitigação** nos prompts de ajuste.
-- **Consistência entre lotes:** o canvas e o agente de design mantêm contexto, mas a consistência não é garantida entre gerações; os prompts 2 a 5 remetem às diretrizes do Prompt 1 e o ajuste de consistência reaproveita componentes; **incerto**.
-- **Modelos e limites de uso:** a documentação oficial de Design Modes (2026-05-22) e relatos posteriores divergem nos nomes dos modos/modelos (Fast/Balanced/Speed/Flash em versões mais recentes), e os limites de créditos/gerações não são públicos de forma estável; o plano prevê 5 lotes + eventuais ajustes; **incerto**.
+- **Consistência entre lotes:** o canvas e o agente de design mantêm contexto, mas a consistência não é garantida entre gerações; o Prompt 2 remete às diretrizes do Prompt 1 e o ajuste de consistência reaproveita componentes; **incerto**.
+- **Modelos e limites de uso:** a documentação oficial de Design Modes (2026-05-22) e relatos posteriores divergem nos nomes dos modos/modelos (Fast/Balanced/Speed/Flash em versões mais recentes), e os limites de créditos/gerações não são públicos de forma estável; o plano prevê 2 lotes + eventuais ajustes; **incerto**.
 - **DESIGN.md:** pode ser importado/exportado, mas não é necessário para a entrega desta etapa e não atualiza telas existentes retroativamente; não foi usado como arquivo do projeto, pois as diretrizes vão no Prompt 1.
 
 ### 1.4 Adaptação adotada
 
-- Projeto único no Stitch em modo **Web**, sem moldura de aparelho ou navegador; telas geradas em lotes de 4 (dentro do limite relatado de 5) para manter prompts curtos e legíveis pelo modelo.
-- Prompt 1 contém o bloco de diretrizes gerais copiado literalmente de `estilo-base-ciclo02.md` e as primeiras 4 telas; os Prompts 2 a 5 trazem apenas as telas seguintes e mandam continuar as diretrizes gerais já enviadas; a seção "Prompts de ajuste" cobre correções na mesma sessão.
-- São 20 telas em 5 prompts, cobrindo estados, temas, tamanhos, menu, arraste, remoção, avisos e lista longa; a saída esperada é PNG em `docs/design/telas/`.
+- Projeto único no Stitch em modo **Web**, sem moldura de aparelho ou navegador; telas geradas em 2 lotes de 3 (dentro do limite relatado de 5) para manter prompts curtos e legíveis pelo modelo.
+- Prompt 1 contém o bloco de diretrizes gerais copiado literalmente de `estilo-base-ciclo02.md` e as 3 primeiras telas (desktop); o Prompt 2 traz as 3 telas mobile seguintes e manda continuar as diretrizes gerais já enviadas; a seção "Prompts de ajuste" cobre correções na mesma sessão e, ao final, a troca opcional de parâmetros para o tema escuro.
+- São 6 telas de referência, todas no tema claro, cobrindo sessões e vazio no desktop e no mobile, erros de título e o menu "Mais opções"; os demais estados (tema escuro, avisos, arraste, remoção, 50 itens, zoom 200% etc.) são derivados das telas geradas e descritos em `descricao-telas-ciclo02.md`, sem gerações extras; a saída esperada é PNG em `docs/design/telas/`.
+- O tema escuro não consome telas próprias: deriva-se pela troca dos tokens de cor de `estilo-base-ciclo02.md`, aplicada ao final pelo prompt de ajuste de tema escuro, se desejado.
 - Nenhuma limitação do Stitch gerou item fora de escopo ou adiado nesta etapa; a exportação de código do Stitch não será usada como implementação do app.
 
 ## 2. ChatGPT (marca, Etapa B)
