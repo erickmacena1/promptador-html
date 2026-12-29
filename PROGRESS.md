@@ -2,8 +2,9 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo encerrado — fechamento 01 em 2026-12-29 (ciclo de evolução "Novas funcionalidades"; MVP encerrado em 2026-12-06)
-- **Próximo passo:** iniciar novo ciclo de evolução com o prompt de evolução do toolkit, em sessão nova e contexto limpo, usando as correções pendentes e as restrições de `docs/01`–`docs/05`; replanejar C-E2 e C-E3.
+- **Estado:** ciclo 02 (evolução) em planejamento — Fase 0
+- **Próximo passo:** aprovação da Fase 0 (triagem do porte); depois seguir para a Fase 1.
+- **Linha de base (ciclo 02):** `npm run ci` verde em 2026-12-29.
 - **Atualizado em:** 2026-12-29
 
 ## Correções pendentes
