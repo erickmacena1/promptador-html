@@ -2,9 +2,9 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo 02 (evolução) em planejamento — Fase 0
+- **Estado:** ciclo 02 (evolução) em planejamento — Fase 1 (entrevista)
 - **Escopo do ciclo 02:** corrigir RF-17, RF-18 e RF-19 (C-E2/C-E3) e refazer todas as telas do zero com o designer, incluindo marca/ícone novos.
-- **Próximo passo:** aprovação da Fase 0 (triagem do porte); depois seguir para a Fase 1.
+- **Próximo passo:** concluir a entrevista da Fase 1 e revisar o delta da especificação.
 - **Linha de base (ciclo 02):** `npm run ci` verde em 2026-12-29.
 - **Atualizado em:** 2026-12-29
 
@@ -37,3 +37,4 @@
 | --- | --- | --- | --- |
 | Inicial — MVP | E0–E4; M1 e M2 | humano | 2026-12-06 |
 | Evolução — Novas funcionalidades | C-E1 — responsividade mobile e setas (RF-05, RF-16) | humano | 2026-12-29 |
+| Evolução — Ciclo 02 | Fase 0 — triagem e escopo (porte Média; redesign completo) | humano | 2026-12-29 |
