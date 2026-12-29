@@ -2,9 +2,9 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo 02 (evolução) em planejamento — Fase 5 (qualidade e testes em revisão)
+- **Estado:** ciclo 02 (evolução) em planejamento — Fase 6 (plano de etapas e roteiro de marco)
 - **Escopo do ciclo 02:** corrigir RF-17, RF-18 e RF-19 (C-E2/C-E3), redesign visual completo (RF-20) com nova marca e botão "Instalar app"; alterações de RF-04 (pressão contínua) e RF-08 (hífen vira `_`).
-- **Próximo passo:** aprovação da Fase 5 (incluindo mudanças justificadas em testes existentes); depois seguir para a Fase 6 (plano e roteiro de marco).
+- **Próximo passo:** confirmar os marcos e aprovar o plano de etapas e o roteiro do marco.
 - **Linha de base (ciclo 02):** `npm run ci` verde em 2026-12-29.
 - **Atualizado em:** 2026-12-29
 
@@ -42,3 +42,4 @@
 | Evolução — Ciclo 02 | Fase 2 — análise de impacto e ADR-007 | humano | 2026-12-29 |
 | Evolução — Ciclo 02 | Fase 3 — design (interfaces v2.0 e estilo base v2.0) | humano | 2026-12-29 |
 | Evolução — Ciclo 02 | Fase 4 — arquitetura v1.4 e tecnologias v1.3 | humano | 2026-12-29 |
+| Evolução — Ciclo 02 | Fase 5 — qualidade v1.4 e exceções de segurança | humano | 2026-12-29 |
