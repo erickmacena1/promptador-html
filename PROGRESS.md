@@ -3,7 +3,7 @@
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
 - **Estado:** ciclo encerrado — fechamento 01 em 2026-12-29 (ciclo de evolução "Novas funcionalidades"; MVP encerrado em 2026-12-06)
-- **Próximo passo:** iniciar novo ciclo de evolução com o prompt de evolução do toolkit, em sessão nova e contexto limpo, usando o bloco de entrada do fechamento 01; replanejar C-E2 e C-E3.
+- **Próximo passo:** iniciar novo ciclo de evolução com o prompt de evolução do toolkit, em sessão nova e contexto limpo, usando as correções pendentes e as restrições de `docs/01`–`docs/05`; replanejar C-E2 e C-E3.
 - **Atualizado em:** 2026-12-29
 
 ## Correções pendentes
