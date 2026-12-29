@@ -147,3 +147,21 @@
 | I-21 | f | `README.md` (licença); `PROGRESS.md` (pendência) | Ausência de arquivo `LICENSE` | Licença do repositório continua indefinida. | A) manter pendência registrada; B) definir a licença agora (decisão do usuário); C) outro. | A |
 
 **Contagem:** 21 divergências — 7 Tipo 1 e 14 Tipo 2; por categoria: a) 3, b) 1, c) 8, d) 5, e) 2, f) 2.
+
+## Fase 3 — Decisões
+
+- **Tipo 1 (I-05, I-08, I-09, I-10, I-11, I-12, I-13):** sem veto; resoluções propostas aceitas.
+- **Tipo 2 sem comentário:** decisões iguais às recomendações.
+- **I-01, I-02, I-03:** opção A (spec vale; RF-17, RF-18 e RF-19 ficam como correções pendentes), com replanejamento do desenvolvimento pelo toolkit no próximo ciclo.
+- **I-04:** B — documentar `STORAGE_WARNING` e `SAVE_WARNING` em `docs/02`.
+- **I-06:** A — clarificar o contrato: teclado no desktop fica para o futuro; setas mobile existem.
+- **I-07:** A — ADR-006 Vigente, incluir PWA em `docs/04` e manter RF-19 pendente.
+- **I-14:** A — atualizar `docs/prompts/revisao.md` e `docs/05` §8.1 para o estado final e `docs/testes/regressao.md`.
+- **I-15:** A — compactar `AGENTS.md` com ponteiros, apresentando diff para aprovação explícita.
+- **I-16:** A — reiniciar `PROGRESS.md` e reescrever `docs/historico.md` por ciclo, sem hashes.
+- **I-17:** A — criar `docs/design/telas/` com capturas reais (dados sintéticos), `estilo-base.md`, sem `icones/` até C-E2.
+- **I-18:** A — aceitar como limitação histórica, sem reescrever o histórico; manter `main` local para a integração final.
+- **I-19:** A — registrar pendência e orientar a configuração de `CODEOWNERS`/proteção fora do fechamento.
+- **I-20:** C — descartar a revisão independente após M2/ciclo; o desenvolvimento será replanejado no próximo ciclo.
+- **I-21:** A — manter a licença como pendência registrada.
+- **Ideias:** `docs/ideias.md` conferido (itens vivos em Futuro, "Descartadas" vazia, sem duplicatas); nenhuma pendência de ideias. O replanejamento do próximo ciclo usará o prompt de evolução do toolkit.
