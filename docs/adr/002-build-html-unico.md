@@ -1,6 +1,6 @@
 # ADR-002 — Fontes separadas e build para HTML único
 
-- **Status:** aceito
+- **Status:** Vigente
 - **Data:** 2026-12-06
 - **Decisores:** humano + agente
 

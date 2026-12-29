@@ -1,9 +1,9 @@
 # 04 — Tecnologias: promptador-html
 
-- **Versão:** 1.1 (aprovada na Fase 4, com adendo de publicação)
-- **Data:** 2026-12-06
+- **Versão:** 1.2
+- **Data:** 2026-12-29
 - **Status:** aprovada
-- **Referências:** `docs/01-especificacao.md`, `docs/02-interfaces.md`, `docs/03-arquitetura.md`
+- **Referências:** `docs/01-especificacao.md` v1.4, `docs/02-interfaces.md` v1.2, `docs/03-arquitetura.md` v1.3
 
 ## 1. Stack recomendada
 
@@ -13,16 +13,16 @@
 | UI | DOM nativo + variáveis CSS; sem framework |
 | Persistência | `localStorage` com JSON versionado |
 | Build e distribuição | Node.js 22 + `scripts/build.mjs` sem dependências → `dist/index.html` e `dist/promptador.html` |
-| Testes | `node:test` + `node:assert` (testes unitários do domínio) |
+| Testes | `node:test` + `node:assert` (domínio, persistência, build e segurança) |
 | Lint e formatação | ESLint (flat config) + Prettier |
 | Gerenciador de pacotes | npm |
 | CI/CD | GitHub Actions: gates em PRs/push e deploy do `dist/` no GitHub Pages a partir de `main` |
 | Ícones e fontes | SVG inline e fontes do sistema |
 | Dependências em runtime | **nenhuma** |
 
-Ambiente verificado: Node `v22.23.5`, npm `10.9.9`, git `2.53.0`.
+Versões exatas de Node e das dependências de desenvolvimento ficam em `package.json` e `package-lock.json`.
 
-## 2. Estrutura de arquivos proposta
+## 2. Estrutura de arquivos
 
 ```text
 .
@@ -35,23 +35,39 @@ Ambiente verificado: Node `v22.23.5`, npm `10.9.9`, git `2.53.0`.
 ├── tests/
 │   ├── domain.test.js
 │   ├── persistence.test.js
-│   └── build.test.js
+│   ├── build.test.js
+│   ├── security.test.js
+│   └── helpers/fake-storage.js
 ├── scripts/
 │   ├── build.mjs           # inlina CSS/JS em dist/index.html e dist/promptador.html
 │   └── install-hooks.mjs   # configura core.hooksPath para .githooks
 ├── .githooks/
-│   └── pre-commit          # lint + format check + testes
+│   └── pre-commit          # executa npm run ci
 ├── dist/                   # artefato gerado (não é fonte de verdade)
 ├── .github/
-│   ├── workflows/          # CI e deploy do Pages
+│   ├── workflows/ci.yml    # CI e deploy do Pages
 │   └── dependabot.yml
+├── docs/
+│   ├── 01-especificacao.md
+│   ├── 02-interfaces.md
+│   ├── 03-arquitetura.md
+│   ├── 04-tecnologias.md
+│   ├── 05-qualidade-e-testes.md
+│   ├── 06-plano-de-etapas.md
+│   ├── adr/                # ADRs 001–006 e README.md
+│   ├── design/             # estilo-base.md e telas/
+│   ├── prompts/            # README.md e revisao.md
+│   ├── testes/regressao.md
+│   ├── historico.md
+│   └── ideias.md
 ├── package.json
 ├── eslint.config.js
 ├── .prettierrc.json
 ├── .prettierignore
 ├── .gitignore
 ├── AGENTS.md
-└── PROGRESS.md
+├── PROGRESS.md
+└── README.md
 ```
 
 - `index.html` usa `<script defer src="src/domain.js">`, `src/persistence.js` e `src/app.js` (scripts clássicos). Assim, a página de desenvolvimento abre via `file://` sem servidor.
@@ -78,7 +94,7 @@ Legenda: custo = esforço de implementação/manutenção; curva = aprendizado; 
 
 | Opção | Custo | Curva | Lock-in | Agentes | Avaliação |
 | --- | --- | --- | --- | --- | --- |
-| **Fontes separadas + build zero-dep (escolhida)** | Baixo | Baixa | Nenhum | Alta | Testável e com HTML único para distribuir; build de ~30 linhas |
+| **Fontes separadas + build zero-dep (escolhida)** | Baixo | Baixa | Nenhum | Alta | Testável e com HTML único para distribuir; build curto sem dependências |
 | Pasta sem build | Muito baixo | Baixa | Nenhum | Alta | Mais simples, mas distribui vários arquivos |
 | HTML único inline desde o início | Baixo | Baixa | Nenhum | Média | Difícil testar funções isoladas |
 | Vite/esbuild | Médio | Média | Baixo | Alta | Robusto, mas configuração e dependências acima do necessário |
@@ -121,20 +137,31 @@ Legenda: custo = esforço de implementação/manutenção; curva = aprendizado; 
 | --- | --- | --- |
 | `localStorage` | Persistência do estado | Limite ~5 MB; pode ser limpo pelo usuário |
 | Clipboard API + fallback | Copiar a saída | `file://` e permissões variam; fallback com `textarea`/`execCommand` |
-| HTML5 Drag and Drop | Reordenar cartões | Mouse; toque fora do escopo |
+| HTML5 Drag and Drop | Reordenar cartões no desktop | Mouse; toque fora do escopo |
 | `matchMedia('(prefers-color-scheme: dark)')` | Tema inicial | Preferência persistida prevalece |
 | `crypto.randomUUID()` | IDs de sessão | Fallback para timestamp + aleatório |
+| Service Worker + Cache API | PWA offline | Previsto para RF-19; ainda não implementado |
 
 ### 3.7 Publicação
 
 | Opção | Custo | Curva | Lock-in | Agentes | Avaliação |
 | --- | --- | --- | --- | --- | --- |
-| **GitHub Pages via Actions (escolhida)** | Baixo | Baixa | Baixo | Alta | Publica o `dist/` após os gates; HTTPS melhora o clipboard; exige Pages ativado |
+| **GitHub Pages via Actions (escolhida)** | Baixo | Baixa | Baixo | Alta | Publica o `dist/` após os gates; HTTPS melhora o clipboard; Pages configurado via GitHub Actions |
 | Pages servindo a raiz do repositório | Muito baixo | Baixa | Baixo | Alta | Sem workflow, mas publica fontes e não o artefato único |
 | Netlify/Vercel | Baixo | Baixa | Médio | Alta | Ótimos, porém mais um serviço externo sem necessidade |
 | Somente local/futuro | Nenhum | Baixa | Nenhum | Alta | Adia a publicação; não atende ao desejo atual |
 
 **Decisão:** GitHub Pages via GitHub Actions. Ver `adr/005-github-pages.md`.
+
+### 3.8 Instalação PWA
+
+| Opção | Custo | Curva | Lock-in | Agentes | Avaliação |
+| --- | --- | --- | --- | --- | --- |
+| **PWA nativa (escolhida)** | Baixo | Baixa | Nenhum | Alta | Manifest + service worker cache-first + Cache API; zero dependências |
+| Workbox/biblioteca de PWA | Médio | Média | Baixo | Média | Abstrai o service worker, mas adiciona dependência sem necessidade |
+| Sem instalação | Nenhum | Baixa | Nenhum | Alta | Mantém só local/Pages; não atende a RF-19 |
+
+**Decisão:** PWA nativa com manifest e service worker cache-first, sem dependências. Ver `adr/006-instalacao-pwa.md`; implementação pendente (RF-19).
 
 ## 4. Adequação a agentes de IA
 
@@ -147,7 +174,7 @@ Legenda: custo = esforço de implementação/manutenção; curva = aprendizado; 
 
 - Node.js **22 LTS** ou superior e npm **10** ou superior (desenvolvimento, testes e build).
 - Git e repositório no GitHub para CI/Pages; Pages exige repositório público ou plano que o habilite.
-- Navegador moderno de desktop (Chrome, Edge ou Firefox recentes).
+- Navegador moderno de desktop ou mobile (Chrome, Edge ou Firefox recentes; Safari best-effort).
 - O app final (`dist/index.html` ou `dist/promptador.html`) **não** exige Node, npm ou internet: basta o navegador.
 
 ## 6. Impacto nos quality gates
@@ -160,21 +187,16 @@ Legenda: custo = esforço de implementação/manutenção; curva = aprendizado; 
 - `npm audit --audit-level=high` — dependências vulneráveis.
 - Gitleaks — varredura de segredos no CI.
 - Deploy do GitHub Pages somente após os gates, em `main`.
-- Testes de UI: roteiro manual nos marcos; sem Playwright/E2E no MVP.
+- Testes de UI: roteiro manual consolidado em `docs/testes/regressao.md`; sem Playwright/E2E.
 
 Detalhes em `docs/05-qualidade-e-testes.md`.
 
 ## 7. ADRs
 
+- [Índice de ADRs](adr/README.md)
 - [ADR-001 — Aplicação em HTML, CSS e JavaScript puro](adr/001-vanilla-html-css-js.md)
 - [ADR-002 — Fontes separadas e build para HTML único](adr/002-build-html-unico.md)
 - [ADR-003 — Persistência em localStorage com JSON versionado](adr/003-persistencia-localstorage.md)
 - [ADR-004 — Ferramentas de desenvolvimento](adr/004-ferramentas-dev.md)
 - [ADR-005 — Publicação no GitHub Pages](adr/005-github-pages.md)
-
-## 8. Pendências
-
-- Ativar o GitHub Pages no repositório e validar o primeiro deploy (Fase 7).
-- Definir ferramenta/versão da varredura de segredos e implementação do pre-commit (Fase 5/7).
-- Detalhar a CSP no HTML único (Fase 5/7).
-- Reavaliar TypeScript se a complexidade crescer (futuro).
+- [ADR-006 — Instalação PWA](adr/006-instalacao-pwa.md)

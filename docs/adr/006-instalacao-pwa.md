@@ -1,6 +1,6 @@
 # ADR-006 — Instalação PWA
 
-- **Status:** proposto
+- **Status:** Vigente
 - **Data:** 2026-12-07
 - **Decisores:** humano + agente
 
