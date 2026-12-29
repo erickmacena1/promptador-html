@@ -2,9 +2,9 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo 02 (evolução) em planejamento — Fase 4 (arquitetura, tecnologias e ferramentas)
+- **Estado:** ciclo 02 (evolução) em planejamento — Fase 4 (arquitetura e tecnologias em revisão)
 - **Escopo do ciclo 02:** corrigir RF-17, RF-18 e RF-19 (C-E2/C-E3), redesign visual completo (RF-20) com nova marca e botão "Instalar app"; alterações de RF-04 (pressão contínua) e RF-08 (hífen vira `_`).
-- **Próximo passo:** atualizar arquitetura/tecnologias e confirmar as ferramentas de verificação da Fase 4.
+- **Próximo passo:** aprovação da Fase 4; depois seguir para a Fase 5 (qualidade, testes e segurança).
 - **Linha de base (ciclo 02):** `npm run ci` verde em 2026-12-29.
 - **Atualizado em:** 2026-12-29
 
