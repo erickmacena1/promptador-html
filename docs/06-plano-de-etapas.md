@@ -2,7 +2,7 @@
 
 - **Versão:** 1.5
 - **Data:** 2026-12-29
-- **Status:** em revisão
+- **Status:** aprovada
 - **Referências:** `docs/01-especificacao.md` v1.6, `docs/02-interfaces.md` v2.0, `docs/03-arquitetura.md` v1.4, `docs/04-tecnologias.md` v1.3, `docs/05-qualidade-e-testes.md` v1.4
 
 ## 1. Visão geral
