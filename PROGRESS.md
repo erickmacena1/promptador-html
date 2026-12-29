@@ -2,8 +2,8 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo 02 (evolução) em planejamento — Fase 8 (geração dos prompts de execução) em revisão
-- **Próximo passo:** aprovar os prompts e executar C-E2 (`etapa-06`) em sessão nova com `executar-etapa 06`; depois C-E3 (`etapa-07`, marco M3) em outra sessão.
+- **Estado:** ciclo 02 (evolução) — planejamento concluído (Fase 8 aprovada); pronto para execução (Fase 9)
+- **Próximo passo:** publicar os commits de `ciclo-02` no remoto (fluxo de PR ativo) e executar C-E2 (`etapa-06`) em sessão nova com `executar-etapa 06`; depois C-E3 (`etapa-07`, marco M3) em outra sessão. Ao fim do marco aprovado, invocar a skill `fechamento` em sessão nova.
 - **Escopo do ciclo 02:** RF-04 (remoção por pressão contínua), RF-08 (hífen → `_`), RF-17 (marca), RF-18 (link GitHub sem rodapé), RF-19/CS-07 (PWA instalável, cache offline e botão "Instalar app") e RF-20 (redesign visual completo); etapas C-E2 e C-E3 (M3) em `docs/06-plano-de-etapas.md` §5.
 - **Atualizado em:** 2026-12-29
 
@@ -35,3 +35,4 @@
 | Evolução — Ciclo 02 | Fase 5 — qualidade v1.4 e exceções de segurança | humano | 2026-12-29 |
 | Evolução — Ciclo 02 | Fase 6 — plano de etapas v1.5 e roteiro M3 | humano | 2026-12-29 |
 | Evolução — Ciclo 02 | Fase 7 — preparação (AGENTS/PROGRESS/CODEOWNERS, ruleset e check Qualidade) | humano | 2026-12-29 |
+| Evolução — Ciclo 02 | Fase 8 — prompts das etapas 06 (C-E2) e 07 (C-E3/M3) e revisão | humano | 2026-12-29 |
