@@ -9,6 +9,13 @@
     />
     <!-- build:csp -->
     <title>Promptador</title>
+    <!-- build:pwa -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/marca-favicon-cor-32.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/marca-favicon-cor-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/marca-favicon-cor-16.png" />
+    <link rel="apple-touch-icon" href="assets/icons/marca-icone-cor-192.png" />
+    <!-- /build:pwa -->
     <!-- build:styles -->
     <link rel="stylesheet" href="styles.css" />
     <!-- /build:styles -->
@@ -43,6 +50,24 @@
             rel="noopener noreferrer"
             >GitHub</a
           >
+          <button
+            class="button button-ghost install-button"
+            id="install-button"
+            type="button"
+            hidden
+          >
+            <svg class="icon install-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M12 4v11M7 10l5 5 5-5M5 20h14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Instalar app</span>
+          </button>
           <button
             class="icon-button theme-button"
             id="theme-button"
@@ -173,6 +198,27 @@
             </svg>
           </span>
           <span data-role="theme-menu-label">Alternar para tema escuro</span>
+        </button>
+        <button
+          class="menu-item menu-install-button"
+          id="menu-install-button"
+          type="button"
+          role="menuitem"
+          hidden
+        >
+          <span class="menu-item-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" focusable="false">
+              <path
+                d="M12 4v11M7 10l5 5 5-5M5 20h14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Instalar app</span>
         </button>
         <div class="menu-divider" role="separator"></div>
         <div class="menu-github-slot" id="menu-github-slot"></div>

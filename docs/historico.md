@@ -22,6 +22,9 @@
 
 - C-E2 (etapa 06) executada e integrada em `ciclo-02` em 2026-12-29: redesign visual "folha de prova" em todas as telas, estados, temas e tamanhos; marca "Sinal de prova" inline no cabeçalho e na tarja do menu; link "GitHub" estático no cabeçalho desktop e no menu mobile, sem rodapé; remoção por pressão contínua de 600 ms com confirmação nativa para teclado/tecnologia assistiva; hífen convertido em `_` no slug.
 - Testes de domínio, build e segurança atualizados para hífen, nova marcação, rótulos e exceção única da URL do GitHub; roteiro de regressão e README ajustados.
+- C-E3 (etapa 07, marco M3) implementada na branch `etapa-07` em 2026-12-29 e aguardando validação humana: manifest e ícones aprovados em `assets/icons/`; service worker nativo cache-first com versão determinística e limpeza de cache antigo no `activate`; build gera `dist/index.html` (PWA), `dist/promptador.html` autocontido, `dist/manifest.webmanifest`, `dist/sw.js` e `dist/icons/` com CSP ampliada; botão/linha "Instalar app" condicional no cabeçalho desktop e no menu mobile, com registro do service worker apenas em contexto seguro.
+- Testes `tests/pwa.test.js` criados e `tests/build.test.js`/`tests/security.test.js` atualizados; `docs/testes/regressao.md`, `docs/testes/marco-03.md` e README ajustados para PWA, offline, instalação e atualização.
+- Marco M3 aprovado pelo responsável em 2026-12-29 após validação registrada na issue #17; PR #16 integrado por squash em `ciclo-02` e tag `marco-03` criada; próximo passo é o fechamento do ciclo em sessão nova.
 
 ## Retrospectiva
 

@@ -4,6 +4,7 @@
 - **Etapa:** C-E3 (depende de C-E2 integrada).
 - **Referências:** `docs/01-especificacao.md` v1.6, `docs/02-interfaces.md` v2.0, `docs/03-arquitetura.md` v1.4, `docs/05-qualidade-e-testes.md` v1.4, `docs/testes/regressao.md`.
 - **Dados:** usar somente dados sintéticos (nunca conteúdo real ou sensível).
+- **Build a testar:** branch `etapa-07`, commit de código `d433a7f`; `npm run build` gera `dist/` com cache `promptador-html-92eba2d4fb24041a` (documentação no commit seguinte, sem mudança de build).
 
 ## Dados de teste
 
@@ -68,35 +69,35 @@
 
 ### Segurança
 
-- [ ] Nenhuma requisição de rede externa no DevTools; somente documento, recursos locais/inline, manifest, service worker, ícones e cache local da mesma origem.
-- [ ] CSP presente no `dist/`, sem violações no console e sem `unsafe-inline`/`unsafe-eval`.
-- [ ] Payloads `<script>alert(1)</script>` e `<img src=x onerror=alert(1)>` exibidos como texto, sem execução.
-- [ ] `localStorage` contém apenas `promptador-html:state:v1` com o JSON esperado; nenhum segredo.
+- [x] Nenhuma requisição de rede externa no DevTools; somente documento, recursos locais/inline, manifest, service worker, ícones e cache local da mesma origem.
+- [x] CSP presente no `dist/`, sem violações no console e sem `unsafe-inline`/`unsafe-eval`.
+- [x] Payloads `<script>alert(1)</script>` e `<img src=x onerror=alert(1)>` exibidos como texto, sem execução.
+- [x] `localStorage` contém apenas `promptador-html:state:v1` com o JSON esperado; nenhum segredo.
 - [ ] Corrupção do `localStorage` gera estado vazio + aviso e não quebra o app.
 - [ ] Link "GitHub" tem a URL exata aprovada, `target="_blank"`, `rel="noopener noreferrer"`; nenhuma outra URL externa no código-fonte ou artefato.
-- [ ] Service worker registrado apenas em contexto seguro; em `file://` não há erro não tratado; cache só de recursos locais.
-- [ ] `npm audit` e gitleaks verdes no CI; nenhuma dependência nova de runtime.
+- [x] Service worker registrado apenas em contexto seguro; em `file://` não há erro não tratado; cache só de recursos locais.
+- [x] `npm audit` e gitleaks verdes no CI; nenhuma dependência nova de runtime.
 
 ### Visual
 
-- [ ] Nova identidade "folha de prova" aplicada em todas as telas/estados (cabeçalho, barra de adição, cartões, estado vazio, erros, avisos, menu, temas claro/escuro).
-- [ ] Marca "Sinal de prova" inline no cabeçalho e favicon/ícones do PWA conforme `docs/design/icones/`.
-- [ ] Comparação com as 12 capturas de `docs/design/telas/` e estados derivados de `docs/02-interfaces.md` §8.
-- [ ] Layout estável em 320×640, 1280×800, 1920×1080, zoom 200% e `pointer: coarse`/`fine`, sem rolagem horizontal ou sobreposição.
-- [ ] Foco visível, contraste AA nos dois temas, alvos de toque adequados, `prefers-reduced-motion` respeitado.
-- [ ] Textos e mensagens exatos de `docs/02-interfaces.md` §4, incluindo "Alternar para tema escuro/claro", "Mais opções" e "Segure para remover".
-- [ ] Feedback de cópia, avisos de armazenamento/corrupção e estados de botão (copiar/instalar) visíveis e coerentes.
-- [ ] Nenhum rodapé; interface limpa com "GitHub" e "Instalar app" discretos.
+- [x] Nova identidade "folha de prova" aplicada em todas as telas/estados (cabeçalho, barra de adição, cartões, estado vazio, erros, avisos, menu, temas claro/escuro).
+- [x] Marca "Sinal de prova" inline no cabeçalho e favicon/ícones do PWA conforme `docs/design/icones/`.
+- [x] Comparação com as 12 capturas de `docs/design/telas/` e estados derivados de `docs/02-interfaces.md` §8.
+- [x] Layout estável em 320×640, 1280×800, 1920×1080, zoom 200% e `pointer: coarse`/`fine`, sem rolagem horizontal ou sobreposição.
+- [x] Foco visível, contraste AA nos dois temas, alvos de toque adequados, `prefers-reduced-motion` respeitado.
+- [x] Textos e mensagens exatos de `docs/02-interfaces.md` §4, incluindo "Alternar para tema escuro/claro", "Mais opções" e "Segure para remover".
+- [x] Feedback de cópia, avisos de armazenamento/corrupção e estados de botão (copiar/instalar) visíveis e coerentes.
+- [x] Nenhum rodapé; interface limpa com "GitHub" e "Instalar app" discretos.
 
 ### Regressão (evolução)
 
-- [ ] Fluxos críticos de `docs/testes/regressao.md` executados nas versões atualizadas (J-01 a J-06, blocos A–I), incluindo persistência, tema, resiliência, 50 sessões, acessibilidade e navegadores.
+- [ ] Fluxos críticos de `docs/testes/regressao.md` executados nas versões atualizadas (J-01 a J-06, blocos A–J), incluindo persistência, tema, resiliência, 50 sessões, acessibilidade, PWA e navegadores.
 - [ ] CS-01 a CS-07 permanecem atendidos; CS-08 (regressão) sem quebras.
 - [ ] `dist/promptador.html` por `file://` e `dist/index.html` pelo Pages funcionam com comportamento equivalente ao app de desenvolvimento.
 - [ ] Nenhuma funcionalidade fora do escopo do ciclo foi alterada.
 
 ## Tabela de resultado por execução
 
-| Execução | Commit/build testado | Resultado                  | Achados   |
-| -------- | -------------------- | -------------------------- | --------- |
-| 1        | [preencher]          | [ ] aprovado [ ] reprovado | [achados] |
+| Execução | Commit/build testado | Resultado | Achados |
+| --- | --- | --- | --- |
+| 1 | `etapa-07` — commit `d433a7f`; `npm run build` (cache `promptador-html-92eba2d4fb24041a`) | [x] aprovado [ ] reprovado | Aprovado pelo responsável após testes registrados na issue #17; itens não marcados na issue permanecem sem execução registrada nesta rodada. |
