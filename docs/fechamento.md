@@ -104,3 +104,46 @@
 
 - Lidos: `AGENTS.md`, `PROGRESS.md`, `README.md`, `docs/01`–`docs/06`, todos os ADRs, `docs/historico.md`, `docs/ideias.md`, prompts `etapa-00`–`etapa-07` e `revisao.md`, roteiros `marco-01/02`, `.agents/workflows/fechamento.md` e `.agents/instrucoes/*.md`.
 - Não lidos nesta fase: código-fonte, testes, configuração, `.github/`, `.agents/templates/` e `toolkit.json` (auditoria na Fase 2); `docs/design/` não existe.
+
+## Fase 2 — Auditoria (somente leitura)
+
+### Verificação executada
+
+- Gates: `npm run ci` verde (lint, format:check, 44 testes e build).
+- App aberto no Chrome DevTools via `file:///home/erick/projetos/promptador-html/dist/index.html`: estado vazio, adicionar/validar títulos, sugestões, edição inválida/restauração, colapso, tema, autosave/restauração, cópia com toast "Copiado!", `localStorage`, Network somente com o documento.
+- Mobile emulado em `320x700x2` com `mobile,touch`: `scrollWidth` 320, sem scroll horizontal; handle oculto, setas visíveis; setas reordenam e persistem após recarregar; tema e colapso restaurados.
+- Código, testes, `scripts/`, `.github/`, `.githooks/` e configurações lidos integralmente.
+- Não verificado dinamicamente: arrastar por mouse em interação real (código e testes de `computeDropIndex`/`reorderById` conferem), Firefox/Safari, 50 sessões/performance, Clipboard bloqueado por permissão e proteção de branch no GitHub.
+
+### Divergências — Tipo 1 (resolvidas sem consulta; sujeitas a veto)
+
+| ID | Categoria | Lado A (documento) | Lado B (código/teste/tela) | Descrição | Resolução proposta |
+| --- | --- | --- | --- | --- | --- |
+| I-05 | c | `docs/02` §8 | `docs/01` RF-16/RF-19; `docs/02` §3.1/§6; `docs/04` ADR-002; app mobile/build | Prompt antigo manda não implementar mobile/PWA e diz "sem etapa de build", contradizendo decisões posteriores, o app e o build. | Remover a seção §8 (prompt histórico) na cristalização. |
+| I-08 | c | `docs/05` §5.2 | `docs/05` §11; `tests/domain.test.js` (`_vaga_`, `___`) | A tabela mantém "ajuste proposto — ver §11", mas §11 diz aprovado e os testes já implementam a regra. | Remover a marca "ajuste proposto" na cristalização. |
+| I-09 | c | `docs/06` §5 | `docs/01` §6 | A rastreabilidade troca RNF-06/07/09 entre si e omite RF-16–RF-19, RNF-09 estendido e CS-06–CS-08. | Corrigir os IDs e a tabela na cristalização. |
+| I-10 | c | `docs/01` §9; `docs/02` §9; `docs/03` §9, §10, §12; `docs/04` §1, §2, §8; `docs/05` §11, §12; `docs/06` cabeçalho/§1 | `docs/03`–`docs/05` atuais; `README` (Pages ativo); `.github/workflows/ci.yml`; `scripts/build.mjs`; testes | Dúvidas/pendências já resolvidas, notas de fases futuras, narrativa histórica e estrutura/versões desatualizadas persistem em documentos vivos. | Limpar seções obsoletas e atualizar estrutura/versões na cristalização; registrar o breakpoint de `30rem` em `docs/02` (Q-07) ou descartá-lo. |
+| I-11 | c | `PROGRESS.md` (estado); `docs/historico.md` (C-E1) | Relato do usuário (aprovado em 2026-12-29) | `PROGRESS.md` e o histórico ainda dizem C-E1 "aguardando aprovação" e próximo passo C-E2. | Registrar a aprovação de 2026-12-29 e atualizar estado/histórico na cristalização. |
+| I-12 | c | `README.md` ("Apenas desktop", reordenação só por mouse, sem PWA) | App em 320 px/setas mobile; `docs/01` RF-16/RF-19 | README defasado em relação ao C-E1 e aos requisitos do ciclo. | Reescrever o README para o estado final após as decisões da Fase 3. |
+| I-13 | d | `docs/prompts/etapa-00..07.md`; `docs/testes/marco-01/02.md`; ausência de `docs/adr/README.md`, `docs/prompts/README.md`, `docs/testes/regressao.md` | `.agents/workflows/fechamento.md` Fase 5; conteúdo dos roteiros | Prompts/roteiros antigos, com resultados, hashes e run de CI, e índices/regressão ausentes. | Remover prompts de etapa, consolidar roteiros em `docs/testes/regressao.md`, criar os dois índices e manter `docs/prompts/revisao.md`. |
+
+### Divergências — Tipo 2 (consulta)
+
+| ID | Cat. | Lado A (documento) | Lado B (código/teste/tela) | Descrição (até 2 linhas) | Opções | Recomendação |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-01 | a | `docs/01` §5 RF-17, §8 P-10; `docs/02` §3.1 | `index.html` cabeçalho; tela Chrome; C-E2 não executado | Logo/ícone com prompt de IA e SVG inline não existe no app. | A) spec vale → correção pendente C-E2; B) app vale → remover RF-17/logo; C) descartar. | A |
+| I-02 | a | `docs/01` §5 RF-18; `docs/02` §3.6; `docs/05` §5.7 | `index.html` sem `footer`/links; tela Chrome; C-E2 não executado | Atribuição GitHub no rodapé não existe; a futura URL exigirá a exceção justificada no teste de segurança. | A) spec vale → correção pendente C-E2; B) app vale → remover RF-18; C) descartar. | A |
+| I-03 | a | `docs/01` §4 CS-07, §5 RF-19; `docs/03` §2/A-08; `docs/adr/006` | `index.html` sem manifest; sem service worker/cache; C-E3 não executado | Instalação PWA (manifest, service worker cache-first e cache offline) não foi implementada. | A) spec vale → correção pendente C-E3; B) app vale → remover RF-19/CS-07 e ajustar ADR-006; C) descartar. | A |
+| I-04 | b | `docs/02` §4; `docs/03` §6 | `src/app.js` (`STORAGE_WARNING`, `SAVE_WARNING`); toast | O app exibe avisos de armazenamento indisponível/falha de gravação não documentados na tabela de mensagens. | B) app vale → documentar os textos em `docs/02`; C) descartar mensagens extras; D) outro. | B |
+| I-06 | c | `docs/02` §6 ("alternativa por teclado fica para o futuro") | `docs/02` §3.3 (setas mobile acessíveis por teclado); `styles.css` (`pointer: fine` oculta setas) | Contrato é ambíguo sobre teclado: setas mobile são acessíveis, mas desktop não tem reordenação por teclado. | A) clarificar o contrato (teclado desktop futuro; setas mobile existem); B) implementar teclado desktop agora; C) outro. | A |
+| I-07 | c | `docs/adr/006` ("proposto"; cita seção PWA em `docs/04`); `docs/04` §7 | `docs/01` RF-19; `docs/03` A-08; `docs/06` §10; app sem PWA (I-03) | ADR-006 está "proposto", é omitido em `docs/04` §7 e referencia seção inexistente; documentos tratam a decisão como adotada. | A) marcar Vigente, incluir PWA em `docs/04` e manter RF-19 pendente; B) marcar Obsoleto e retirar RF-19/CS-07; C) outro. | A (se I-03=A) |
+| I-14 | d | `docs/prompts/revisao.md`; `docs/05` §8.1 | `docs/01` RF-16/RF-19; `docs/06` §10; plano de `docs/testes/regressao.md` | Prompt de revisão fala em M1/M2, ADRs 001–005, `marco-01/02` e proíbe mobile/PWA; qualidade ainda cita template `marco-NN`. | A) atualizar para o estado final e `docs/testes/regressao.md`; B) manter referências antigas; C) outro. | A |
+| I-15 | d/e | `.agents/instrucoes/navegacao-e-referencias.md`; regras compartilhadas | `AGENTS.md` §5–§8 (duplica qualidade/testes, estado, fluxo e Git) | `AGENTS.md` está no formato antigo e duplica regras que hoje têm dono em `.agents/instrucoes/`. | A) compactar com ponteiros, apresentando diff para aprovação; B) manter; C) outro. | A |
+| I-16 | d | `PROGRESS.md`; `docs/historico.md` | `.agents/workflows/fechamento.md` Fase 5; regras de estado atuais | `PROGRESS.md` tem D-001–D-024, estado extenso e validações antigas; `docs/historico.md` tem hashes e entradas por etapa. | A) reiniciar `PROGRESS.md` e reescrever o histórico por ciclo, sem hashes; B) manter formato antigo; C) outro. | A |
+| I-17 | d/f | `.agents/workflows/fechamento.md` Fase 5; `docs/02` §3/§5 | Ausência de `docs/design/`; pré-checagem visual passou | Não há `docs/design/telas/`, `docs/design/icones/` nem `estilo-base.md`; o contrato não tem imagens de referência. | A) criar `docs/design/telas/` com capturas reais (dados sintéticos), `estilo-base.md`, sem `icones/` até C-E2; B) adiar até C-E2; C) outro. | A |
+| I-18 | e | `.agents/instrucoes/git-e-entrega.md`; plano/prompts antigos | `git tag -l` (só `pre-fechamento-01`); branches (sem `ciclo-01`); commits diretos em `main`; `main` 1 commit à frente de `origin/main` | Histórico não tem tags `marco-01/02` nem branch `ciclo-01`; há commit local de preparação do toolkit fora de `origin/main`. | A) aceitar como limitação histórica e manter o commit local para a integração final; B) criar tags/branches retroativas; C) outro. | A |
+| I-19 | e | `.agents/instrucoes/git-e-entrega.md` (fluxo de PR ativo) | `gh auth status` autenticado; `.github/CODEOWNERS` ausente; proteção de branch não verificada | O projeto tem remoto GitHub e credencial, mas não há `CODEOWNERS` nem evidência de proteção/checks obrigatórios configurados. | A) registrar pendência e orientar a configuração fora do fechamento; B) configurar agora (altera configuração, fora do escopo); C) outro. | A |
+| I-20 | f | `PROGRESS.md` (pendência); `docs/06` §9, §11; `docs/prompts/revisao.md` | Nenhum relatório de revisão independente encontrado | Revisão independente após M2 e após o ciclo não foi executada. | A) registrar como pendência/limitação do próximo ciclo; B) descartar; C) executar em contexto limpo antes de fechar. | A |
+| I-21 | f | `README.md` (licença); `PROGRESS.md` (pendência) | Ausência de arquivo `LICENSE` | Licença do repositório continua indefinida. | A) manter pendência registrada; B) definir a licença agora (decisão do usuário); C) outro. | A |
+
+**Contagem:** 21 divergências — 7 Tipo 1 e 14 Tipo 2; por categoria: a) 3, b) 1, c) 8, d) 5, e) 2, f) 2.
