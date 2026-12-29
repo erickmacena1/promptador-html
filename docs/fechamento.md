@@ -165,3 +165,19 @@
 - **I-20:** C — descartar a revisão independente após M2/ciclo; o desenvolvimento será replanejado no próximo ciclo.
 - **I-21:** A — manter a licença como pendência registrada.
 - **Ideias:** `docs/ideias.md` conferido (itens vivos em Futuro, "Descartadas" vazia, sem duplicatas); nenhuma pendência de ideias. O replanejamento do próximo ciclo usará o prompt de evolução do toolkit.
+
+## Fase 4 — Gate
+
+- Destino escolhido: **b** — fechar agora e levar as correções pendentes ao próximo ciclo (`Correções pendentes` no `PROGRESS.md` + bloco de entrada abaixo).
+- Correções pendentes: `I-01` (RF-17), `I-02` (RF-18), `I-03` (RF-19/CS-07).
+- Ideias "ciclo agora": nenhuma.
+- Resíduos/pendências: licença indefinida; `CODEOWNERS`/proteção da branch a configurar; revisão independente descartada; C-E2/C-E3 a replanejar.
+
+### Bloco de entrada para o prompt de evolução
+
+- **O que quero mudar ou adicionar:** correções pendentes RF-17 (logo/ícone no cabeçalho), RF-18 (link "GitHub" no rodapé) e RF-19/CS-07 (PWA instalável com manifest, service worker cache-first e cache offline); replanejar o desenvolvimento das etapas C-E2 e C-E3 com o toolkit.
+- **Motivação ou problema que resolve:** origem no fechamento 01, itens I-01, I-02 e I-03; o ciclo terminou com essas correções pendentes e o usuário quer replanejar o desenvolvimento com a skill/workflow do toolkit.
+- **Restrições:** app offline sem rede; zero dependências de runtime; CSP sem `unsafe-inline`/`unsafe-eval`; sem `innerHTML` com dados do usuário; dados de teste sintéticos; RF-18 exigirá exceção justificada no teste de segurança; ADR-006 Vigente (PWA nativa, cache-first); mobile e desktop com mesma prioridade.
+- **O que não pode quebrar:** os fluxos de `docs/testes/regressao.md`.
+- **Prioridade ou ordem desejada:** proposta — replanejar C-E2 e depois C-E3 no próximo ciclo; ordem a confirmar.
+- **Itens de `docs/ideias.md` relacionados:** nenhum item vivo diretamente relacionado; RF-17, RF-18 e RF-19 já constam da especificação.
