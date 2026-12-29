@@ -1,6 +1,6 @@
 # Notas das ferramentas de design — promptador-html (ciclo 02)
 
-- **Versão:** 1.6 (rascunho)
+- **Versão:** 1.7 (rascunho)
 - **Data da consulta:** 2026-12-29
 - **Ferramentas indicadas no briefing:** Google Stitch (telas) e ChatGPT (marca, Etapa B)
 
@@ -82,10 +82,10 @@
 - **Verificação em 2026-12-29:** a documentação oficial da API de imagens da OpenAI (GPT-Image-2.6) confirma saída SVG e fundo transparente via API; não foi confirmado que a interface web/app do ChatGPT da conta do usuário exporte SVG vetorial, PNG transparente e tamanhos exatos diretamente. O `prompt-marca.md` pede aviso explícito se a ferramenta não permitir, aceita mestre PNG transparente como contingência e não aceita SVG com bitmap embutido.
 - **Arquivos e tokens:** definidos em `prompt-marca.md` §5 (3 SVGs do símbolo, 1 SVG de favicon, 2 PNGs de favicon, 2 PNGs "any", 2 PNGs mascaráveis e 2 PNGs monocromáticos).
 
-### 2.4 Correção manual do símbolo e revisão de cores
+### 2.4 Correção manual do símbolo, revisão de cores e geração dos PNGs
 
 - **Falha da geração:** com o limite de geração do ChatGPT esgotado, os arquivos produzidos pela ferramenta não serviram como entrega: o SVG `promptador-simbolo.svg` tinha três retângulos (duas barras e um bloco), sem formar um pilcrow, e a PNG `Teal Pilcrow Icon.png` ficou próxima da silhueta, mas lia-se como "π" em vez de "¶".
 - **Solução de forma:** o símbolo foi redesenhado manualmente como SVG vetorial em viewBox 64×64, com bojo arredondado, barra superior e duas hastes paralelas, sem serifa, inclinação ou contorno; o arquivo `docs/design/promptador-simbolo.svg` foi atualizado e os SVGs canônicos do contrato estão em `docs/design/icones/`.
 - **Revisão de cores:** o acento Tinta-verde ficou restrito ao bojo (`marca-acento`), e a barra superior e as duas hastes ficaram em Tinta (`marca-tinta`), corrigindo a divisão anterior que também pintava de verde o trecho superior da haste direita. Tokens: claro com bojo `#1C6B58` e hastes/barra `#191B17`; escuro com bojo `#6FD0B6` e hastes/barra `#EEEBE0`; tile do favicon com fundo `#191B17`, bojo `#6FD0B6` e hastes/barra `#F3F2ED`; monocromático todo em `#000000`.
-- **Estado dos arquivos:** somente os SVGs (`marca-simbolo-cor.svg`, `marca-simbolo-cor-escuro.svg`, `marca-simbolo-mono.svg` e `marca-favicon-cor-32.svg`) estão em `docs/design/icones/`; os PNGs gerados antes da aprovação do SVG foram removidos e serão produzidos depois que o SVG for aprovado, com os nomes e tamanhos de `prompt-marca.md` §5.
-- **Validação:** os SVGs são vetoriais, sem `<style>`, `style=""`, `<image>`, filtros ou máscaras, mantêm os grupos `marca-tinta` e `marca-acento` e usam apenas tokens da paleta; a tentativa em PNG do ChatGPT foi mantida sem alterações fora do contrato de entrega.
+- **Geração após aprovação:** com o SVG aprovado, os 8 PNGs do contrato foram gerados em `docs/design/icones/` a partir dos SVGs aprovados, completando os 12 arquivos de `prompt-marca.md` §5: favicon 16/32, ícones "any" 192/512, mascaráveis 192/512 e monocromáticos 192/512. Os PNGs renderizados antes da aprovação do SVG foram removidos e refeitos; o favicon de 16 px usa uma grade simplificada própria, com hastes de 2 px e vãos de 2 px, para leitura nítida.
+- **Validação:** os SVGs são vetoriais, sem `<style>`, `style=""`, `<image>`, filtros ou máscaras, mantêm os grupos `marca-tinta` e `marca-acento` e usam apenas tokens da paleta; os PNGs têm os tamanhos exatos, são RGBA com canal alfa real, têm cantos transparentes nas versões arredondadas e nos monocromáticos, e as mascaráveis são RGBA opacos (alfa 255) com o símbolo dentro do círculo seguro de 80% (raio máximo de 38,7% no de 192 px e 38,9% no de 512 px). A tentativa em PNG do ChatGPT foi mantida sem alterações fora do contrato de entrega.
