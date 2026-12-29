@@ -191,32 +191,6 @@ textarea:focus-visible {
   color: var(--ink);
 }
 
-.install-button {
-  display: none;
-  min-height: 36px;
-  padding: 0 10px;
-  font-size: 14px;
-}
-
-.install-icon {
-  width: 18px;
-  height: 18px;
-}
-
-.button-ghost {
-  border-color: transparent;
-  background: transparent;
-  color: var(--ink);
-}
-
-.button-ghost:hover {
-  background: var(--sheet);
-}
-
-.button-ghost:active {
-  background: var(--rule);
-}
-
 .icon-button.theme-button {
   display: none;
 }
@@ -309,6 +283,33 @@ textarea:focus-visible {
 
 .button-secondary:active {
   background: var(--rule);
+}
+
+.button.button-ghost {
+  border-color: var(--graphite);
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+.button.button-ghost:hover {
+  background: var(--paper);
+}
+
+.button.button-ghost:active {
+  background: var(--rule);
+}
+
+.button.install-button {
+  display: none;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 6px;
+  font-size: 14px;
+}
+
+.install-icon {
+  width: 18px;
+  height: 18px;
 }
 
 .copy-button {
@@ -986,10 +987,23 @@ textarea:focus-visible {
     height: 36px;
   }
 
-  .install-button {
+  .button.install-button {
     display: inline-flex;
     height: 36px;
     min-height: 36px;
+  }
+
+  .header-inner:has(.install-button:not([hidden])) {
+    gap: 8px;
+  }
+
+  .header-actions:has(.install-button:not([hidden])) {
+    gap: 6px;
+  }
+
+  .header-actions:has(.install-button:not([hidden])) .copy-button {
+    gap: 6px;
+    padding: 0 8px;
   }
 
   .copy-button {
