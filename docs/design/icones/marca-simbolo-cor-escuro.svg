@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <g id="marca-acento" fill="#6FD0B6">
     <path d="M35 12H26A9 9 0 0 0 17 21V25A9 9 0 0 0 26 34H35Z"/>
-    <rect x="35" y="12" width="12" height="8"/>
   </g>
   <g id="marca-tinta" fill="#EEEBE0">
+    <rect x="35" y="12" width="12" height="8"/>
     <rect x="27" y="34" width="8" height="18"/>
-    <rect x="39" y="20" width="8" height="32"/>
+    <rect x="39" y="12" width="8" height="40"/>
   </g>
 </svg>

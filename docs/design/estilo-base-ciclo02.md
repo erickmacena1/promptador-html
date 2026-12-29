@@ -1,6 +1,6 @@
 # Estilo base — promptador-html (ciclo 02)
 
-- **Versão:** 2.1 (rascunho)
+- **Versão:** 2.2 (rascunho)
 - **Data:** 2026-12-29
 - **Status:** proposto para aprovação
 - **Referência:** `docs/design/briefing.md` (ciclo 02) e `docs/design/estilo-base.md` (ciclo 01, substituído)
@@ -27,8 +27,8 @@ Acessibilidade: foco 2 px Tinta-verde (offset 2 px); alvos 44 coarse / 36 fine; 
 
 ## 2. Notas de aplicação
 
-- A marca é o símbolo "Sinal de prova" (pilcrow ¶ geométrico), com os arquivos finais em `docs/design/icones/` e o contrato de uso em `prompt-marca.md`. No cabeçalho, usar `marca-simbolo-cor.svg` (tema claro) ou `marca-simbolo-cor-escuro.svg` (tema escuro) inline, em 28 px no desktop, 24 px no mobile e 20 px na tarja do menu; as capturas ainda mostram o placeholder geométrico do Stitch, que será substituído sem alterar tamanhos, alinhamento ou cores de contorno.
-- O símbolo foi ajustado manualmente após a geração do ChatGPT: o SVG entregue pela ferramenta não formava um pilcrow, e a versão final usa geometria própria em viewBox 64×64, bojo arredondado em Tinta-verde e duas hastes paralelas em Tinta, com variantes claro, escuro, monocromático, favicon, ícones PWA "any", mascarável (círculo seguro de 80%) e monocromático.
+- A marca é o símbolo "Sinal de prova" (pilcrow ¶ geométrico), com os SVGs finais em `docs/design/icones/` e o contrato de uso em `prompt-marca.md`. No cabeçalho, usar `marca-simbolo-cor.svg` (tema claro) ou `marca-simbolo-cor-escuro.svg` (tema escuro) inline, em 28 px no desktop, 24 px no mobile e 20 px na tarja do menu; as capturas ainda mostram o placeholder geométrico do Stitch, que será substituído sem alterar tamanhos, alinhamento ou cores de contorno.
+- O símbolo foi ajustado manualmente após a geração do ChatGPT: a versão final usa geometria própria em viewBox 64×64, com o bojo arredondado em Tinta-verde (`#1C6B58` no claro, `#6FD0B6` no escuro, `#6FD0B6` no tile), e a barra superior e as duas hastes em Tinta/Papel; a revisão de cores restringiu o acento ao bojo, sem pintar o trecho superior da haste direita. Os SVGs de símbolo (claro, escuro, monocromático) e favicon 32 estão prontos para aprovação; os PNGs (favicon, PWA "any", mascarável e monocromático) só serão gerados depois que o SVG for aprovado.
 - O link "GitHub" tem rótulo exato "GitHub", abre `https://github.com/erickmacena1/promptador-html` em nova aba com `rel="noopener noreferrer"` e não tem ícone (permanece link de texto).
 - O botão "Instalar app" só ocupa espaço quando o navegador permite a instalação; oculto quando já instalado ou sem suporte, sem mensagens novas.
 - O menu "Mais opções" e a descrição "Segure para remover" são textos de interface novos; precisam ser incorporados pelo planejador em `docs/02-interfaces.md` e na especificação.

@@ -1,6 +1,6 @@
 # Notas das ferramentas de design — promptador-html (ciclo 02)
 
-- **Versão:** 1.5 (rascunho)
+- **Versão:** 1.6 (rascunho)
 - **Data da consulta:** 2026-12-29
 - **Ferramentas indicadas no briefing:** Google Stitch (telas) e ChatGPT (marca, Etapa B)
 
@@ -54,7 +54,7 @@
 
 - O Stitch entregou 6 PNGs (sem molduras), exportados em 1280×1024 e 320×884; a área abaixo de 800 px/640 px era fundo Papel uniforme (`#F3F2ED`), então as imagens claras foram recortadas para 1280×800 e 320×640, sem escala, e salvas em `docs/design/telas/` com os nomes planejados. Os arquivos originais (`code.html` e `screen.png`) ficam preservados em `docs/design/stitch_promptador_web_interface/` como histórico de referência.
 - Verificação visual: textos em pt-BR conforme as strings, cabeçalho, cartões, barra de adição, menu "Mais opções", estados vazio e de erro presentes; paleta principal fiel (`#F3F2ED`, `#FDFCF8`, `#191B17`, `#D8D6CB`, `#5E6259`, com `#1C6B58` no acento e `#A93122` nos erros).
-- O placeholder da marca gerado pelo Stitch será substituído pelo símbolo final em `docs/design/icones/`, sem mudar layout, tamanhos ou cores do restante da interface.
+- O placeholder da marca gerado pelo Stitch será substituído pelos SVGs finais em `docs/design/icones/`, sem mudar layout, tamanhos ou cores do restante da interface.
 - As 4 capturas do ciclo 01 em `docs/design/telas/` foram removidas por terem sido substituídas por este conjunto.
 - As 6 versões escuras foram geradas a partir dos `code.html` originais: as classes `light-*` foram trocadas por `dark-*` com os tokens escuros definidos no próprio export, a fonte foi fixada em Arial/Liberation Sans para reproduzir a renderização das capturas claras, o ícone de lua virou sol e o rótulo "Alternar para tema escuro" virou "Alternar para tema claro"; as telas foram renderizadas em Chromium headless em 1280×800 e 320×640 e salvas como `NN-...-escuro-...png`.
 
@@ -82,9 +82,10 @@
 - **Verificação em 2026-12-29:** a documentação oficial da API de imagens da OpenAI (GPT-Image-2.6) confirma saída SVG e fundo transparente via API; não foi confirmado que a interface web/app do ChatGPT da conta do usuário exporte SVG vetorial, PNG transparente e tamanhos exatos diretamente. O `prompt-marca.md` pede aviso explícito se a ferramenta não permitir, aceita mestre PNG transparente como contingência e não aceita SVG com bitmap embutido.
 - **Arquivos e tokens:** definidos em `prompt-marca.md` §5 (3 SVGs do símbolo, 1 SVG de favicon, 2 PNGs de favicon, 2 PNGs "any", 2 PNGs mascaráveis e 2 PNGs monocromáticos).
 
-### 2.4 Correção manual do símbolo e geração dos arquivos
+### 2.4 Correção manual do símbolo e revisão de cores
 
 - **Falha da geração:** com o limite de geração do ChatGPT esgotado, os arquivos produzidos pela ferramenta não serviram como entrega: o SVG `promptador-simbolo.svg` tinha três retângulos (duas barras e um bloco), sem formar um pilcrow, e a PNG `Teal Pilcrow Icon.png` ficou próxima da silhueta, mas lia-se como "π" em vez de "¶".
-- **Solução:** o símbolo foi redesenhado manualmente como SVG vetorial em viewBox 64×64, com bojo arredondado (Tinta-verde) unido à barra superior e duas hastes paralelas (Tinta), sem serifa, inclinação ou contorno; o arquivo `docs/design/promptador-simbolo.svg` foi atualizado com essa geometria e os arquivos canônicos do contrato estão em `docs/design/icones/`.
-- **Arquivos gerados:** os 12 arquivos da tabela de `prompt-marca.md` §5 foram produzidos a partir do SVG corrigido; os PNGs foram renderizados em Chromium headless com transparência real (RGBA) nas versões arredondadas e no monocromático, e fundo Tinta opaco (RGB) nas mascaráveis. O favicon de 16 px foi simplificado em grade própria de 16 px para manter hastes de 2 px e leitura nítida; o círculo seguro das mascaráveis foi conferido (raio máximo do símbolo abaixo de 40% do lado).
-- **Validação:** os SVGs são vetoriais, sem `<style>`, `style=""`, `<image>`, filtros ou máscaras, e mantêm os grupos `marca-tinta` e `marca-acento`; as versões arredondadas têm cantos transparentes e as mascaráveis não têm transparência. A tentativa em PNG do ChatGPT foi mantida sem alterações fora do contrato de entrega.
+- **Solução de forma:** o símbolo foi redesenhado manualmente como SVG vetorial em viewBox 64×64, com bojo arredondado, barra superior e duas hastes paralelas, sem serifa, inclinação ou contorno; o arquivo `docs/design/promptador-simbolo.svg` foi atualizado e os SVGs canônicos do contrato estão em `docs/design/icones/`.
+- **Revisão de cores:** o acento Tinta-verde ficou restrito ao bojo (`marca-acento`), e a barra superior e as duas hastes ficaram em Tinta (`marca-tinta`), corrigindo a divisão anterior que também pintava de verde o trecho superior da haste direita. Tokens: claro com bojo `#1C6B58` e hastes/barra `#191B17`; escuro com bojo `#6FD0B6` e hastes/barra `#EEEBE0`; tile do favicon com fundo `#191B17`, bojo `#6FD0B6` e hastes/barra `#F3F2ED`; monocromático todo em `#000000`.
+- **Estado dos arquivos:** somente os SVGs (`marca-simbolo-cor.svg`, `marca-simbolo-cor-escuro.svg`, `marca-simbolo-mono.svg` e `marca-favicon-cor-32.svg`) estão em `docs/design/icones/`; os PNGs gerados antes da aprovação do SVG foram removidos e serão produzidos depois que o SVG for aprovado, com os nomes e tamanhos de `prompt-marca.md` §5.
+- **Validação:** os SVGs são vetoriais, sem `<style>`, `style=""`, `<image>`, filtros ou máscaras, mantêm os grupos `marca-tinta` e `marca-acento` e usam apenas tokens da paleta; a tentativa em PNG do ChatGPT foi mantida sem alterações fora do contrato de entrega.
