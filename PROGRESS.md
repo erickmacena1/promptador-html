@@ -2,8 +2,8 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo 02 (evolução) — planejamento concluído (Fase 8 aprovada); pronto para execução (Fase 9)
-- **Próximo passo:** executar C-E2 (`etapa-06`) em sessão nova com `executar-etapa 06`; depois C-E3 (`etapa-07`, marco M3) em outra sessão. Ao fim do marco aprovado, invocar a skill `fechamento` em sessão nova.
+- **Estado:** ciclo 02 (evolução) — C-E2 (etapa-06) concluída em `ciclo-02`; C-E3 pendente (marco M3)
+- **Próximo passo:** executar C-E3 (`etapa-07`, marco M3) em sessão nova com `executar-etapa 07`; ao fim do marco aprovado, invocar a skill `fechamento` em sessão nova.
 - **Escopo do ciclo 02:** RF-04 (remoção por pressão contínua), RF-08 (hífen → `_`), RF-17 (marca), RF-18 (link GitHub sem rodapé), RF-19/CS-07 (PWA instalável, cache offline e botão "Instalar app") e RF-20 (redesign visual completo); etapas C-E2 e C-E3 (M3) em `docs/06-plano-de-etapas.md` §5.
 - **Atualizado em:** 2026-12-29
 

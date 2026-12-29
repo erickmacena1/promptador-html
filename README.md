@@ -1,17 +1,17 @@
 # Promptador
 
-Página HTML única, offline e em português para compor prompts estruturados em **sessões**. Cada sessão tem título e conteúdo livre; o título vira uma tag HTML na saída (por exemplo, `Vaga 1` → `vaga_1`). A ordem dos cartões é a ordem usada ao copiar o resultado.
+Página HTML única, offline e em português para compor prompts estruturados em **sessões**. Cada sessão tem título e conteúdo livre; o título vira uma tag HTML na saída (por exemplo, `Vaga 1` → `vaga_1` e `Pós-venda` → `pos_venda`). A ordem dos cartões é a ordem usada ao copiar o resultado.
 
-O app funciona em desktop e mobile (a partir de 320 px). O MVP e o ciclo de evolução C-E1 (responsividade mobile e setas de reordenação) estão entregues; as correções pendentes estão listadas em `PROGRESS.md`.
+O app funciona em desktop e mobile (a partir de 320 px). O MVP e os ciclos de evolução C-E1 (responsividade mobile e setas de reordenação) e C-E2 (identidade visual "folha de prova", marca, link GitHub, remoção por pressão contínua e hífen em tag) estão entregues; as pendências restantes (C-E3/PWA) estão listadas em `PROGRESS.md`.
 
 ## Como usar
 
 1. Abra `dist/index.html` diretamente no navegador (`file://`) ou acesse a versão publicada no GitHub Pages.
 2. Digite um título na barra superior e clique em **Adicionar** (ou pressione Enter). O foco vai para o conteúdo da nova sessão.
-3. Edite o título e o conteúdo livremente. A etiqueta à direita mostra a tag gerada; o autosave grava as alterações no navegador.
-4. Para reordenar no desktop, arraste o cartão pelo handle `⠿` **com o mouse**. No mobile, use os botões de seta **↑/↓**. A nova ordem é persistida e usada na cópia.
-5. Use o chevron para colapsar ou expandir uma sessão e a lixeira para removê-la (com confirmação).
-6. Clique em **Copiar resultado** para copiar os blocos na ordem visual, ou use o botão de tema para alternar entre claro e escuro.
+3. Edite o título e o conteúdo livremente. A etiqueta mostra a tag gerada; o autosave grava as alterações no navegador.
+4. Para reordenar no desktop, arraste o cartão pelo handle de 6 pontos **com o mouse**. No mobile, use os botões de seta **↑/↓**. A nova ordem é persistida e usada na cópia.
+5. Use o chevron para colapsar ou expandir uma sessão. Para remover com mouse ou toque, mantenha a lixeira pressionada por 600 ms até o anel de progresso completar; por teclado ou tecnologia assistiva, use Enter/Espaço e confirme o diálogo nativo. Não há desfazer.
+6. Clique em **Copiar resultado** para copiar os blocos na ordem visual. Use o botão de tema no desktop ou o item de tema no menu **Mais opções** no mobile para alternar entre claro e escuro. O link **GitHub** fica no cabeçalho no desktop e no menu no mobile, sem rodapé.
 
 As sugestões de título vêm dos títulos já usados, sem diferenciar maiúsculas de minúsculas e na ordem de primeira aparição. Títulos repetidos são permitidos.
 
@@ -71,7 +71,7 @@ AGENTS.md                  regras para agentes que trabalharem neste repositóri
 
 ## Dados e segurança
 
-- O app não usa backend, telemetria, CDNs, fontes externas ou requisições de rede.
+- O app não usa backend, telemetria, CDNs, fontes externas ou requisições de rede; o único link externo é o "GitHub" aprovado.
 - Sessões (título, conteúdo e ordem), colapso e tema são salvos automaticamente no `localStorage`, na chave `promptador-html:state:v1`; ao abrir, o estado é restaurado.
 - O tema inicial segue a preferência do sistema; a alternância manual prevalece nas próximas aberturas.
 - Dados corrompidos ou parcialmente inválidos são descartados com aviso; falhas de leitura/gravação não bloqueiam a edição, mas as alterações podem não ser persistidas.
@@ -82,14 +82,13 @@ AGENTS.md                  regras para agentes que trabalharem neste repositóri
 ## Acessibilidade
 
 - Campos têm `label` associado (visível ou oculto para leitores de tela); botões de ícone têm `aria-label`; o colapso expõe `aria-expanded` e o toast usa região `aria-live`.
-- A navegação por teclado cobre adicionar, editar, colapsar, remover, copiar, alternar o tema e usar as setas no mobile, com foco visível nos dois temas.
+- A navegação por teclado cobre adicionar, editar, colapsar, copiar, alternar o tema, abrir e percorrer o menu "Mais opções" e remover com confirmação nativa; no mobile, as setas também são operáveis por teclado.
+- A remoção por ponteiro exige pressão contínua de 600 ms na lixeira, com anel de progresso; teclado e tecnologia assistiva usam a confirmação nativa do navegador. O foco é visível nos dois temas e as transições respeitam `prefers-reduced-motion`.
 - No desktop, a reordenação é feita por arraste com mouse; reordenação por teclado no desktop fica para o futuro. Arrastar por toque não faz parte desta versão.
 
 ## Limitações conhecidas
 
-- **RF-17 — logo/ícone:** prompt de geração e integração do SVG inline no cabeçalho ainda pendentes (C-E2).
-- **RF-18 — atribuição GitHub:** link de texto "GitHub" no rodapé ainda pendente (C-E2).
-- **RF-19 / CS-07 — PWA:** manifest, service worker cache-first e cache offline ainda pendentes (C-E3); ADR-006 vigente.
+- **RF-19 / CS-07 — PWA:** manifest, service worker cache-first, cache offline, ícones do manifest e botão/linha "Instalar app" ainda pendentes (C-E3); ADR-006 vigente.
 - Reordenação por toque e por teclado no desktop estão fora desta versão; no mobile há setas ↑/↓.
 - Sem importação/exportação, undo, múltiplos prompts, aninhamento de sessões ou markdown.
 - Os dados ficam apenas no navegador e podem ser perdidos ao limpar o armazenamento local.
