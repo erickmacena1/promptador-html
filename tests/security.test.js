@@ -8,6 +8,7 @@ const test = require('node:test');
 const ROOT = path.resolve(__dirname, '..');
 const SRC_DIR = path.join(ROOT, 'src');
 const ALLOWED_GITHUB_URL = 'https://github.com/erickmacena1/promptador-html';
+const ALLOWED_FETCH_FILE = 'src/sw.js';
 
 const RULES = [
   { label: 'innerHTML', pattern: /innerhtml/i },
@@ -16,7 +17,7 @@ const RULES = [
   { label: 'document.write', pattern: /document\s*\.\s*write/i },
   { label: 'eval', pattern: /\beval\s*\(/i },
   { label: 'new Function', pattern: /\bnew\s+Function\b/i },
-  { label: 'fetch', pattern: /\bfetch\s*\(/i },
+  { label: 'fetch', pattern: /\bfetch\s*\(/i, allowFile: ALLOWED_FETCH_FILE },
   { label: 'XMLHttpRequest', pattern: /xmlhttprequest/i },
   { label: 'WebSocket', pattern: /websocket/i },
   { label: 'sendBeacon', pattern: /sendbeacon/i },
@@ -38,7 +39,7 @@ function sourceFiles() {
     .sort()
     .map((file) => `src/${file}`);
 
-  return ['index.html', 'styles.css', ...scriptFiles];
+  return ['index.html', 'styles.css', 'manifest.webmanifest', ...scriptFiles];
 }
 
 test('código-fonte não contém sinks, APIs de rede ou padrões externos', () => {
@@ -50,8 +51,34 @@ test('código-fonte não contém sinks, APIs de rede ou padrões externos', () =
       file === 'index.html' ? content.split(ALLOWED_GITHUB_URL).join('') : content;
 
     for (const rule of RULES) {
+      if (rule.allowFile && rule.allowFile === file) {
+        continue;
+      }
+
       assert.doesNotMatch(scanContent, rule.pattern, `${file} contém ${rule.label}`);
     }
+  }
+});
+
+test('fetch é permitido somente no service worker local', () => {
+  const files = sourceFiles();
+
+  for (const file of files) {
+    const content = read(file);
+
+    if (file === ALLOWED_FETCH_FILE) {
+      assert.match(content, /\bfetch\s*\(/, 'o service worker deve usar fetch local no fallback');
+      assert.doesNotMatch(content, /\bhttps?:\/\//i, 'sw.js não pode conter URL externa');
+      assert.doesNotMatch(content, /['"`]\s*\/\//, 'sw.js não pode conter URL de outra origem');
+      assert.match(
+        content,
+        /self\.location\.origin/,
+        'sw.js deve restringir o fetch à mesma origem',
+      );
+      continue;
+    }
+
+    assert.doesNotMatch(content, /\bfetch\s*\(/i, `${file} não pode usar fetch`);
   }
 });
 
