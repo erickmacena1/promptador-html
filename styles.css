@@ -191,6 +191,32 @@ textarea:focus-visible {
   color: var(--ink);
 }
 
+.install-button {
+  display: none;
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.install-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.button-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink);
+}
+
+.button-ghost:hover {
+  background: var(--sheet);
+}
+
+.button-ghost:active {
+  background: var(--rule);
+}
+
 .icon-button.theme-button {
   display: none;
 }
@@ -958,6 +984,12 @@ textarea:focus-visible {
     display: inline-flex;
     width: 36px;
     height: 36px;
+  }
+
+  .install-button {
+    display: inline-flex;
+    height: 36px;
+    min-height: 36px;
   }
 
   .copy-button {

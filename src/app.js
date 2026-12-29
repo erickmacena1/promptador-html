@@ -35,6 +35,8 @@
 
   const headerActions = document.querySelector('.header-actions');
   const githubLink = document.getElementById('github-link');
+  const installButton = document.getElementById('install-button');
+  const menuInstallButton = document.getElementById('menu-install-button');
   const menuGithubSlot = document.getElementById('menu-github-slot');
   const copyHintSlot = document.getElementById('copy-hint-slot');
   const menuButton = document.getElementById('menu-button');
@@ -58,6 +60,10 @@
     typeof globalThis.matchMedia === 'function'
       ? globalThis.matchMedia('(min-width: 48rem)')
       : null;
+  const standaloneMedia =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(display-mode: standalone)')
+      : null;
 
   let toastTimer = 0;
   let saveTimer = 0;
@@ -67,6 +73,7 @@
   let dropIndicator = null;
   let menuOpen = false;
   let activePressCancel = null;
+  let deferredInstallPrompt = null;
 
   function getLocalStorage() {
     try {
@@ -125,13 +132,82 @@
         closeMenu();
       }
 
-      headerActions.insertBefore(githubLink, themeButton);
+      headerActions.insertBefore(githubLink, installButton || themeButton);
       githubLink.removeAttribute('role');
       headerActions.insertBefore(copyHint, copyButton);
     } else {
       menuGithubSlot.append(githubLink);
       githubLink.setAttribute('role', 'menuitem');
       copyHintSlot.append(copyHint);
+    }
+  }
+
+  function isStandaloneMode() {
+    if (!standaloneMedia) {
+      return false;
+    }
+
+    try {
+      return standaloneMedia.matches === true;
+    } catch {
+      return false;
+    }
+  }
+
+  function updateInstallButtons() {
+    const canInstall = deferredInstallPrompt !== null && !isStandaloneMode();
+
+    installButton.hidden = !canInstall;
+    menuInstallButton.hidden = !canInstall;
+  }
+
+  async function handleInstallClick() {
+    const promptEvent = deferredInstallPrompt;
+
+    if (!promptEvent) {
+      return;
+    }
+
+    deferredInstallPrompt = null;
+    updateInstallButtons();
+
+    if (menuOpen) {
+      closeMenu({ returnFocus: true });
+    }
+
+    try {
+      await promptEvent.prompt();
+
+      if (promptEvent.userChoice) {
+        await promptEvent.userChoice;
+      }
+    } catch {
+      // O navegador pode recusar o prompt; o botão segue oculto até um novo evento.
+    }
+  }
+
+  function registerServiceWorker() {
+    const protocol = window.location.protocol;
+    const isHttpContext = protocol === 'http:' || protocol === 'https:';
+
+    if (!isHttpContext || globalThis.isSecureContext !== true) {
+      return;
+    }
+
+    if (!navigator.serviceWorker || typeof navigator.serviceWorker.register !== 'function') {
+      return;
+    }
+
+    try {
+      const registration = navigator.serviceWorker.register('sw.js');
+
+      if (registration && typeof registration.catch === 'function') {
+        registration.catch(() => {
+          // Registro indisponível: o app continua funcionando offline como arquivo local.
+        });
+      }
+    } catch {
+      // Contexto bloqueado ou sem suporte: o app segue sem service worker.
     }
   }
 
@@ -985,6 +1061,36 @@
     }
   });
 
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    updateInstallButtons();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    updateInstallButtons();
+  });
+
+  installButton.addEventListener('click', handleInstallClick);
+  menuInstallButton.addEventListener('click', handleInstallClick);
+
+  if (standaloneMedia) {
+    const handleStandaloneChange = () => {
+      updateInstallButtons();
+
+      if (isStandaloneMode() && menuOpen) {
+        closeMenu();
+      }
+    };
+
+    if (typeof standaloneMedia.addEventListener === 'function') {
+      standaloneMedia.addEventListener('change', handleStandaloneChange);
+    } else if (typeof standaloneMedia.addListener === 'function') {
+      standaloneMedia.addListener(handleStandaloneChange);
+    }
+  }
+
   function toggleTheme() {
     const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
 
@@ -1013,6 +1119,7 @@
 
   syncLayout();
   applyTheme(currentTheme());
+  updateInstallButtons();
 
   for (const session of state.sessions) {
     appendSessionCard(session);
@@ -1027,4 +1134,6 @@
   } else if (loaded.warning) {
     showToast(LOAD_WARNING, WARNING_DURATION, 'error');
   }
+
+  registerServiceWorker();
 })();

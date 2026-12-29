@@ -141,7 +141,10 @@ test('build gera os artefatos PWA e HTMLs que diferem só nas referências PWA d
   assert.match(indexHtml, /data-role="theme-menu-label"/);
   assert.match(indexHtml, /class="menu-divider"/);
   assert.match(indexHtml, /id="menu-github-slot"/);
-  assert.doesNotMatch(indexHtml, /Instalar app/);
+  assert.match(indexHtml, /<button\b[^>]*\bid="install-button"[^>]*\bhidden\b/);
+  assert.match(indexHtml, /<button\b[^>]*\bid="menu-install-button"[^>]*\bhidden\b/);
+  assert.match(indexHtml, />Instalar app<\/span>/);
+  assert.doesNotMatch(downloadHtml, /rel="manifest"/);
 
   assert.match(indexHtml, /class="button button-primary copy-button"/);
   assert.match(indexHtml, /id="copy-button"[^>]*aria-describedby="copy-hint"[^>]*disabled/);
