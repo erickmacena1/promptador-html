@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>05-menu-opcoes-claro-mobile-320x640 — Promptador</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'light-papel': '#F3F2ED',
+              'light-folha': '#FDFCF8',
+              'light-tinta': '#191B17',
+              'light-on-tinta': '#F3F2ED',
+              'light-grafite': '#5E6259',
+              'light-regua': '#D8D6CB',
+              'light-tinta-verde': '#1C6B58',
+              'light-ferrugem': '#A93122',
+              'dark-papel': '#131512',
+              'dark-folha': '#1B1E1A',
+              'dark-tinta': '#EEEBE0',
+              'dark-on-tinta': '#131512',
+              'dark-grafite': '#A7AC9F',
+              'dark-regua': '#343830',
+              'dark-tinta-verde': '#6FD0B6',
+              'dark-ferrugem': '#FF9180',
+            },
+            borderRadius: {
+              tag: '4px',
+              control: '8px',
+              card: '10px',
+              full: '9999px',
+            },
+            spacing: {
+              'space-1': '4px',
+              'space-2': '8px',
+              'space-3': '12px',
+              'space-4': '16px',
+              'space-5': '20px',
+              'space-6': '24px',
+              'space-8': '32px',
+            },
+            fontFamily: {
+              wordmark: ['"system-ui"', 'sans-serif'],
+              body: ['"system-ui"', 'sans-serif'],
+              title: ['"system-ui"', 'sans-serif'],
+              btn: ['"system-ui"', 'sans-serif'],
+              notice: ['"system-ui"', 'sans-serif'],
+              mono: ['"ui-monospace"', 'monospace'],
+            },
+            fontSize: {
+              wordmark: ['18px', { lineHeight: '24px', fontWeight: '700' }],
+              'wordmark-mobile': ['16px', { lineHeight: '20px', fontWeight: '700' }],
+              'body-lg': ['16px', { lineHeight: '1.6', fontWeight: '400' }],
+              'title-inline': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+              'btn-desktop': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+              'btn-mobile': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+              notice: ['14px', { lineHeight: '20px', fontWeight: '400' }],
+              'tag-mono': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            },
+            transitionDuration: {
+              'state-change': '120ms',
+            },
+            transitionDelay: {
+              'state-change': '0ms',
+            },
+            transitionTimingFunction: {
+              'state-change': 'ease-out',
+            },
+          },
+        },
+      };
+      if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+  </head>
+  <body class="bg-light-papel text-light-tinta font-body antialiased overflow-x-hidden">
+    <div
+      class="min-h-[884px] bg-light-papel text-light-tinta relative"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Cabeçalho fixo mobile (56 px) com gatilho "⋯" aberto em Tinta-verde -->
+      <header
+        class="fixed top-0 inset-x-0 z-20 h-[56px] bg-light-papel border-b border-light-regua"
+      >
+        <div class="h-full px-space-4 flex items-center justify-between gap-space-2">
+          <a
+            href="#topo"
+            aria-label="Promptador"
+            class="inline-flex items-center justify-center shrink-0 rounded-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+          >
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect
+                x="2.5"
+                y="2.5"
+                width="23"
+                height="23"
+                rx="5"
+                class="stroke-light-tinta"
+                stroke-width="1.75"
+              ></rect>
+              <line
+                x1="7"
+                y1="9"
+                x2="17"
+                y2="9"
+                class="stroke-light-tinta"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              ></line>
+              <line
+                x1="7"
+                y1="14"
+                x2="21"
+                y2="14"
+                class="stroke-light-grafite"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              ></line>
+              <line
+                x1="7"
+                y1="19"
+                x2="14"
+                y2="19"
+                class="stroke-light-tinta-verde"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              ></line>
+            </svg>
+          </a>
+
+          <div class="flex items-center gap-space-2">
+            <!-- COMPONENT: button-primary -->
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="button"
+              class="inline-flex items-center justify-center min-h-[44px] px-space-3 py-space-2 rounded-control bg-light-tinta text-light-on-tinta font-btn text-btn-mobile transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+            >
+              <span data-design-text-token="btn-mobile">Copiar resultado</span>
+            </button>
+
+            <!-- COMPONENT: button-icon (aberto em Tinta-verde) -->
+            <button
+              data-component-id="button-icon"
+              data-component-type="button"
+              data-component-variant="icon"
+              type="button"
+              aria-expanded="true"
+              aria-controls="painel-mais-opcoes"
+              aria-label="Fechar Mais opções"
+              class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control bg-light-folha border border-light-tinta-verde text-light-tinta-verde transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="1"></circle>
+                <circle cx="19" cy="12" r="1"></circle>
+                <circle cx="5" cy="12" r="1"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Painel "Mais opções" aberto logo abaixo do cabeçalho, alinhado à direita, 264 px, sem scrim -->
+      <div
+        id="painel-mais-opcoes"
+        role="menu"
+        aria-label="Mais opções"
+        class="fixed top-[60px] right-space-4 z-30 w-[264px] bg-light-folha border border-light-regua rounded-card shadow-md overflow-hidden"
+      >
+        <!-- Tarja no topo com marca 20 px + Promptador -->
+        <div class="px-space-4 py-space-3 flex items-center gap-space-2">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 28 28"
+            fill="none"
+            aria-hidden="true"
+            class="shrink-0"
+          >
+            <rect
+              x="2.5"
+              y="2.5"
+              width="23"
+              height="23"
+              rx="5"
+              class="stroke-light-tinta"
+              stroke-width="1.75"
+            ></rect>
+            <line
+              x1="7"
+              y1="9"
+              x2="17"
+              y2="9"
+              class="stroke-light-tinta"
+              stroke-width="1.75"
+              stroke-linecap="round"
+            ></line>
+            <line
+              x1="7"
+              y1="14"
+              x2="21"
+              y2="14"
+              class="stroke-light-grafite"
+              stroke-width="1.75"
+              stroke-linecap="round"
+            ></line>
+            <line
+              x1="7"
+              y1="19"
+              x2="14"
+              y2="19"
+              class="stroke-light-tinta-verde"
+              stroke-width="1.75"
+              stroke-linecap="round"
+            ></line>
+          </svg>
+          <span
+            data-design-text-token="wordmark-mobile"
+            class="font-wordmark text-wordmark-mobile text-light-tinta"
+            >Promptador</span
+          >
+        </div>
+
+        <div class="border-t border-light-regua"></div>
+
+        <div class="p-space-2 flex flex-col gap-space-1">
+          <button
+            type="button"
+            role="menuitem"
+            class="w-full min-h-[44px] px-space-3 rounded-control flex items-center gap-space-3 text-left font-btn text-btn-mobile text-light-tinta hover:bg-light-papel transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="shrink-0"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span data-design-text-token="btn-mobile">Alternar para tema escuro</span>
+          </button>
+
+          <button
+            type="button"
+            role="menuitem"
+            class="w-full min-h-[44px] px-space-3 rounded-control flex items-center gap-space-3 text-left font-btn text-btn-mobile text-light-tinta hover:bg-light-papel transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="shrink-0"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" x2="12" y1="15" y2="3"></line>
+            </svg>
+            <span data-design-text-token="btn-mobile">Instalar app</span>
+          </button>
+        </div>
+
+        <div class="border-t border-light-regua"></div>
+
+        <div class="p-space-2">
+          <a
+            href="#github"
+            role="menuitem"
+            data-design-text-token="btn-mobile"
+            class="w-full min-h-[44px] px-space-3 rounded-control flex items-center font-btn text-btn-mobile text-light-tinta underline underline-offset-4 hover:bg-light-papel hover:text-light-tinta-verde transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+            >GitHub</a
+          >
+        </div>
+      </div>
+
+      <!-- Conteúdo ao fundo sem escurecer -->
+      <main class="pt-[72px] pb-space-6 px-space-4 flex flex-col gap-space-4">
+        <section aria-label="Adicionar nova sessão">
+          <form class="flex flex-col gap-space-2" onsubmit="return false;">
+            <div
+              data-component-id="input-field-text"
+              data-component-type="input-field"
+              data-component-variant="text"
+            >
+              <label
+                for="nova-sessao-05"
+                class="sr-only font-notice text-notice"
+                data-design-text-token="notice"
+                >Título da nova sessão</label
+              >
+              <input
+                id="nova-sessao-05"
+                type="text"
+                placeholder="Título da nova sessão"
+                class="w-full min-h-[44px] px-space-3 py-space-2 rounded-control bg-light-folha border border-light-grafite font-body text-body-lg text-light-tinta placeholder:text-light-grafite focus:border-light-tinta-verde focus:ring-0"
+              />
+            </div>
+            <!-- COMPONENT: button-with-icon -->
+            <button
+              data-component-id="button-with-icon"
+              data-component-type="button"
+              data-component-variant="with-icon"
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-space-2 min-h-[44px] px-space-4 py-space-2 rounded-control bg-light-tinta text-light-on-tinta font-btn text-btn-mobile"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+              <span data-design-text-token="btn-mobile">Adicionar</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Um cartão ao fundo -->
+        <section aria-label="Sessões do prompt" class="flex flex-col gap-space-3">
+          <article
+            data-component-id="card-session-expanded"
+            data-component-type="card"
+            data-component-variant="outlined"
+            class="bg-light-folha border border-light-regua rounded-card overflow-hidden"
+          >
+            <header class="flex flex-col px-space-2 py-space-2 gap-space-1">
+              <div class="flex items-center gap-space-1">
+                <button
+                  type="button"
+                  aria-expanded="true"
+                  aria-label="Recolher sessão Vaga 1"
+                  class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-light-tinta shrink-0"
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <h2
+                  class="font-title text-title-inline text-light-tinta flex-1 min-w-0"
+                  data-design-text-token="title-inline"
+                >
+                  Vaga 1
+                </h2>
+                <button
+                  type="button"
+                  aria-label="Remover sessão Vaga 1"
+                  class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-light-grafite shrink-0"
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path
+                      d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                    ></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-space-2 pl-space-2">
+                <code
+                  class="px-space-2 py-space-1 rounded-tag bg-light-papel text-light-tinta-verde font-mono text-tag-mono"
+                  data-design-text-token="tag-mono"
+                  >vaga_1</code
+                >
+                <div class="flex items-center">
+                  <button
+                    type="button"
+                    aria-label="Mover Vaga 1 para cima"
+                    disabled
+                    class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-light-grafite"
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 19V5M5 12l7-7 7 7"></path>
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Mover Vaga 1 para baixo"
+                    disabled
+                    class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-light-grafite"
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 5v14M19 12l-7 7-7-7"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </header>
+            <div class="border-t border-light-regua px-space-3 py-space-3">
+              <label
+                for="conteudo-vaga-1-menu"
+                class="sr-only font-notice text-notice"
+                data-design-text-token="notice"
+                >Conteúdo da sessão Vaga 1</label
+              >
+              <textarea
+                id="conteudo-vaga-1-menu"
+                rows="3"
+                placeholder="Escreva o conteúdo desta sessão…"
+                class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-light-tinta placeholder:text-light-grafite focus:ring-0 resize-y"
+                data-design-text-token="body-lg"
+              >
+Buscamos pessoa desenvolvedora front-end pleno com domínio de HTML semântico e acessibilidade.</textarea>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

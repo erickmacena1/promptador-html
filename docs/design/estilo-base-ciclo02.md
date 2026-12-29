@@ -32,5 +32,5 @@ Acessibilidade: foco 2 px Tinta-verde (offset 2 px); alvos 44 coarse / 36 fine; 
 - O botão "Instalar app" só ocupa espaço quando o navegador permite a instalação; oculto quando já instalado ou sem suporte, sem mensagens novas.
 - O menu "Mais opções" e a descrição "Segure para remover" são textos de interface novos; precisam ser incorporados pelo planejador em `docs/02-interfaces.md` e na especificação.
 - O texto dinâmico do tema no menu reaproveita o rótulo já existente no app ("Alternar para tema escuro" / "Alternar para tema claro"); a implementação deve manter a string atual.
-- As 6 capturas de referência do ciclo são todas no tema claro; o tema escuro deriva da troca dos tokens de cor (Papel, Folha, Tinta, Grafite, Régua, Tinta-verde e Ferrugem) listados no bloco, sem alterar layout, hierarquia ou componentes.
+- O ciclo tem 6 pares de capturas em `docs/design/telas/` (claro e escuro); as versões escuras foram derivadas das claras pela troca dos tokens de cor (Papel, Folha, Tinta, Grafite, Régua, Tinta-verde e Ferrugem) listados no bloco, sem alterar layout, hierarquia ou componentes.
 - A remoção por pressão contínua substitui o RF-04 atual para ponteiro; o acionamento por teclado/tecnologia assistiva mantém a confirmação nativa. A atualização de RF-04, `docs/02-interfaces.md` e `docs/testes/regressao.md` é pendência do planejador.

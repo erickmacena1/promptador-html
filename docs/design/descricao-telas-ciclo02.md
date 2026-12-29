@@ -1,6 +1,6 @@
 # Descrição das telas — promptador-html (ciclo 02)
 
-- **Versão:** 2.1 (rascunho)
+- **Versão:** 2.2 (rascunho)
 - **Data:** 2026-12-29
 - **Status:** proposto para aprovação
 - **Referências:** `docs/design/briefing.md` (ciclo 02), `estilo-base-ciclo02.md`, `prompts-telas-ciclo02.md` e `docs/02-interfaces.md` (base para consolidação pelo planejador)
@@ -9,7 +9,7 @@
 ## 1. Estrutura geral e premissas
 
 - O produto continua sendo uma tela única, em pt-BR, sem login, sem backend e sem requisições de rede; todas as telas geradas usam dados sintéticos.
-- As 6 capturas de referência são todas no tema claro; o tema escuro e os demais estados não capturados são derivados das telas geradas pelas regras deste documento e pelos tokens de `estilo-base-ciclo02.md`, sem novas gerações.
+- As 6 capturas claras foram geradas no Stitch e as 6 versões escuras foram derivadas delas pela troca dos tokens de cor de `estilo-base-ciclo02.md`, mantendo layout e hierarquia; os demais estados não capturados são derivados das telas e descritos neste documento.
 - A identidade visual nova ("folha de prova") está em `estilo-base-ciclo02.md`; este documento define estrutura, estados, tamanhos, pontos de quebra, comportamentos e rastreabilidade.
 - Textos e mensagens existentes de `docs/02-interfaces.md` §4 são preservados literalmente; os únicos textos novos de interface são o rótulo acessível "Mais opções" no gatilho do menu mobile e a descrição "Segure para remover" na lixeira.
 - A marca no cabeçalho é um placeholder geométrico neutro até a Etapa B; no SVG final ela ocupará 28 px no desktop, 24 px no cabeçalho mobile e 20 px na tarja do menu, sem mudar layout ou cores.
@@ -106,22 +106,23 @@
 
 ## 3. Inventário de telas geradas e estados derivados
 
-### 3.1 Telas de referência (6, todas no tema claro)
+### 3.1 Telas de referência (6 pares claro/escuro)
 
-| Arquivo | Layout e estado | Tamanho | Comportamentos e pontos de quebra | Requisitos |
-| --- | --- | --- | --- | --- |
-| `01-sessoes-claro-desktop-1280x800.png` | Sessões com 3 cartões: expandido, colapsado e expandido vazio; barra de adição; "Instalar app" visível | 1280×800 | Cabeçalho inline; handle visível, setas ocultas; tag inline; cartão colapsado só com cabeçalho | RF-01, RF-02, RF-03, RF-06, RF-07, RF-17, RF-18, RF-19, RF-20 |
-| `02-vazio-claro-desktop-1280x800.png` | Sem sessões; slot tracejado; cópia desabilitada com dica | 1280×800 | Estado vazio; "Nada para copiar" à esquerda do botão; "Instalar app" oculto | RF-01, RF-07, RF-14, RF-19, RF-20 |
-| `03-titulos-erro-claro-desktop-1280x800.png` | Erro de título na barra de adição e título inválido durante edição no cartão | 1280×800 | Campo em Ferrugem com mensagem completa abaixo; etiqueta "título inválido" e sublinha em Ferrugem no cartão | RF-01, RF-02, RF-08, RF-20, RNF-09 |
-| `04-sessoes-claro-mobile-320x640.png` | Sessões no mobile com dois cartões | 320×640 | Cabeçalho compacto sem wordmark; barra empilhada; cartão em 2 linhas; setas ↑/↓ e sem handle | RF-01, RF-03, RF-05, RF-06, RF-16, RF-20, CS-06 |
-| `05-menu-opcoes-claro-mobile-320x640.png` | Menu "Mais opções" aberto | 320×640 | Painel com tarja, tema, "Instalar app" e "GitHub"; gatilho aberto em Tinta-verde; sem scrim | RF-13, RF-17, RF-18, RF-19, RF-20, RNF-09, CS-06 |
-| `06-vazio-claro-mobile-320x640.png` | Estado vazio no mobile | 320×640 | Dica "Nada para copiar" abaixo do cabeçalho; barra empilhada; slot tracejado | RF-01, RF-07, RF-16, RF-20, CS-06 |
+| Claro | Escuro | Layout e estado | Tamanho | Comportamentos e pontos de quebra | Requisitos |
+| --- | --- | --- | --- | --- | --- |
+| `01-sessoes-claro-desktop-1280x800.png` | `01-sessoes-escuro-desktop-1280x800.png` | Sessões com 3 cartões: expandido, colapsado e expandido vazio; barra de adição; "Instalar app" visível | 1280×800 | Cabeçalho inline; handle visível, setas ocultas; tag inline; cartão colapsado só com cabeçalho; no escuro, ícone de tema sol | RF-01, RF-02, RF-03, RF-06, RF-07, RF-17, RF-18, RF-19, RF-20 |
+| `02-vazio-claro-desktop-1280x800.png` | `02-vazio-escuro-desktop-1280x800.png` | Sem sessões; slot tracejado; cópia desabilitada com dica | 1280×800 | Estado vazio; "Nada para copiar" à esquerda do botão; "Instalar app" oculto; no escuro, ícone de tema sol | RF-01, RF-07, RF-14, RF-19, RF-20 |
+| `03-titulos-erro-claro-desktop-1280x800.png` | `03-titulos-erro-escuro-desktop-1280x800.png` | Erro de título na barra de adição e título inválido durante edição no cartão | 1280×800 | Campo em Ferrugem com mensagem completa abaixo; etiqueta "título inválido" e sublinha em Ferrugem no cartão; no escuro, ícone de tema sol | RF-01, RF-02, RF-08, RF-20, RNF-09 |
+| `04-sessoes-claro-mobile-320x640.png` | `04-sessoes-escuro-mobile-320x640.png` | Sessões no mobile com dois cartões | 320×640 | Cabeçalho compacto sem wordmark; barra empilhada; cartão em 2 linhas; setas ↑/↓ e sem handle | RF-01, RF-03, RF-05, RF-06, RF-16, RF-20, CS-06 |
+| `05-menu-opcoes-claro-mobile-320x640.png` | `05-menu-opcoes-escuro-mobile-320x640.png` | Menu "Mais opções" aberto | 320×640 | Painel com tarja, tema, "Instalar app" e "GitHub"; gatilho aberto em Tinta-verde; sem scrim; no escuro, ícone sol e rótulo "Alternar para tema claro" | RF-13, RF-17, RF-18, RF-19, RF-20, RNF-09, CS-06 |
+| `06-vazio-claro-mobile-320x640.png` | `06-vazio-escuro-mobile-320x640.png` | Estado vazio no mobile | 320×640 | Dica "Nada para copiar" abaixo do cabeçalho; barra empilhada; slot tracejado | RF-01, RF-07, RF-16, RF-20, CS-06 |
+
+As 6 versões escuras foram derivadas das claras pela troca dos tokens de cor de `estilo-base-ciclo02.md`, com os mesmos parâmetros de layout; os arquivos originais do Stitch ficam em `docs/design/stitch_promptador_web_interface/` como histórico de referência.
 
 ### 3.2 Estados derivados (sem tela própria)
 
 | Estado | Como derivar das telas e regras | Requisitos |
 | --- | --- | --- |
-| Tema escuro | Trocar os tokens claros pelos escuros de `estilo-base-ciclo02.md` (Papel, Folha, Tinta, Grafite, Régua, Tinta-verde, Ferrugem) nas 6 telas, mantendo layout e hierarquia; botão de tema vira sol e a tag usa Tinta-verde sobre Papel. O prompt de ajuste de tema escuro em `prompts-telas-ciclo02.md` aplica essa troca ao final, se desejado. | RF-12, RF-13, RF-14, RF-20 |
 | Cópia com sucesso ou erro | Sobrepor o aviso da §2.7 na base central de `01`/`04`/`05`: check Tinta-verde para "Copiado!" ou alerta Ferrugem para "Não foi possível copiar. Tente novamente.". | RF-07, RF-15, RF-20, RNF-09 |
 | Armazenamento indisponível, dados corrompidos e falha ao salvar | Sobrepor o aviso correspondente da §2.7 na base de `01`/`02`/`04`/`06`; dados corrompidos usa o estado vazio de `02`/`06` com o aviso de restauração. | RF-14, RF-20, RNF-08, RNF-09 |
 | Arraste e reordenação no desktop | Sobre `01`, aplicar o cartão elevado com borda Tinta-verde, sombra e linha de destino de 3 px entre cartões (§2.5); no mobile, as setas de `04` representam a reordenação. | RF-05, RF-12, RF-20 |

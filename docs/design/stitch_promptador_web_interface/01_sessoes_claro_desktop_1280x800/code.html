@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>01-sessoes-claro-desktop-1280x800 — Promptador</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'light-papel': '#F3F2ED',
+              'light-folha': '#FDFCF8',
+              'light-tinta': '#191B17',
+              'light-on-tinta': '#F3F2ED',
+              'light-grafite': '#5E6259',
+              'light-regua': '#D8D6CB',
+              'light-tinta-verde': '#1C6B58',
+              'light-ferrugem': '#A93122',
+              'dark-papel': '#131512',
+              'dark-folha': '#1B1E1A',
+              'dark-tinta': '#EEEBE0',
+              'dark-on-tinta': '#131512',
+              'dark-grafite': '#A7AC9F',
+              'dark-regua': '#343830',
+              'dark-tinta-verde': '#6FD0B6',
+              'dark-ferrugem': '#FF9180',
+            },
+            borderRadius: {
+              tag: '4px',
+              control: '8px',
+              card: '10px',
+              full: '9999px',
+            },
+            spacing: {
+              'space-1': '4px',
+              'space-2': '8px',
+              'space-3': '12px',
+              'space-4': '16px',
+              'space-5': '20px',
+              'space-6': '24px',
+              'space-8': '32px',
+            },
+            fontFamily: {
+              wordmark: ['"system-ui"', 'sans-serif'],
+              body: ['"system-ui"', 'sans-serif'],
+              title: ['"system-ui"', 'sans-serif'],
+              btn: ['"system-ui"', 'sans-serif'],
+              notice: ['"system-ui"', 'sans-serif'],
+              mono: ['"ui-monospace"', 'monospace'],
+            },
+            fontSize: {
+              wordmark: ['18px', { lineHeight: '24px', fontWeight: '700' }],
+              'wordmark-mobile': ['16px', { lineHeight: '20px', fontWeight: '700' }],
+              'body-lg': ['16px', { lineHeight: '1.6', fontWeight: '400' }],
+              'title-inline': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+              'btn-desktop': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+              'btn-mobile': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+              notice: ['14px', { lineHeight: '20px', fontWeight: '400' }],
+              'tag-mono': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            },
+            transitionDuration: {
+              'state-change': '120ms',
+            },
+            transitionDelay: {
+              'state-change': '0ms',
+            },
+            transitionTimingFunction: {
+              'state-change': 'ease-out',
+            },
+          },
+        },
+      };
+      if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+  </head>
+  <body class="bg-light-papel text-light-tinta font-body antialiased">
+    <div
+      class="min-h-[1024px] bg-light-papel text-light-tinta"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <!-- Cabeçalho fixo desktop (64 px) -->
+      <header
+        class="fixed top-0 inset-x-0 z-20 h-[64px] bg-light-papel border-b border-light-regua"
+      >
+        <div
+          class="max-w-[48rem] mx-auto h-full px-space-6 flex items-center justify-between gap-space-4"
+        >
+          <div class="flex items-center gap-space-3">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 28 28"
+              fill="none"
+              aria-hidden="true"
+              class="shrink-0"
+            >
+              <rect
+                x="2.5"
+                y="2.5"
+                width="23"
+                height="23"
+                rx="5"
+                class="stroke-light-tinta"
+                stroke-width="1.75"
+              ></rect>
+              <line
+                x1="7"
+                y1="9"
+                x2="17"
+                y2="9"
+                class="stroke-light-tinta"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              ></line>
+              <line
+                x1="7"
+                y1="14"
+                x2="21"
+                y2="14"
+                class="stroke-light-grafite"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              ></line>
+              <line
+                x1="7"
+                y1="19"
+                x2="14"
+                y2="19"
+                class="stroke-light-tinta-verde"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              ></line>
+            </svg>
+            <span
+              data-design-text-token="wordmark"
+              class="font-wordmark text-wordmark text-light-tinta"
+              >Promptador</span
+            >
+          </div>
+
+          <nav aria-label="Ações principais" class="flex items-center gap-space-3">
+            <a
+              href="#github"
+              data-design-text-token="btn-desktop"
+              class="inline-flex items-center min-h-[36px] px-space-2 font-btn text-btn-desktop text-light-tinta underline underline-offset-4 rounded-control hover:text-light-tinta-verde transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+              >GitHub</a
+            >
+
+            <!-- COMPONENT: button-ghost-with-icon -->
+            <button
+              data-component-id="button-ghost-with-icon"
+              data-component-type="button"
+              data-component-variant="tertiary"
+              type="button"
+              class="inline-flex items-center justify-center gap-space-2 min-h-[36px] px-space-3 py-space-2 rounded-control bg-transparent text-light-tinta border border-light-grafite font-btn text-btn-desktop transition-colors duration-state-change ease-state-change hover:bg-light-folha focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
+              <span data-design-text-token="btn-desktop">Instalar app</span>
+            </button>
+
+            <!-- COMPONENT: button-icon -->
+            <button
+              data-component-id="button-icon"
+              data-component-type="button"
+              data-component-variant="icon"
+              type="button"
+              aria-label="Alternar para tema escuro"
+              class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-control text-light-tinta border border-transparent hover:bg-light-folha hover:border-light-regua transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </button>
+
+            <!-- COMPONENT: button-primary -->
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="button"
+              class="inline-flex items-center justify-center min-h-[36px] px-space-4 py-space-2 rounded-control bg-light-tinta text-light-on-tinta font-btn text-btn-desktop transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+            >
+              <span data-design-text-token="btn-desktop">Copiar resultado</span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Conteúdo principal em coluna única -->
+      <main class="max-w-[48rem] mx-auto pt-[88px] pb-space-8 px-space-6 flex flex-col gap-space-6">
+        <!-- Barra de adição -->
+        <section aria-label="Adicionar nova sessão">
+          <form class="flex items-start gap-space-3" onsubmit="return false;">
+            <div
+              data-component-id="input-field-text"
+              data-component-type="input-field"
+              data-component-variant="text"
+              class="flex-1"
+            >
+              <label
+                for="nova-sessao-01"
+                class="sr-only font-notice text-notice"
+                data-design-text-token="notice"
+                >Título da nova sessão</label
+              >
+              <input
+                id="nova-sessao-01"
+                type="text"
+                placeholder="Título da nova sessão"
+                class="w-full min-h-[40px] px-space-3 py-space-2 rounded-control bg-light-folha border border-light-grafite font-body text-body-lg text-light-tinta placeholder:text-light-grafite focus:border-light-tinta-verde focus:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+              />
+            </div>
+            <!-- COMPONENT: button-with-icon -->
+            <button
+              data-component-id="button-with-icon"
+              data-component-type="button"
+              data-component-variant="with-icon"
+              type="submit"
+              class="inline-flex items-center justify-center gap-space-2 min-h-[40px] px-space-4 py-space-2 rounded-control bg-light-tinta text-light-on-tinta font-btn text-btn-desktop transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde shrink-0"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+              <span data-design-text-token="btn-desktop">Adicionar</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Lista de sessões -->
+        <section aria-label="Sessões do prompt" class="flex flex-col gap-space-3">
+          <!-- Cartão 1: Vaga 1 (expandido) -->
+          <article
+            data-component-id="card-session-expanded"
+            data-component-type="card"
+            data-component-variant="outlined"
+            class="bg-light-folha border border-light-regua rounded-card overflow-hidden"
+          >
+            <header class="flex items-center gap-space-2 px-space-4 py-space-3">
+              <span
+                class="inline-flex items-center justify-center w-[24px] h-[36px] text-light-grafite cursor-grab"
+                aria-hidden="true"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <circle cx="9" cy="6" r="1.5"></circle>
+                  <circle cx="15" cy="6" r="1.5"></circle>
+                  <circle cx="9" cy="12" r="1.5"></circle>
+                  <circle cx="15" cy="12" r="1.5"></circle>
+                  <circle cx="9" cy="18" r="1.5"></circle>
+                  <circle cx="15" cy="18" r="1.5"></circle>
+                </svg>
+              </span>
+              <button
+                type="button"
+                aria-expanded="true"
+                aria-label="Recolher sessão Vaga 1"
+                class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-control text-light-tinta hover:bg-light-papel transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <h2
+                class="font-title text-title-inline text-light-tinta flex-1"
+                data-design-text-token="title-inline"
+              >
+                Vaga 1
+              </h2>
+              <code
+                class="px-space-2 py-space-1 rounded-tag bg-light-papel text-light-tinta-verde font-mono text-tag-mono"
+                data-design-text-token="tag-mono"
+                >vaga_1</code
+              >
+              <button
+                type="button"
+                aria-label="Remover sessão Vaga 1"
+                class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-control text-light-grafite hover:text-light-ferrugem hover:bg-light-papel transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path
+                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                  ></path>
+                </svg>
+              </button>
+            </header>
+            <div class="border-t border-light-regua px-space-4 py-space-3">
+              <label
+                for="conteudo-vaga-1"
+                class="sr-only font-notice text-notice"
+                data-design-text-token="notice"
+                >Conteúdo da sessão Vaga 1</label
+              >
+              <textarea
+                id="conteudo-vaga-1"
+                rows="2"
+                placeholder="Escreva o conteúdo desta sessão…"
+                class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-light-tinta placeholder:text-light-grafite focus:ring-0 resize-y"
+                data-design-text-token="body-lg"
+              >
+Buscamos pessoa desenvolvedora front-end pleno com domínio de HTML semântico e acessibilidade WCAG AA.
+Atuação remota em equipe de produto, com foco em interfaces leves e manutenção contínua.</textarea>
+            </div>
+          </article>
+
+          <!-- Cartão 2: Ação & Reação (colapsado) -->
+          <article
+            data-component-id="card-session-collapsed"
+            data-component-type="card"
+            data-component-variant="outlined"
+            class="bg-light-folha border border-light-regua rounded-card overflow-hidden"
+          >
+            <header class="flex items-center gap-space-2 px-space-4 py-space-3">
+              <span
+                class="inline-flex items-center justify-center w-[24px] h-[36px] text-light-grafite cursor-grab"
+                aria-hidden="true"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <circle cx="9" cy="6" r="1.5"></circle>
+                  <circle cx="15" cy="6" r="1.5"></circle>
+                  <circle cx="9" cy="12" r="1.5"></circle>
+                  <circle cx="15" cy="12" r="1.5"></circle>
+                  <circle cx="9" cy="18" r="1.5"></circle>
+                  <circle cx="15" cy="18" r="1.5"></circle>
+                </svg>
+              </span>
+              <button
+                type="button"
+                aria-expanded="false"
+                aria-label="Expandir sessão Ação &amp; Reação"
+                class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-control text-light-tinta hover:bg-light-papel transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+              <h2
+                class="font-title text-title-inline text-light-tinta flex-1"
+                data-design-text-token="title-inline"
+              >
+                Ação &amp; Reação
+              </h2>
+              <code
+                class="px-space-2 py-space-1 rounded-tag bg-light-papel text-light-tinta-verde font-mono text-tag-mono"
+                data-design-text-token="tag-mono"
+                >acao_reacao</code
+              >
+              <button
+                type="button"
+                aria-label="Remover sessão Ação &amp; Reação"
+                class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-control text-light-grafite hover:text-light-ferrugem hover:bg-light-papel transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path
+                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                  ></path>
+                </svg>
+              </button>
+            </header>
+          </article>
+
+          <!-- Cartão 3: Pós-venda (expandido vazio) -->
+          <article
+            data-component-id="card-session-expanded"
+            data-component-type="card"
+            data-component-variant="outlined"
+            class="bg-light-folha border border-light-regua rounded-card overflow-hidden"
+          >
+            <header class="flex items-center gap-space-2 px-space-4 py-space-3">
+              <span
+                class="inline-flex items-center justify-center w-[24px] h-[36px] text-light-grafite cursor-grab"
+                aria-hidden="true"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <circle cx="9" cy="6" r="1.5"></circle>
+                  <circle cx="15" cy="6" r="1.5"></circle>
+                  <circle cx="9" cy="12" r="1.5"></circle>
+                  <circle cx="15" cy="12" r="1.5"></circle>
+                  <circle cx="9" cy="18" r="1.5"></circle>
+                  <circle cx="15" cy="18" r="1.5"></circle>
+                </svg>
+              </span>
+              <button
+                type="button"
+                aria-expanded="true"
+                aria-label="Recolher sessão Pós-venda"
+                class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-control text-light-tinta hover:bg-light-papel transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <h2
+                class="font-title text-title-inline text-light-tinta flex-1"
+                data-design-text-token="title-inline"
+              >
+                Pós-venda
+              </h2>
+              <code
+                class="px-space-2 py-space-1 rounded-tag bg-light-papel text-light-tinta-verde font-mono text-tag-mono"
+                data-design-text-token="tag-mono"
+                >pos_venda</code
+              >
+              <button
+                type="button"
+                aria-label="Remover sessão Pós-venda"
+                class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-control text-light-grafite hover:text-light-ferrugem hover:bg-light-papel transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tinta-verde"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path
+                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                  ></path>
+                </svg>
+              </button>
+            </header>
+            <div class="border-t border-light-regua px-space-4 py-space-3">
+              <label
+                for="conteudo-pos-venda"
+                class="sr-only font-notice text-notice"
+                data-design-text-token="notice"
+                >Conteúdo da sessão Pós-venda</label
+              >
+              <textarea
+                id="conteudo-pos-venda"
+                rows="3"
+                placeholder="Escreva o conteúdo desta sessão…"
+                class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-light-tinta placeholder:text-light-grafite focus:ring-0 resize-y"
+                data-design-text-token="body-lg"
+              ></textarea>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
