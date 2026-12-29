@@ -2,9 +2,9 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo 02 (evolução) em planejamento — Fase 6 (plano de etapas e roteiro de marco)
+- **Estado:** ciclo 02 (evolução) em planejamento — Fase 6 (plano e roteiro M3 em revisão)
 - **Escopo do ciclo 02:** corrigir RF-17, RF-18 e RF-19 (C-E2/C-E3), redesign visual completo (RF-20) com nova marca e botão "Instalar app"; alterações de RF-04 (pressão contínua) e RF-08 (hífen vira `_`).
-- **Próximo passo:** confirmar os marcos e aprovar o plano de etapas e o roteiro do marco.
+- **Próximo passo:** confirmar C-E3 como marco M3 e aprovar o plano de etapas e o roteiro `docs/testes/marco-03.md`.
 - **Linha de base (ciclo 02):** `npm run ci` verde em 2026-12-29.
 - **Atualizado em:** 2026-12-29
 
