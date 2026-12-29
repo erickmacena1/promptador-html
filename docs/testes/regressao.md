@@ -1,6 +1,6 @@
 # Roteiro de regressão humana — promptador-html
 
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Data:** 2026-12-29
 - **Status:** vigente
 - **Referências:** `docs/01-especificacao.md` v1.6, `docs/02-interfaces.md` v2.0, `docs/03-arquitetura.md` v1.4, `docs/05-qualidade-e-testes.md` v1.4
@@ -9,16 +9,16 @@
 
 Validar manualmente os fluxos críticos do app no estado final: sessões, sugestões, saída e cópia, tema, persistência, resiliência, reordenação, responsividade mobile, segurança, acessibilidade e publicação.
 
-- Cobre os fluxos J-01 a J-05 da especificação e o contrato visual e de interação do ciclo 02 (RF-04, RF-08, RF-17, RF-18 e RF-20).
-- **Fora deste roteiro:** RF-19/CS-07 (PWA/J-06), pendente de implementação em C-E3; ver `docs/01-especificacao.md` §11 e `PROGRESS.md`.
+- Cobre os fluxos J-01 a J-06 da especificação e o contrato visual e de interação do ciclo 02 (RF-04, RF-08, RF-17, RF-18, RF-19 e RF-20).
+- O PWA (J-06, RF-19, CS-07) é coberto pelo Bloco J em `http://localhost:8080/`/Pages HTTPS; a instalação real em dispositivo e o prompt nativo ficam registrados quando houver Chrome Android/desktop disponível (ver `docs/testes/marco-03.md`).
 - Este roteiro não registra resultados de execuções anteriores; a cada execução, registre o resultado no relatório da entrega/ciclo e na tabela de validações do `PROGRESS.md`.
 
 ## 2. Ambiente e dados de teste
 
 - **Sistema/navegadores:** Chrome ou Edge recente (obrigatório); Firefox recente (obrigatório); Safari (best-effort); mobile Android ou emulação móvel com toque.
-- **Origens:** `dist/index.html` via `file://` e URL do GitHub Pages (<https://erickmacena1.github.io/promptador-html/>).
-- **DevTools:** Console, Network, Application → Local Storage, Elements e emulação de viewport/`pointer: coarse`/`fine`.
-- **Build:** registrar commit e build testados no relatório da execução.
+- **Origens:** `dist/promptador.html` via `file://` (cópia autocontida), `dist/index.html` via servidor local em `http://localhost:8080/` (contexto seguro do PWA, por exemplo `python3 -m http.server 8080` na pasta `dist/`) e URL do GitHub Pages (<https://erickmacena1.github.io/promptador-html/>).
+- **DevTools:** Console, Network, Application → Local Storage, Manifest, Service Workers, Cache Storage, Elements e emulação de viewport/`pointer: coarse`/`fine`/Offline.
+- **Build:** registrar commit, build e versão de cache (`promptador-html-<hash>`) testados no relatório da execução; `npm run build` gera `dist/index.html`, `dist/promptador.html`, `dist/manifest.webmanifest`, `dist/sw.js` e `dist/icons/`.
 - **Dados de teste:** usar apenas dados sintéticos, nunca conteúdo real ou sensível.
 
 | ID  | Título          | Conteúdo                        | Observação       |
@@ -40,7 +40,7 @@ Validar manualmente os fluxos críticos do app no estado final: sessões, sugest
 
 | # | Ação | Resultado esperado |
 | --- | --- | --- |
-| A1 | Abrir `dist/index.html` via `file://`; limpar a chave `promptador-html:state:v1` no DevTools e recarregar | Estado vazio; cabeçalho desktop com marca "Sinal de prova" inline em SVG (28 px) e "Promptador"; link "GitHub" à direita e nenhum rodapé; botão "Copiar resultado" desabilitado com dica "Nada para copiar" à esquerda; console sem erros; nenhuma requisição externa |
+| A1 | Abrir `dist/promptador.html` via `file://`; limpar a chave `promptador-html:state:v1` no DevTools e recarregar | Estado vazio; cabeçalho desktop com marca "Sinal de prova" inline em SVG (28 px) e "Promptador"; link "GitHub" à direita e nenhum rodapé; botão "Copiar resultado" desabilitado com dica "Nada para copiar" à esquerda; sem referências PWA, sem botão "Instalar app" e sem erro não tratado do service worker; console sem erros; nenhuma requisição externa |
 | A2 | Adicionar T1–T5 | Cinco cartões na ordem, com a identidade visual "folha de prova"; etiquetas `vaga_1`, `a_seguir`, `acao_reacao`, `s_1_passo`, `pos_venda`; foco vai para o conteúdo |
 | A3 | Focar o campo "Título da nova sessão" e abrir as sugestões | "Vaga 1", "A seguir", "Ação & Reação", "1º Passo" e "Pós-venda" aparecem no `datalist` |
 | A4 | Adicionar T6 e T7 | Cartões aparecem, mas não entram na saída |
@@ -179,10 +179,10 @@ location.reload();
 | --- | --- | --- |
 | F1 | Conferir T4 (`<script>`) | Nenhum alerta; conteúdo exibido como texto |
 | F2 | Adicionar X1 com `<img src=x onerror=alert(1)>` | Nenhum alerta; conteúdo exibido como texto |
-| F3 | Network | Nenhuma requisição externa; somente o documento e recursos locais/inline |
-| F4 | Console | Nenhuma violação de CSP; nenhum erro não tratado |
+| F3 | Network | Nenhuma requisição externa; somente o documento, manifest, service worker, ícones e cache local da mesma origem (em `file://`, apenas o documento); nenhum dado do usuário no cache |
+| F4 | Console | Nenhuma violação de CSP; nenhum erro não tratado; em `file://` o registro do service worker é ignorado sem erro |
 | F5 | Application → Local Storage | Apenas a chave `promptador-html:state:v1`; JSON esperado; nenhum segredo |
-| F6 | Inspecionar o `dist` (view-source) | CSP com hashes presente; sem `unsafe-inline`/`unsafe-eval`; nenhuma URL externa além da URL aprovada do link "GitHub", que aparece uma única vez no HTML e não há rodapé |
+| F6 | Inspecionar o `dist` (view-source) | CSP com hashes presente, incluindo `manifest-src 'self'`, `worker-src 'self'`, `img-src 'self' data:` e `connect-src 'none'`, sem `unsafe-inline`/`unsafe-eval`; `dist/` contém manifest, `sw.js` e `icons/`; `dist/index.html` referencia manifest/favicons e `dist/promptador.html` não tem referências PWA; nenhuma URL externa além da URL aprovada do link "GitHub", que aparece uma única vez no HTML e não há rodapé |
 | F7 | Clipboard bloqueado (se possível simular) | Mensagem de erro clara; app continua utilizável |
 | F8 | CI do commit | Lint, format, testes, build, audit e gitleaks verdes |
 | F9 | Inspecionar o link "GitHub" no desktop e no menu mobile | Rótulo exato "GitHub", sem ícone; `href="https://github.com/erickmacena1/promptador-html"`, `target="_blank"` e `rel="noopener noreferrer"`; abre em nova aba; mesmo link sem duplicar a URL no HTML |
@@ -197,17 +197,18 @@ location.reload();
 | G4 | Usar a seta ↓ em T1 para movê-la após T3 e recarregar | Ordem alterada na tela e na saída; ordem persiste após reload |
 | G5 | No desktop (`1280×800`, `pointer: fine`) | Cabeçalho de 64 px com marca de 28 px, nome 18 px, "GitHub", tema e "Copiar resultado"; sem rodapé; handle de 6 pontos visível e arrastável; setas ocultas; sem scroll horizontal |
 | G6 | Testar 1920×1080 e zoom de 200% (viewport 640×400) | Conteúdo centralizado em coluna de até 48 rem em 1920; em 640×400 cabeçalho compacto de 56 px com menu; cartões em duas linhas; handle visível por `pointer: fine`; sem setas; layout estável, legível e sem rolagem horizontal |
-| G7 | Abrir o menu "Mais opções" no mobile | Painel ancorado abaixo do cabeçalho, alinhado à direita e deslocado 16 px, com largura de 264 px em 320 px; tarja com marca de 20 px e "Promptador"; item de tema, régua e link "GitHub" (sem "Instalar app" nesta etapa); foco inicial no primeiro item; ↑/↓ e Home/End percorrem os itens; Enter/Espaço acionam; Esc fecha e devolve o foco ao gatilho; tocar ou clicar fora fecha; abrir não altera a altura do cabeçalho |
+| G7 | Abrir o menu "Mais opções" no mobile | Painel ancorado abaixo do cabeçalho, alinhado à direita e deslocado 16 px, com largura de 264 px em 320 px; tarja com marca de 20 px e "Promptador"; item de tema, "Instalar app" (quando o navegador permitir; oculto caso contrário, sem espaço vazio extra), régua e link "GitHub"; foco inicial no primeiro item; ↑/↓ e Home/End percorrem os itens; Enter/Espaço acionam; Esc fecha e devolve o foco ao gatilho; tocar ou clicar fora fecha; abrir não altera a altura do cabeçalho |
 
 ## 10. Bloco H — Pages e navegadores
 
 | # | Ação | Resultado esperado |
 | --- | --- | --- |
-| H1 | Abrir a URL do Pages | App carrega em HTTPS; mesma versão do commit testado |
-| H2 | Adicionar uma sessão, copiar e recarregar no Pages | Funciona; dados persistem nessa origem |
-| H3 | Comparar `file://` e Pages | Os dados são independentes (origens diferentes); comportamento esperado |
+| H1 | Abrir a URL do Pages | App carrega em HTTPS; mesma versão do commit testado; manifest carregado e service worker registrado/ativo na mesma origem |
+| H2 | Adicionar uma sessão, copiar e recarregar no Pages | Funciona; dados persistem nessa origem e são compartilhados com o app instalado |
+| H3 | Comparar `file://` (`dist/promptador.html`) e Pages (`dist/index.html`) | Os dados são independentes (origens diferentes); `file://` funciona sem PWA; comportamento esperado |
 | H4 | Repetir A2, A10 (ponteiro), A11 (teclado), B1, B5, B7, C1, G2–G4 e G7 no Firefox, em perfil/origem limpo | Comportamento equivalente ao Chromium (no bloco G, usar emulação ou dispositivo móvel disponível) |
 | H5 | Repetir o fluxo principal no Safari, se disponível | Best-effort; registrar diferenças |
+| H6 | Em Chrome Android (quando possível: HTTPS do Pages ou `adb reverse` para `localhost`), abrir o app, instalar pelo botão ou mecanismo do navegador e testar offline | Instalação disponível quando o navegador permite; botão/linha "Instalar app" aciona o prompt nativo e some após instalar; versão instalada abre offline com os dados da origem; registrar o que não puder ser executado |
 
 ## 11. Bloco I — Acessibilidade e visual
 
@@ -216,27 +217,43 @@ location.reload();
 | I1 | Navegar por Tab/Shift+Tab e pelo teclado | Foco visível; ordem lógica; botões com Enter/Espaço; campos rotulados; menu mobile operável por teclado; lixeira por teclado abre a confirmação nativa; sem armadilha de foco |
 | I2 | Conferir contraste nos dois temas | Texto, controles, foco, tags e mensagens de erro legíveis (AA); foco distinguível em Tinta-verde |
 | I3 | Conferir os estados visuais | Vazio, preenchido, colapsado, arrastando, copiado, erro de título, menu aberto, pressão contínua da lixeira (anel), aviso de corrupção e aviso de armazenamento |
-| I4 | Conferir a etiqueta de tag e as mensagens | Textos exatos conforme `docs/02-interfaces.md` §4, incluindo "Informe um título com pelo menos uma letra ou número.", "Nada para copiar", "Segure para remover", "Mais opções", "Alternar para tema escuro/claro" e "Copiado!"; nada cortado ou sobreposto |
+| I4 | Conferir a etiqueta de tag e as mensagens | Textos exatos conforme `docs/02-interfaces.md` §4, incluindo "Informe um título com pelo menos uma letra ou número.", "Nada para copiar", "Segure para remover", "Mais opções", "Instalar app", "Alternar para tema escuro/claro" e "Copiado!"; nada cortado ou sobreposto |
 | I5 | Alternar o tema e observar a marca | Variante clara/escura da marca inline muda no cabeçalho e na tarja do menu sem imagem ou requisição externa |
 | I6 | Emular `prefers-reduced-motion: reduce` | Transição do chevron e animação de abertura do menu removidas; foco e feedback de pressão contínua continuam visíveis |
 
-## 12. Checklist de segurança
+## 12. Bloco J — PWA, instalação, offline e atualização
 
-- [ ] Nenhuma requisição de rede no DevTools (Network vazio, exceto o documento).
-- [ ] CSP presente no `dist/`, sem violações no console.
+| # | Ação | Resultado esperado |
+| --- | --- | --- |
+| J1 | Rodar `npm run build` e conferir `dist/` | `index.html`, `promptador.html`, `manifest.webmanifest`, `sw.js` e `icons/` com os ícones aprovados; `index.html` referencia manifest/favicons locais e `promptador.html` não tem referências PWA; HTMLs diferem só nas referências PWA do `<head>`; CSP com hashes e diretivas do PWA; build determinístico |
+| J2 | Servir `dist/` em `http://localhost:8080/`, abrir `index.html` no Chrome/Edge desktop e limpar cache/dados do site | App carrega em contexto seguro; DevTools → Application → Manifest mostra `name`, `short_name`, `lang` pt-BR, `start_url`/`scope`, `display: standalone`, cores Papel/Tinta e ícones 192/512 `any`, `maskable` e `monochrome`; Console sem violações de CSP; Network somente com recursos locais da mesma origem |
+| J3 | Conferir Application → Service Workers e Cache Storage | `sw.js` registrado, ativo e controlando a página; cache `promptador-html-<hash>` criado com `index.html`, manifest e ícones do app shell; nenhum dado do usuário no cache; `localStorage` contém apenas a chave do app |
+| J4 | Recarregar com DevTools → Network → Offline e operar o app | App carrega do cache, continua operável (adicionar, editar, tema, copiar, persistir) e sem erros no console; voltar a rede ligada; navegação por `/` offline também resolve pelo cache |
+| J5 | Conferir e acionar "Instalar app" no desktop e no mobile | Botão no cabeçalho desktop (entre "GitHub" e tema) e linha no menu mobile (entre tema e a régua) aparecem somente quando o navegador permite instalar; acionar abre o prompt nativo e fecha o menu mobile; após instalar ou em `display-mode: standalone` ficam ocultos, sem reservar espaço nem exibir mensagens; sem suporte/evento permanecem ocultos; comparar com as capturas `01-*` e `05-*` |
+| J6 | Simular atualização: gerar novo build com hash de cache diferente, servir em `localhost` e recarregar/reabrir | O novo `sw.js` instala e ativa, o cache antigo é removido no `activate`, a próxima abertura/recarga usa a versão nova e não há aviso na interface |
+| J7 | Abrir `dist/index.html` e `dist/promptador.html` por `file://` | Sem erro não tratado no registro do service worker; `promptador.html` funciona autocontido, sem manifest/service worker e sem requisições externas |
+| J8 | Em Chrome Android/desktop real (quando disponível), repetir instalação, abertura offline e atualização | Instalação pelo botão ou mecanismo do navegador; versão instalada funciona offline e compartilha o `localStorage` da origem; registrar o que não puder ser verificado |
+
+## 13. Checklist de segurança
+
+- [ ] Nenhuma requisição externa no DevTools; somente o documento, recursos locais/inline, manifest, service worker, ícones e cache local da mesma origem (em `file://`, apenas o documento).
+- [ ] CSP presente no `dist/`, sem violações no console; `manifest-src 'self'`, `worker-src 'self'`, `img-src 'self' data:`, `connect-src 'none'` e sem `unsafe-inline`/`unsafe-eval`.
 - [ ] `<script>` e `<img onerror>` de teste não executam.
 - [ ] `localStorage` contém apenas a chave e o JSON esperados; nenhum segredo.
 - [ ] Corrupção do `localStorage` gera estado vazio + aviso.
 - [ ] Cópia funciona e o fallback/erro é exibido quando bloqueado.
 - [ ] Nenhuma URL externa além do link "GitHub" aprovado (uso único no HTML).
+- [ ] Service worker registrado apenas em contexto seguro; em `file://` sem erro não tratado; cache só de recursos locais da mesma origem e sem dados do usuário.
+- [ ] Manifest e ícones locais presentes em `dist/` (192/512 `any`, `maskable` e `monochrome`); `dist/promptador.html` sem referências PWA.
 - [ ] `npm audit` e gitleaks verdes no CI.
 - [ ] Pages em HTTPS, sem conteúdo misto.
 - [ ] Nenhuma dependência nova sem aprovação.
 
-## 13. Checklist visual e de acessibilidade
+## 14. Checklist visual e de acessibilidade
 
 - [ ] Cabeçalho desktop/mobile, menu "Mais opções" e tarja de identidade conforme as capturas.
 - [ ] Marca inline nos dois temas e link "GitHub" no cabeçalho/menu, sem rodapé.
+- [ ] Botão/linha "Instalar app" aparece somente quando instalável, oculto quando instalado/sem suporte, sem reservar espaço.
 - [ ] Estado vazio claro/escuro e botão copiar desabilitado com dica.
 - [ ] Cartões, etiqueta da tag, toast e erro conforme a identidade "folha de prova" nos dois temas.
 - [ ] Remoção por pressão contínua de 600 ms com anel em Ferrugem e cancelamentos; teclado/AT com confirmação nativa.
