@@ -34,8 +34,8 @@ Projeto de porte **Pequeno**, organizado em ciclos com etapas e marcos. A numera
 
 ## 5. Ciclo 02 — em planejamento (correções pendentes e redesign)
 
-- **Requisitos:** RF-17, RF-18 e RF-19 alterados; RF-20 (redesign visual completo) novo; CS-07 e CS-08 alterados; CS-09 novo.
-- **Interface e marca:** redesign de todas as telas e marca (Fase 3, designer), com contrato em `docs/02-interfaces.md`, `docs/design/estilo-base.md` e capturas substituídas; textos e mensagens atuais mantidos; posições do link "GitHub" e do botão "Instalar app" definidas pelo design.
+- **Requisitos:** RF-04, RF-08, RF-17, RF-18 e RF-19 alterados; RF-20 (redesign visual completo) novo; CS-07 e CS-08 alterados; CS-09 novo.
+- **Interface e marca:** redesign de todas as telas e marca (Fase 3, designer), consolidado em `docs/02-interfaces.md` v2.0 e `docs/design/estilo-base.md` v2.0, com 12 capturas novas e 4 antigas marcadas como substituídas; textos atuais mantidos com ajustes aprovados (rótulo "Alternar para tema escuro/claro", "Mais opções", "Segure para remover"); link "GitHub" no cabeçalho/menu e botão "Instalar app" condicional.
 - **Módulos e arquivos:** `index.html` (logo SVG inline, link GitHub, botão Instalar, manifest/favicon), `styles.css` (nova identidade visual), `src/app.js` (novo DOM, instalação e registro do service worker em contexto seguro), novos `manifest.webmanifest`, `sw.js` e ícones do PWA, `scripts/build.mjs` (artefatos laterais, cache versionado e CSP), testes de build/segurança/PWA; domínio e persistência sem mudança de regra; o CI/Pages já publica todo o `dist/`.
 - **Conflitos e ADRs:** ADR-007 (novo) substitui ADR-002 e ADR-005 quanto ao HTML único e idêntico; ADR-006 permanece Vigente. A CSP ganha `manifest-src 'self'`, `worker-src 'self'` e `img-src 'self' data:`; os testes estáticos ganham exceções estreitas para o link "GitHub" (RF-18) e para o `fetch` local do service worker.
 - **Compatibilidade:** chave e formato do `localStorage` intactos, sem migração; `file://` continua funcionando offline; `promptador.html` segue autocontido; dados de `file://` e do Pages permanecem separados; dados do Pages valem para o app instalado.

@@ -2,9 +2,9 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo 02 (evolução) — aguardando design (telas)
-- **Escopo do ciclo 02:** corrigir RF-17, RF-18 e RF-19 (C-E2/C-E3), redesign visual completo (RF-20) com nova marca e botão "Instalar app".
-- **Próximo passo:** revisar/aprovar o briefing e executar a skill `designer` em sessão nova.
+- **Estado:** ciclo 02 (evolução) em planejamento — Fase 3 (design consolidado em revisão)
+- **Escopo do ciclo 02:** corrigir RF-17, RF-18 e RF-19 (C-E2/C-E3), redesign visual completo (RF-20) com nova marca e botão "Instalar app"; alterações de RF-04 (pressão contínua) e RF-08 (hífen vira `_`).
+- **Próximo passo:** aprovação da consolidação do design; depois seguir para a Fase 4 (arquitetura/tecnologias).
 - **Linha de base (ciclo 02):** `npm run ci` verde em 2026-12-29.
 - **Atualizado em:** 2026-12-29
 

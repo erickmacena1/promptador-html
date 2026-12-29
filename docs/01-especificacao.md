@@ -1,8 +1,8 @@
 # 01 — Especificação: promptador-html
 
-- **Versão:** 1.5
+- **Versão:** 1.6
 - **Data:** 2026-12-29
-- **Status:** aprovada
+- **Status:** em revisão
 - **Porte:** Pequeno
 
 ## 1. Problema
@@ -39,11 +39,11 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 | RF-01 | Adicionar sessão exigindo título não vazio; o campo de título oferece sugestões dos títulos já usados no prompt atual. |
 | RF-02 | Editar o título de uma sessão existente; a tag correspondente é recalculada. |
 | RF-03 | Editar o conteúdo da sessão em texto livre multilinha. |
-| RF-04 | Remover sessão. |
+| RF-04 | Remover sessão: no ponteiro (mouse ou toque), pressionar e segurar a lixeira por 600 ms com indicador visual remove imediatamente (soltar antes, mover mais de 8 px, rolar ou cancelar interrompe sem remover); por teclado ou tecnologia assistiva, confirmação nativa do navegador. |
 | RF-05 | Reordenar sessões arrastando pela UI (mouse) ou usando botões de seta (mobile); a nova ordem é persistida. |
 | RF-06 | Colapsar e expandir cada sessão; o estado é persistido. |
 | RF-07 | Gerar e copiar a saída completa: uma tag por sessão, em bloco multilinha, com uma linha em branco entre sessões, na ordem visual. |
-| RF-08 | Converter título em tag: minúsculas; sem acentos; pontuação removida; espaços viram `_`; `_` repetidos são colapsados; `_` nas extremidades são removidos; prefixo `s_` se o resultado começar com dígito. Ex.: "Vaga 1" → `vaga_1`; "Ação & Reação" → `acao_reacao`; "1º Passo" → `s_1_passo`; "_vaga_" → `vaga`. Se o slug resultar vazio, o título é rejeitado com aviso. |
+| RF-08 | Converter título em tag: minúsculas; sem acentos; hífen (`-`) vira `_`; demais pontuações removidas; espaços viram `_`; `_` repetidos são colapsados; `_` nas extremidades são removidos; prefixo `s_` se o resultado começar com dígito. Ex.: "Vaga 1" → `vaga_1`; "Ação & Reação" → `acao_reacao`; "1º Passo" → `s_1_passo`; "Pós-venda" → `pos_venda`; "_vaga_" → `vaga`. Se o slug resultar vazio, o título é rejeitado com aviso. |
 | RF-09 | Permitir títulos repetidos; tags iguais podem aparecer na saída. |
 | RF-10 | Omitir da saída sessões com conteúdo vazio ou só com espaços. |
 | RF-11 | Copiar o conteúdo literalmente, sem escaping de `<`, `>` e `&`. |
@@ -55,7 +55,7 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 | RF-17 | Nova marca (logo/ícone) gerada a partir de prompt fornecido pelo agente, integrada como SVG inline no cabeçalho e como favicon e ícones do manifest do PWA. |
 | RF-18 | Atribuição discreta ao GitHub: link de texto com rótulo "GitHub" para o repositório do usuário, em nova aba, integrado à interface sem barra de rodapé; posição definida pelo design. |
 | RF-19 | Instalação como PWA: manifest, service worker cache-first e cache offline; botão "Instalar app" exibido apenas quando o navegador permitir a instalação (oculto quando já instalado ou sem suporte), sem prejuízo do mecanismo próprio do navegador; Chrome Android e desktop; versão instalada funciona offline; atualização automática na próxima abertura/recarga. |
-| RF-20 | Redesign visual completo: nova identidade visual (marca, paleta, tipografia, layout e componentes) aplicada a todas as telas e estados, desktop e mobile, temas claro e escuro, mantendo RF-01 a RF-19, acessibilidade e os textos/mensagens atuais. |
+| RF-20 | Redesign visual completo: nova identidade visual (marca, paleta, tipografia, layout e componentes) aplicada a todas as telas e estados, desktop e mobile, temas claro e escuro, mantendo RF-01 a RF-19, acessibilidade e os textos/mensagens aprovados em `docs/02-interfaces.md` §4. |
 
 ## 6. Requisitos não funcionais
 
@@ -93,7 +93,7 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 - **P-08:** Mobile e desktop têm a mesma prioridade de suporte.
 - **P-09:** A instalação PWA exige HTTPS (satisfeito pelo GitHub Pages) e service worker.
 - **P-10:** A marca/ícone serão gerados por ferramenta de IA, com prompt fornecido pelo agente.
-- **P-11:** O redesign cobre todas as telas, estados, temas e tamanhos; layout e identidade visual são definidos pelo designer, preservando textos/mensagens atuais e RF-01 a RF-19.
+- **P-11:** O redesign cobre todas as telas, estados, temas e tamanhos; layout e identidade visual são definidos pelo designer, preservando RF-01 a RF-19 e os textos/mensagens atuais com os ajustes aprovados neste ciclo: remoção por pressão contínua (RF-04), hífen em tag (RF-08), rótulo de tema "Alternar para tema escuro/claro", "Mais opções" e "Segure para remover".
 - **P-12:** O link "GitHub" (RF-18) aponta para `https://github.com/erickmacena1/promptador-html` em nova aba com `rel="noopener noreferrer"`; sem rodapé dedicado, com posição definida pelo design.
 - **P-13:** O PWA usa manifest e service worker nativos (ADR-006), com cache versionado por build e atualização automática na próxima abertura/recarga, sem aviso na interface.
 - **P-14:** O service worker atua em HTTPS (GitHub Pages) ou localhost; aberto por `file://`, o app continua funcionando offline como arquivo único, sem instalação PWA.

@@ -19,6 +19,12 @@ Arquivo de consulta; consultar apenas quando o usuário pedir. Não ler na abert
 - **Desfazer remoção (undo/histórico)** — Fase 2, 2026-12-06; motivo: a confirmação nativa cobre a remoção; undo exige histórico.
 - **Reordenar por teclado no desktop, substituindo o arrastar por mouse** — Fase 2, 2026-12-06; reavaliada no fechamento 01, 2026-12-29; motivo: arrastar no desktop tem uso pior e seria substituído por teclado.
 - **Reavaliar TypeScript se a complexidade crescer** — Fase 4, 2026-12-06; motivo: sem checagem de tipos no porte Pequeno.
-- **Remover sessão sem confirmação** — Fase 2, 2026-12-06; resgatada no fechamento 01, 2026-12-29; motivo: simplificar a remoção; a decisão vigente em `docs/02-interfaces.md` ainda exige confirmação nativa.
+- **Remover sessão sem confirmação** — Fase 2, 2026-12-06; resgatada no fechamento 01, 2026-12-29; motivo: simplificar a remoção; no ciclo 02, o ponteiro passou a remover por pressão contínua (RF-04), mantendo confirmação nativa por teclado/tecnologia assistiva.
+- **Barra inferior fixa ou botão flutuante de copiar no mobile** — Designer, ciclo 02, 2026-12-29; motivo: fora do escopo; o cabeçalho fixo mantém "Copiar resultado" acessível.
+- **Contagem de caracteres e prévia da saída** — Designer, ciclo 02, 2026-12-29; motivo: fora do escopo do redesign.
 
 ## Descartadas
+
+- **Retorno tátil (vibração) na pressão contínua** — Designer, ciclo 02, 2026-12-29; motivo: suporte inconsistente em navegadores; fora do escopo.
+- **Estilizar ou filtrar a lista de sugestões do `datalist`** — Designer, ciclo 02, 2026-12-29; motivo: manter o elemento nativo e o comportamento atual.
+- **Menu "Mais opções" no desktop** — Designer, ciclo 02, 2026-12-29; motivo: no desktop há espaço para ações inline com descoberta direta.
