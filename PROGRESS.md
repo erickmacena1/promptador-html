@@ -2,9 +2,11 @@
 
 - **Projeto:** promptador-html
 - **Porte:** Pequeno
-- **Estado:** ciclo 02 (evolução) — C-E3 (etapa-07, marco M3) aprovada (issue #17); PR #16 integrado em `ciclo-02` por squash e tag `marco-03` criada; desenvolvimento do ciclo concluído.
-- **Próximo passo:** invocar a skill `fechamento` em sessão nova na branch `ciclo-02`.
-- **Escopo do ciclo 02:** RF-04 (remoção por pressão contínua), RF-08 (hífen → `_`), RF-17 (marca), RF-18 (link GitHub sem rodapé), RF-19/CS-07 (PWA instalável, cache offline e botão "Instalar app") e RF-20 (redesign visual completo); etapas C-E2 e C-E3 (M3) em `docs/06-plano-de-etapas.md` §5.
+- **Versão do manifesto:** 0.1.0 (`package.json`)
+- **Ciclo fechado:** Ciclo 02 — Redesign "folha de prova" e PWA (encerrado em 2026-12-29)
+- **Estado:** ciclo encerrado; C-E2 e C-E3/M3 entregues e aprovados; fechamento 02 concluído.
+- **Correções pendentes:** nenhuma.
+- **Próximo passo:** abrir novo ciclo com o prompt de evolução do toolkit.
 - **Atualizado em:** 2026-12-29
 
 ## Pendências abertas
@@ -14,26 +16,14 @@
 
 ## Decisões vigentes
 
-- Produto, requisitos e critérios: [especificação](docs/01-especificacao.md) e [interfaces](docs/02-interfaces.md).
-- Arquitetura e dados: [arquitetura](docs/03-arquitetura.md) (estado em memória, tag derivada, JSON v1 no `localStorage`, PWA nativa).
-- Stack, build e publicação: [tecnologias](docs/04-tecnologias.md) e [ADRs](docs/adr/README.md) (vanilla, build zero-dep com HTMLs + PWA, Pages via Actions; ADR-006 e ADR-007 vigentes).
-- Qualidade e testes: [qualidade e testes](docs/05-qualidade-e-testes.md), [roteiro de regressão](docs/testes/regressao.md) e [roteiro do marco M3](docs/testes/marco-03.md).
-- Ciclo e entregas: [plano de etapas](docs/06-plano-de-etapas.md).
-- UI e design: [estilo base](docs/design/estilo-base.md), [briefing](docs/design/briefing.md), capturas em `docs/design/telas/`, marca em `docs/design/icones/` e referência em `docs/design/referencia/`.
-- Prompts: [índice](docs/prompts/README.md); revisão independente em `docs/prompts/revisao.md`.
+- Produto e interfaces: [especificação](docs/01-especificacao.md), [interfaces](docs/02-interfaces.md) e [estilo base](docs/design/estilo-base.md) (capturas em `docs/design/telas/`, marca em `docs/design/icones/`).
+- Arquitetura, dados e stack: [arquitetura](docs/03-arquitetura.md), [tecnologias](docs/04-tecnologias.md) e [ADRs](docs/adr/README.md) (ADR-006 e ADR-007 vigentes).
+- Qualidade, testes e entrega: [qualidade e testes](docs/05-qualidade-e-testes.md), [regressão manual](docs/testes/regressao.md) e [plano de etapas](docs/06-plano-de-etapas.md).
+- Consulta: [histórico](docs/historico.md), [ideias](docs/ideias.md) e [prompts](docs/prompts/README.md) (revisão independente).
 
 ## Validações
 
 | Ciclo | Entrega | Quem validou | Data |
 | --- | --- | --- | --- |
 | Ciclos anteriores | MVP (E0–E4, M1/M2) e evolução 01 (C-E1, fechamento 01) | humano | 2026-12-06 a 2026-12-29 |
-| Evolução — Ciclo 02 | Fase 0 — triagem e escopo (porte Média; redesign completo) | humano | 2026-12-29 |
-| Evolução — Ciclo 02 | Fase 1 — especificação v1.6 (RF-04, RF-08, RF-17 a RF-20) | humano | 2026-12-29 |
-| Evolução — Ciclo 02 | Fase 2 — análise de impacto e ADR-007 | humano | 2026-12-29 |
-| Evolução — Ciclo 02 | Fase 3 — design (interfaces v2.0 e estilo base v2.0) | humano | 2026-12-29 |
-| Evolução — Ciclo 02 | Fase 4 — arquitetura v1.4 e tecnologias v1.3 | humano | 2026-12-29 |
-| Evolução — Ciclo 02 | Fase 5 — qualidade v1.4 e exceções de segurança | humano | 2026-12-29 |
-| Evolução — Ciclo 02 | Fase 6 — plano de etapas v1.5 e roteiro M3 | humano | 2026-12-29 |
-| Evolução — Ciclo 02 | Fase 7 — preparação (AGENTS/PROGRESS/CODEOWNERS, ruleset e check Qualidade) | humano | 2026-12-29 |
-| Evolução — Ciclo 02 | Fase 8 — prompts das etapas 06 (C-E2) e 07 (C-E3/M3) e revisão | humano | 2026-12-29 |
-| Evolução — Ciclo 02 | Fase 9 — C-E3 (etapa 07) e marco M3 aprovado (issue #17) | humano | 2026-12-29 |
+| Ciclo 02 | Planejamento, C-E2, C-E3/M3 (issue #17) e fechamento 02 | humano | 2026-12-29 |

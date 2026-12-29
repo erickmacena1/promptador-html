@@ -160,8 +160,24 @@ Arquivo temporário de trabalho; removido na Fase 6.
 ## Fase 3 — decisões
 
 - **Tipo 1 (I-01 a I-05):** aceitas as resoluções propostas, sem veto; serão aplicadas na cristalização (Fase 5).
-- **Tipo 2:** I-06 = B (contrato/documentação ajustados ao comportamento do app: falha de leitura do `localStorage` exibe o aviso de restauração); I-07 = B (substituir as 12 capturas por capturas reais do app, dados sintéticos, mesmos nomes, e ajustar §5/§8.1); I-08 = B (contrato passa a dizer 7 rem em `<30rem`); I-09 = B (esclarecer documentos vivos; sem alterar código); I-10 = B (remover intermediários do designer mantendo `docs/design/referencia/`); I-11 = B (remover prompts/roteiro de marco e atualizar ponteiros); I-12 = B (remover marcas de histórico); I-13 = B (aceitar a sincronização do toolkit e registrar, sem ação em `.agents/`); I-14 = B (consolidar em `regressao.md`, mantendo os itens não executáveis como limitações conhecidas); I-15 = B (atualizar documento com a versão `0.1.0` do manifesto, sem alterar `package.json` — confirmar leitura).
+- **Tipo 2:** I-06 = B (contrato/documentação ajustados ao comportamento do app: falha de leitura do `localStorage` exibe o aviso de restauração); I-07 = B (substituir as 12 capturas por capturas reais do app, dados sintéticos, mesmos nomes, e ajustar §5/§8.1); I-08 = B (contrato passa a dizer 7 rem em `<30rem`); I-09 = B (esclarecer documentos vivos; sem alterar código); I-10 = B (remover intermediários do designer mantendo `docs/design/referencia/`); I-11 = B (remover prompts/roteiro de marco e atualizar ponteiros); I-12 = B (remover marcas de histórico); I-13 = B (aceitar a sincronização do toolkit e registrar, sem ação em `.agents/`); I-14 = B (consolidar em `regressao.md`, mantendo os itens não executáveis como limitações conhecidas); I-15 = B (atualizar documento com a versão `0.1.0` do manifesto, sem alterar `package.json`).
 - **Ideias:** `docs/ideias.md` tem 10 itens em Futuro, Nice to have sem itens e Descartadas vazia, consistente com a avaliação da Fase 1; nenhuma pendência.
 - **Correções pendentes (opção A):** nenhuma.
 - **Ideias "ciclo agora":** nenhuma.
 - **Ações de cristalização previstas:** todas as decisões acima são apenas documentação e capturas; nenhuma alteração de código, teste, configuração ou `.agents/`.
+
+## Fase 4 — gate de fechamento
+
+- **Correções pendentes:** nenhuma (nenhum item Tipo 2 recebeu opção A).
+- **Ideias "ciclo agora":** nenhuma; os 10 itens seguem em Futuro em `docs/ideias.md` (Nice to have e Descartadas vazias).
+- **Resíduos/limitações:** limitações conhecidas documentadas (instalação e atualização reais do PWA em dispositivo, reordenação por toque/teclado, sem exportação/importação, limite do `localStorage`, Safari best-effort, múltiplas abas não sincronizadas); pendências operacionais: credencial `gh` com escopo mínimo e definição de licença.
+- **Destino escolhido:** **(a) fechar agora**, sem plano de correção, seguindo para a cristalização.
+
+## Fase 5 — cristalização
+
+- **Remoções:** apagados `docs/design/{briefing,descricao-telas-ciclo02,estilo-base-ciclo02,notas-ferramenta-ciclo02,prompt-marca,prompts-telas-ciclo02}.md`, `docs/prompts/{etapa-06,etapa-07}.md` e `docs/testes/marco-03.md`; preservado `docs/design/referencia/` como histórico.
+- **Capturas:** as 12 imagens de `docs/design/telas/` foram substituídas por capturas reais do app em Chrome (1280×800 e 320×640, dpr 1), com dados sintéticos, mesmos nomes, temas claro/escuro e "Instalar app" visível quando o navegador permite.
+- **Documentos vivos:** aplicadas I-01 a I-12, I-14 e I-15 em `docs/01`–`docs/06`, `README.md`, `AGENTS.md`, `docs/design/estilo-base.md`, `docs/testes/regressao.md`, `docs/ideias.md`, `docs/historico.md` (blocos por ciclo, retrospectiva e sincronização do toolkit de I-13) e `docs/prompts/` (somente revisão independente); `PROGRESS.md` reiniciado para o ciclo encerrado.
+- **`AGENTS.md`:** única alteração é a remoção do ponteiro para `docs/testes/marco-03.md`; nenhuma regra alterada.
+- **Fora de escopo:** nenhuma alteração de código, testes, configuração, `package.json`, `assets/` ou `.agents/`.
+- **Commits da fase:** separados por natureza (remoções; documentos vivos e capturas; estado e registro do fechamento); `npm run ci` verde em cada commit.
