@@ -1,6 +1,6 @@
 # Notas das ferramentas de design — promptador-html (ciclo 02)
 
-- **Versão:** 1.3 (rascunho)
+- **Versão:** 1.4 (rascunho)
 - **Data da consulta:** 2026-12-29
 - **Ferramentas indicadas no briefing:** Google Stitch (telas) e ChatGPT (marca, Etapa B)
 
@@ -75,3 +75,9 @@
 - Incerto para a Etapa B: se o ChatGPT web/app permite baixar SVG vetorial, PNG com transparência ou tamanhos 16/32/192/512 diretamente; se a geração de ícone mantém consistência entre rodadas; e quais formatos exatos o botão de download oferece. Verificar na ferramenta antes de escrever/fechar `prompt-marca.md`.
 - Fora do escopo da ferramenta: conversão nativa para `.ico`/`.icns`; o briefing não pede empacotamento desktop, então a marca precisará de SVG e PNGs (favicon, 192, 512, mascarável e monocromático), com o contorno definido na Etapa B caso o ChatGPT não exporte SVG.
 - Nenhum item de escopo foi adiado por essa incerteza; a Etapa B começa depois da entrega das telas, quando as capacidades reais da conta/ferramenta serão confirmadas e registradas antes do prompt da marca.
+
+### 2.3 Direção aprovada e prompt da marca
+
+- **Escopo:** apenas o ícone do aplicativo, sem wordmark; direção escolhida: 2 — "Sinal de prova" (pilcrow ¶ geométrico, preenchido, com bojo em Tinta-verde e hastes em Tinta).
+- **Verificação em 2026-12-29:** a documentação oficial da API de imagens da OpenAI (GPT-Image-2.6) confirma saída SVG e fundo transparente via API; não foi confirmado que a interface web/app do ChatGPT da conta do usuário exporte SVG vetorial, PNG transparente e tamanhos exatos diretamente. O `prompt-marca.md` pede aviso explícito se a ferramenta não permitir, aceita mestre PNG transparente como contingência e não aceita SVG com bitmap embutido.
+- **Arquivos e tokens:** definidos em `prompt-marca.md` §5 (3 SVGs do símbolo, 1 SVG de favicon, 2 PNGs de favicon, 2 PNGs "any", 2 PNGs mascaráveis e 2 PNGs monocromáticos); nenhum arquivo de marca foi gerado nesta etapa.

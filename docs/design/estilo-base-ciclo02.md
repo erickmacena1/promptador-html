@@ -28,6 +28,7 @@ Acessibilidade: foco 2 px Tinta-verde (offset 2 px); alvos 44 coarse / 36 fine; 
 ## 2. Notas de aplicação
 
 - O placeholder da marca no cabeçalho tem 28 px no desktop e 24 px no mobile; no menu e na tarja do painel, 20 px. O SVG definitivo vem da Etapa B e substitui apenas esse desenho, sem alterar tamanhos, alinhamento ou cores de contorno.
+- A direção aprovada para a marca é o símbolo "Sinal de prova" (pilcrow ¶ geométrico); o prompt e os arquivos esperados estão em `prompt-marca.md`.
 - O link "GitHub" tem rótulo exato "GitHub", abre `https://github.com/erickmacena1/promptador-html` em nova aba com `rel="noopener noreferrer"` e não tem ícone (permanece link de texto).
 - O botão "Instalar app" só ocupa espaço quando o navegador permite a instalação; oculto quando já instalado ou sem suporte, sem mensagens novas.
 - O menu "Mais opções" e a descrição "Segure para remover" são textos de interface novos; precisam ser incorporados pelo planejador em `docs/02-interfaces.md` e na especificação.
