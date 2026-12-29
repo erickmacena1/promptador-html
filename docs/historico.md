@@ -1,47 +1,26 @@
 # Histórico — promptador-html
 
-> Registro cronológico curto das etapas concluídas. Apenas consulta; não ler na abertura da sessão. O estado atual e os ponteiros ficam em `PROGRESS.md`.
+> Registro cronológico curto por ciclo. Apenas consulta; não ler na abertura da sessão. O estado atual e os ponteiros ficam em `PROGRESS.md`.
 
-## Fases 0–6 — Definição (2026-12-06)
+## Ciclo inicial — MVP (2026-12-06)
 
-Porte Pequeno, escopo do MVP, especificação, interfaces, arquitetura, tecnologias/ADRs, qualidade e plano de etapas aprovados. Documentos e setup inicial no commit `789748c`.
+- Definição do produto (especificação, interfaces, arquitetura, tecnologias/ADRs 001–005, qualidade e plano de etapas) e preparação do repositório, tooling, CI/Pages, gitleaks, Dependabot e hooks.
+- Entrega das etapas E0–E4: domínio puro e build HTML único com CSP; sessões, saída e cópia; persistência, tema e resiliência; reordenação, acessibilidade e publicação no GitHub Pages.
+- Marcos M1 (núcleo navegável) e M2 (MVP completo) aprovados por teste humano em 2026-12-06.
+- Decisões estruturais: HTML/CSS/JS vanilla, build zero-dependência, `localStorage` JSON v1 e GitHub Pages via Actions; ver ADRs 001–005.
+- Documentos e roteiros consolidados no fechamento 01 em 2026-12-29.
 
-## Etapa 0 — Preparação (Fase 7) (2026-12-06)
+## Ciclo de evolução — Novas funcionalidades (2026-12-07 a 2026-12-29)
 
-Repositório, tooling, build único com CSP, CI/Pages, gitleaks, Dependabot, hooks e shell mínimo. Publicação validada no GitHub Pages; commits `789748c`–`b44c7ea`.
+- Documentação do ciclo: especificação v1.3, interfaces v1.1, arquitetura v1.2, qualidade v1.2 e ADR-006 (PWA).
+- C-E1 entregue e aprovado em 2026-12-29: responsividade mobile (RF-16) e setas de reordenação no mobile (RF-05), com regressão CS-08.
+- C-E2 (logo/ícone e atribuição) e C-E3 (PWA) não executados; correções pendentes para o próximo ciclo, a ser replanejado com o toolkit.
+- Decisão estrutural: PWA nativa com manifest e service worker cache-first, sem dependências (ADR-006, Vigente).
+- Fechamento 01 concluído em 2026-12-29: documentos vivos, ADRs, prompts, design e roteiro de regressão cristalizados.
 
-## Fase 8 — Prompts de execução e revisão (2026-12-06)
+## Retrospectiva
 
-Prompts das etapas 0–4 e prompt de revisão independente, com escopo, gates, política de Git e paradas para aprovação. Commit `7a217ce`.
-
-## Etapa 1 — Domínio e build (2026-12-06)
-
-Funções puras de domínio, testes unitários e varredura estática de segurança; build único com CSP por hashes. Commit `f44e246`; política de Git por etapa ajustada em `c9e3116`/`0357164`; aprovada pelo usuário.
-
-## Etapa 2 — Sessões, saída e cópia (M1) (2026-12-06)
-
-Sessões em memória, adicionar/editar/remover/colapsar, sugestões, cópia com fallback e shell da Fase 2. Commits `42370b9`–`99e3d9b`; M1 aprovado pelo usuário.
-
-## Etapa 3 — Persistência, tema e restauração (2026-12-06)
-
-Persistência versionada com validação e storage injetável, autosave com debounce, restauração, tema claro/escuro e avisos. Commits `fdf7069`–`b8a1804`; aprovada pelo usuário.
-
-## Etapa 4 — Reordenação, acessibilidade e acabamento (M2) (2026-12-06)
-
-Drag-and-drop por mouse, acessibilidade, desempenho com 50 sessões, README final e publicação no Pages. Commits `6bf393f`–`9696344`; M2 aprovado pelo usuário.
-
-## Reorganização documental (2026-12-07)
-
-Ideias podadas movidas para `docs/ideias.md` (commit `4e807b6`); estado atual e histórico separados em `PROGRESS.md` e `docs/historico.md`. Regras de estado e relatório curto aplicadas em `68fa228`.
-
-## Padronização de Markdown (2026-12-07)
-
-Prettier configurado com `proseWrap: "never"` e parágrafos dos documentos reunidos em uma linha (commit `efaee2c`).
-
-## Ciclo de evolução — Novas funcionalidades (2026-12-07)
-
-Fases 1 a 6 concluídas com aprovação humana: especificação v1.3 (delta), impacto, interfaces v1.1 (delta), arquitetura v1.2 + ADR-006, qualidade e testes v1.2 (delta) e plano de etapas com as etapas C-E1/C-E2/C-E3. Entrega das etapas prevista em sequência por risco crescente.
-
-## Ciclo C-E1 — Responsividade mobile e reordenação por setas (2026-12-07)
-
-Setas ↑/↓ como alternativa de reordenação no mobile com persistência da nova ordem (RF-05) e layout ajustado para viewport mínima de 320 px sem scroll horizontal (RF-16, CS-06); correções de achados (handle de arraste oculto no mobile, setas ocultas no desktop, tag com shrink, layout de tag em segunda linha no mobile e linha superior com título flexível). Commits `9c48fa9`–`211d27e`; `npm run ci` verde. Aguardando aprovação humana.
+- O projeto começou em versão antiga do toolkit; o fechamento 01 migrou `AGENTS.md`, `PROGRESS.md`, `docs/historico.md`, índices, design e prompts para o padrão atual.
+- Aprendizado: etapas não executadas (C-E2/C-E3) devem ficar explícitas como correções pendentes e entrar no replanejamento do próximo ciclo.
+- Regra acrescentada durante o desenvolvimento: política de testes e separação de estado/histórico; as regras compartilhadas têm dono único em `.agents/instrucoes/`.
+- Ajuste de processo: planejar o próximo ciclo com o prompt de evolução do toolkit e manter licença e proteção do GitHub como pendências rastreadas.

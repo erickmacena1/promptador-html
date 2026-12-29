@@ -1,8 +1,8 @@
 # 01 — Especificação: promptador-html
 
-- **Versão:** 1.3 (delta do ciclo de evolução)
-- **Data:** 2026-12-07
-- **Status:** aprovada (Fase 1 do ciclo de evolução; ajuste de slug aprovado na Fase 5); v1.3 registra o delta aprovado, sem alterar requisitos anteriores.
+- **Versão:** 1.4
+- **Data:** 2026-12-29
+- **Status:** aprovada
 - **Porte:** Pequeno
 
 ## 1. Problema
@@ -68,13 +68,15 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 | RNF-08 | Tolerar dados corrompidos no `localStorage`: iniciar vazio e avisar, sem quebrar a página. |
 | RNF-09 | Controles de formulário e botões operáveis por teclado, com rótulos e foco visível; reordenação por arrastar é feita com mouse, com botões de seta como alternativa no mobile. |
 
-## 7. Restrições
+## 7. Restrições e fora de escopo
 
 - Sem banco de dados, backend, autenticação, sincronização ou compartilhamento.
 - Sem internet em tempo de execução.
-- Responsividade para mobile e desktop com mesma prioridade; instalação PWA fora da prioridade atual (última).
+- Responsividade para mobile e desktop com mesma prioridade; instalação PWA prevista em RF-19.
 - Limite prático do `localStorage` (cerca de 5 MB por origem); sem exportação nesta versão.
-- Entrega prevista como página HTML autocontida, executável por arquivo local (confirmar na Fase 4).
+- Entrega como página HTML autocontida, executável por arquivo local e publicada no GitHub Pages.
+
+**Fora de escopo:** aninhamento de sessões, markdown, múltiplos prompts, importação/exportação, undo, reordenação por teclado no desktop e arrastar por toque.
 
 ## 8. Premissas
 
@@ -89,25 +91,22 @@ Oferecer uma página HTML local e offline que permita montar prompts em blocos (
 - **P-09:** A instalação PWA exige HTTPS (satisfeito pelo GitHub Pages) e service worker.
 - **P-10:** O ícone será gerado por ferramenta de IA, com prompt fornecido pelo agente.
 
-## 9. Dúvidas em aberto
-
-- **Q-01:** A remoção de sessão deve pedir confirmação ou ser imediata? (Fase 2)
-- **Q-02:** Com nenhuma sessão com conteúdo, o botão copiar fica desabilitado ou avisa após o clique? (Fase 2)
-- **Q-03:** Layout, posição dos controles e eventual prévia da tag gerada. (Fase 2)
-- **Q-04:** Estratégia de fallback de clipboard para `file://` e permissões negadas. (Fase 3/4)
-- **Q-05:** Necessidade real de suporte a Safari; se sim, validar clipboard e drag-and-drop. (confirmar)
-- **Q-06:** Comportamento em erro de quota do `localStorage`. (Fase 5)
-- **Q-07:** Breakpoints além de 320 px são necessários?
-- **Q-08:** Priorização e escopo da instalação PWA na próxima etapa.
-
-## 10. Ideias podadas ou adiadas
+## 9. Ideias podadas ou adiadas
 
 As ideias fora do escopo, adiadas ou descartadas ficam em `docs/ideias.md`, arquivo de consulta; consultar apenas quando o usuário pedir. Não repetir esses itens nesta especificação nem no `PROGRESS.md`. As restrições inegociáveis permanecem na §7.
 
-## 11. Riscos
+## 10. Riscos
 
 - **R-01 — Perda de dados:** limpar os dados do navegador apaga o prompt. Mitigação: autosave e documentação.
 - **R-02 — Clipboard bloqueado:** `file://` ou permissão negada podem impedir a cópia. Mitigação: fallback e mensagem de erro.
 - **R-03 — Drag-and-drop:** bugs de reordenação e persistência. Mitigação: testes automatizados de ordenação e roteiro manual.
 - **R-04 — Tag inválida:** título que gera slug vazio. Mitigação: rejeitar com aviso (RF-08).
 - **R-05 — Escopo crescer:** extras puxarem o MVP para Médio. Mitigação: manter as ideias podadas em `docs/ideias.md` e revisar a cada marco.
+
+## 11. Limitações conhecidas
+
+- RF-17 (logo/ícone), RF-18 (atribuição GitHub no rodapé) e RF-19/CS-07 (PWA) estão aprovados, mas ainda não implementados; ficam como correções pendentes para o próximo ciclo.
+- Reordenação por toque e por teclado no desktop não existem nesta versão; no mobile há setas ↑/↓.
+- Sem importação/exportação, undo, múltiplos prompts ou aninhamento; múltiplas abas não são sincronizadas.
+- Os dados ficam apenas no `localStorage` (~5 MB) e podem ser perdidos ao limpar o navegador.
+- Safari é suportado em modo best-effort.

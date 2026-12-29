@@ -1,9 +1,9 @@
 # 02 — Interfaces: promptador-html
 
-- **Versão:** 1.1 (delta do ciclo de evolução)
-- **Data:** 2026-12-07
-- **Status:** aprovada (Fase 2); v1.1 registra o delta do ciclo de evolução, sem alterar interfaces anteriores sem novo aprovação.
-- **Referência:** `docs/01-especificacao.md` v1.3
+- **Versão:** 1.2
+- **Data:** 2026-12-29
+- **Status:** aprovada
+- **Referência:** `docs/01-especificacao.md` v1.4
 
 ## 1. Plataforma e contexto de uso
 
@@ -36,7 +36,7 @@
 1. Reordena arrastando pelo handle (mouse) ou usando botões de seta (mobile); a ordem é persistida.
 2. Ao remover, confirma a ação; a sessão é apagada do estado e do armazenamento.
 
-### J-06 — Instalar como PWA (prioridade última)
+### J-06 — Instalar como PWA
 
 1. Acessa a versão publicada (HTTPS) com manifest e service worker.
 2. Usa o mecanismo de instalação do navegador (ex.: "Adicionar à tela inicial").
@@ -98,10 +98,12 @@
 - **Setas de reordenação** (mobile, RF-05/RNF-09): botões ↑/↓ como alternativa ao arrastar; acessíveis por teclado.
 - Título inválido durante a edição: a etiqueta mostra "título inválido"; ao sair do campo, o último título válido é restaurado.
 
-### 3.4 Lista e estado vazio
+### 3.4 Lista, estado vazio e responsividade
 
 - Lista vertical na ordem exibida, que é a ordem usada na cópia.
 - Estado vazio: "Nenhuma sessão ainda. Adicione a primeira acima."
+- Em viewports de até `30rem`, o cabeçalho do cartão compacta e a etiqueta da tag vai para uma segunda linha; o handle é oculto em `pointer: coarse` e as setas são ocultas em `pointer: fine`.
+- Em `pointer: coarse` (mobile), as setas ficam visíveis e o handle é oculto; em `pointer: fine` (desktop), o handle fica visível e as setas são ocultas.
 
 ### 3.5 Interações
 
@@ -109,7 +111,7 @@
 - **Editar:** autosave com debounce curto.
 - **Reordenar:** arrastar pelo handle com indicador de destino (mouse) ou usar setas (mobile); ordem persistida.
 - **Colapsar/expandir:** estado persistido por sessão.
-- **Remover:** confirmação nativa do navegador no MVP ("Remover a sessão \"{título}\"? Esta ação não pode ser desfeita."); sem undo.
+- **Remover:** confirmação nativa do navegador ("Remover a sessão \"{título}\"? Esta ação não pode ser desfeita."); sem undo.
 - **Copiar:** gera o texto, usa Clipboard API com fallback por `textarea`/`execCommand`; exibe "Copiado!" por cerca de 2 s ou mensagem de erro.
 - **Tema:** aplica variáveis CSS no elemento raiz; alternância persistida.
 
@@ -129,6 +131,8 @@
 | Cópia com erro | "Não foi possível copiar. Tente novamente." |
 | Remoção | Confirmação nativa do navegador. |
 | Dados corrompidos | Aviso discreto "Não foi possível restaurar os dados salvos. Começando um novo prompt." e estado vazio. |
+| Armazenamento indisponível | Aviso discreto "Não foi possível acessar o armazenamento local. As alterações não serão salvas." por ~6 s; edição continua em memória. |
+| Falha ao salvar | Aviso discreto "Não foi possível salvar as alterações. O prompt continua nesta sessão." por ~6 s; a próxima alteração tenta gravar novamente. |
 | Tema | Claro/escuro, persistido; inicial segue `prefers-color-scheme`. |
 
 ## 5. Identidade visual
@@ -152,7 +156,7 @@ Paleta (variáveis CSS):
 
 - Campos com `label` associado (visualmente oculto quando necessário) e botões com `aria-label`.
 - Navegação por teclado para adicionar, editar, colapsar, remover e copiar.
-- Reordenação por arrastar é feita com mouse nesta versão (alternativa por teclado fica para o futuro); no mobile, setas acessíveis por teclado.
+- Reordenação por arrastar é feita com mouse no desktop; no mobile, os botões de seta são acessíveis por teclado. Reordenação por teclado no desktop fica para o futuro.
 - Foco visível em todos os controles.
 
 ## 7. Rastreabilidade
@@ -173,55 +177,3 @@ Paleta (variáveis CSS):
 | Atribuição                                   | RF-18                      |
 | Instalação PWA                               | RF-19                      |
 | Reordenar com setas (mobile)                 | RF-05, RNF-09              |
-
-## 8. Prompt para ferramenta de UI com IA — Tela única
-
-```text
-Crie uma aplicação web de página única em HTML, CSS e JavaScript puro, sem frameworks, sem etapa de build e sem dependências externas. Deve funcionar offline ao abrir o arquivo localmente. Interface em português do Brasil, para desktop e mobile (Android), com tema claro e escuro.
-
-Objetivo: montar prompts estruturados em sessões (blocos de título + conteúdo), reordenáveis por arrastar ou por setas (mobile), e copiar o resultado como tags HTML.
-
-Layout em uma coluna, largura máxima de 900px; mobile: ~100% com padding lateral; viewport mínima suportada ~320 px, sem scroll horizontal:
-- Cabeçalho: logo/ícone (gerado via IA, SVG inline) + título "Promptador" à esquerda; à direita, botão de alternância de tema (ícone sol/lua) e botão primário "Copiar resultado".
-- Rodapé: atribuição discreta com link de texto "GitHub" para o repositório; sem dados do usuário.
-- Barra de adição: campo "Título da nova sessão", com sugestões (datalist) dos títulos já usados, e botão "Adicionar". Enter no campo também adiciona.
-- Lista vertical de cartões de sessão.
-
-Cada cartão:
-- Handle de arrastar (⠿), botão colapsar/expandir (chevron), campo de título editável, etiqueta monoespaçada com a tag gerada (ex.: "Vaga 1" → vaga_1) e botão remover (lixeira); no mobile, botões de seta (↑/↓) como alternativa ao arrastar.
-- Corpo expansível com textarea de conteúdo, placeholder "Escreva o conteúdo desta sessão…".
-- Quando colapsado, apenas o cabeçalho do cartão fica visível.
-
-Comportamentos:
-1. Adicionar exige título com slug não vazio; caso contrário, mostre "Informe um título com pelo menos uma letra ou número." e não adicione. Após adicionar, foque o textarea de conteúdo da nova sessão.
-2. Slug do título: minúsculas; sem acentos; pontuação removida; espaços viram "_"; underscores repetidos são colapsados; prefixo "s_" se o resultado começar com dígito. Exemplos: "Vaga 1" → vaga_1; "Ação & Reação" → acao_reacao; "1º Passo" → s_1_passo. A etiqueta atualiza ao digitar. Se o título ficar inválido durante a edição, mostre "título inválido" e restaure o último título válido ao sair do campo.
-3. Arrastar pelo handle (mouse) ou usar setas (mobile) reordena; persista a ordem.
-4. Remover pede confirmação nativa do navegador; sem desfazer.
-5. Autosave em localStorage a cada alteração: sessões (título, conteúdo, ordem), estado de colapso e tema. Sem botão salvar. Ao abrir, restaure tudo.
-6. Tema inicial segue prefers-color-scheme; a alternância manual persiste e prevalece.
-7. "Copiar resultado" fica desabilitado se nenhuma sessão tiver conteúdo; caso contrário, gera uma tag por sessão, em blocos multilinha:
-
-<tag>
-conteúdo
-</tag>
-
-Separados por exatamente uma linha em branco, na ordem visual, omitindo sessões com conteúdo vazio ou só espaços. O conteúdo é copiado literalmente, sem escaping de <, > e &. Use a Clipboard API com fallback por textarea e execCommand. Mostre "Copiado!" por cerca de 2 segundos ou uma mensagem de erro.
-8. Estado vazio: "Nenhuma sessão ainda. Adicione a primeira acima."
-9. Dados corrompidos no localStorage: inicie vazio e mostre "Não foi possível restaurar os dados salvos. Começando um novo prompt."
-
-Estilo: minimalista, inspirado em editores de código. Cartões com borda sutil e cantos de 8px. Sans-serif do sistema para a UI; monoespaçada para tags. Contraste acessível e foco visível.
-
-Paleta:
-- Tema claro: fundo #f7f7f8; superfície #ffffff; texto #1f2328; secundário #6b7280; borda #d0d7de; destaque #2563eb.
-- Tema escuro: fundo #0d1117; superfície #161b22; texto #e6edf3; secundário #8b949e; borda #30363d; destaque #58a6ff.
-
-Acessibilidade: labels associados, aria-labels nos botões, navegação por teclado nos controles e foco visível. Não implemente responsividade mobile, aninhamento de sessões, markdown, múltiplos documentos ou PWA.
-```
-
-## 9. Decisões e pendências desta fase
-
-- **Q-01 resolvida:** remoção com confirmação nativa do navegador.
-- **Q-02 resolvida:** botão copiar desabilitado quando não há conteúdo.
-- **Q-03 resolvida:** layout de lista vertical de cartões, com etiqueta da tag visível.
-- **Pendente (Fase 3/4):** detalhes do fallback de clipboard e da entrega em arquivo único.
-- **Pendente (Fase 5):** tratamento de erro de quota do `localStorage`.

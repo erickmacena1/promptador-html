@@ -1,6 +1,6 @@
 # ADR-004 — Ferramentas de desenvolvimento
 
-- **Status:** aceito
+- **Status:** Vigente
 - **Data:** 2026-12-06
 - **Decisores:** humano + agente
 

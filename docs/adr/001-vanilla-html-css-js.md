@@ -1,6 +1,6 @@
 # ADR-001 — Aplicação em HTML, CSS e JavaScript puro
 
-- **Status:** aceito
+- **Status:** Vigente
 - **Data:** 2026-12-06
 - **Decisores:** humano + agente
 
