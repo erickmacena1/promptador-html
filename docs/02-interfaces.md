@@ -2,7 +2,7 @@
 
 - **Versão:** 2.0
 - **Data:** 2026-12-29
-- **Status:** em revisão
+- **Status:** aprovada
 - **Referência:** `docs/01-especificacao.md` v1.6; `docs/design/estilo-base.md` v2.0
 
 ## 1. Plataforma e contexto de uso

@@ -2,7 +2,7 @@
 
 - **Versão:** 2.0
 - **Data:** 2026-12-29
-- **Status:** em revisão
+- **Status:** vigente
 - **Referências:** `docs/01-especificacao.md` v1.6, `docs/02-interfaces.md` v2.0, `docs/design/briefing.md`, `docs/design/estilo-base-ciclo02.md` (entrega do designer), capturas e ícones indexados em `docs/02-interfaces.md` §8.
 
 ## 1. Direção visual

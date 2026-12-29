@@ -2,7 +2,7 @@
 
 - **Versão:** 1.6
 - **Data:** 2026-12-29
-- **Status:** em revisão
+- **Status:** aprovada
 - **Porte:** Pequeno
 
 ## 1. Problema
