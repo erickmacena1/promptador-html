@@ -1,6 +1,6 @@
 # Estilo base — promptador-html (ciclo 02)
 
-- **Versão:** 2.0 (rascunho)
+- **Versão:** 2.1 (rascunho)
 - **Data:** 2026-12-29
 - **Status:** proposto para aprovação
 - **Referência:** `docs/design/briefing.md` (ciclo 02) e `docs/design/estilo-base.md` (ciclo 01, substituído)
@@ -9,7 +9,7 @@
 ## Mudanças em relação ao ciclo 01
 
 - A identidade visual é substituída por completo (RF-20): paleta, tipografia, superfícies, componentes, cabeçalho e estados foram redesenhados; nada do estilo anterior é mantido como contrato visual.
-- Entram a marca no cabeçalho (RF-17, placeholder até a Etapa B), o link "GitHub" no cabeçalho no desktop e no menu no mobile (RF-18, sem rodapé), o botão "Instalar app" condicional (RF-19), o menu "Mais opções" no mobile e a remoção por pressão contínua.
+- Entram a marca no cabeçalho (RF-17; símbolo "Sinal de prova" em `docs/design/icones/`), o link "GitHub" no cabeçalho no desktop e no menu no mobile (RF-18, sem rodapé), o botão "Instalar app" condicional (RF-19), o menu "Mais opções" no mobile e a remoção por pressão contínua.
 - As capturas do ciclo 01 em `docs/design/telas/` servem apenas como referência de comportamento e devem ser marcadas como substituídas pelo planejador.
 
 ## 1. Bloco de diretrizes gerais
@@ -27,8 +27,8 @@ Acessibilidade: foco 2 px Tinta-verde (offset 2 px); alvos 44 coarse / 36 fine; 
 
 ## 2. Notas de aplicação
 
-- O placeholder da marca no cabeçalho tem 28 px no desktop e 24 px no mobile; no menu e na tarja do painel, 20 px. O SVG definitivo vem da Etapa B e substitui apenas esse desenho, sem alterar tamanhos, alinhamento ou cores de contorno.
-- A direção aprovada para a marca é o símbolo "Sinal de prova" (pilcrow ¶ geométrico); o prompt e os arquivos esperados estão em `prompt-marca.md`.
+- A marca é o símbolo "Sinal de prova" (pilcrow ¶ geométrico), com os arquivos finais em `docs/design/icones/` e o contrato de uso em `prompt-marca.md`. No cabeçalho, usar `marca-simbolo-cor.svg` (tema claro) ou `marca-simbolo-cor-escuro.svg` (tema escuro) inline, em 28 px no desktop, 24 px no mobile e 20 px na tarja do menu; as capturas ainda mostram o placeholder geométrico do Stitch, que será substituído sem alterar tamanhos, alinhamento ou cores de contorno.
+- O símbolo foi ajustado manualmente após a geração do ChatGPT: o SVG entregue pela ferramenta não formava um pilcrow, e a versão final usa geometria própria em viewBox 64×64, bojo arredondado em Tinta-verde e duas hastes paralelas em Tinta, com variantes claro, escuro, monocromático, favicon, ícones PWA "any", mascarável (círculo seguro de 80%) e monocromático.
 - O link "GitHub" tem rótulo exato "GitHub", abre `https://github.com/erickmacena1/promptador-html` em nova aba com `rel="noopener noreferrer"` e não tem ícone (permanece link de texto).
 - O botão "Instalar app" só ocupa espaço quando o navegador permite a instalação; oculto quando já instalado ou sem suporte, sem mensagens novas.
 - O menu "Mais opções" e a descrição "Segure para remover" são textos de interface novos; precisam ser incorporados pelo planejador em `docs/02-interfaces.md` e na especificação.

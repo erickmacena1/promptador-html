@@ -1,6 +1,6 @@
 # Descrição das telas — promptador-html (ciclo 02)
 
-- **Versão:** 2.2 (rascunho)
+- **Versão:** 2.3 (rascunho)
 - **Data:** 2026-12-29
 - **Status:** proposto para aprovação
 - **Referências:** `docs/design/briefing.md` (ciclo 02), `estilo-base-ciclo02.md`, `prompts-telas-ciclo02.md` e `docs/02-interfaces.md` (base para consolidação pelo planejador)
@@ -12,7 +12,7 @@
 - As 6 capturas claras foram geradas no Stitch e as 6 versões escuras foram derivadas delas pela troca dos tokens de cor de `estilo-base-ciclo02.md`, mantendo layout e hierarquia; os demais estados não capturados são derivados das telas e descritos neste documento.
 - A identidade visual nova ("folha de prova") está em `estilo-base-ciclo02.md`; este documento define estrutura, estados, tamanhos, pontos de quebra, comportamentos e rastreabilidade.
 - Textos e mensagens existentes de `docs/02-interfaces.md` §4 são preservados literalmente; os únicos textos novos de interface são o rótulo acessível "Mais opções" no gatilho do menu mobile e a descrição "Segure para remover" na lixeira.
-- A marca no cabeçalho é um placeholder geométrico neutro até a Etapa B; no SVG final ela ocupará 28 px no desktop, 24 px no cabeçalho mobile e 20 px na tarja do menu, sem mudar layout ou cores.
+- A marca é o símbolo "Sinal de prova" (pilcrow ¶ geométrico), cujos arquivos finais estão em `docs/design/icones/`; no cabeçalho ela ocupa 28 px no desktop, 24 px no cabeçalho mobile e 20 px na tarja do menu, sem mudar layout ou cores. As capturas ainda mostram o placeholder geométrico do Stitch.
 - Não existe estado de carregamento: o app é local e síncrono; os estados cobertos são os do briefing e de `docs/02-interfaces.md` §4.
 - Não há barra de rodapé; o link "GitHub" fica no cabeçalho no desktop e no menu "Mais opções" no mobile.
 
@@ -144,7 +144,7 @@ As 6 versões escuras foram derivadas das claras pela troca dos tokens de cor de
 - **Título "Promptador" no cabeçalho mobile:** fica oculto visualmente abaixo de `24rem` e visível no menu/tarja e em nomes acessíveis; isso ajusta a leitura literal de `docs/02-interfaces.md` §3.1 e deve ser registrado.
 - **Dica "Nada para copiar":** no mobile passa a ser uma linha abaixo do cabeçalho somente no estado desabilitado; o desktop mantém a dica ao lado do botão.
 - **Menu mobile:** temas, "Instalar app" e "GitHub" saem do cabeçalho para o menu em `<48rem`; testes de interface devem cobrir essa mudança e o foco por teclado do menu.
-- **Marca:** as capturas usam placeholder geométrico; favicon, ícones de 192/512 px, mascarável e monocromático entram na Etapa B (`prompt-marca.md`), sem alterar o layout.
+- **Marca:** as capturas usam placeholder geométrico; o símbolo final, o favicon e os ícones de 192/512 px, mascarável e monocromático estão em `docs/design/icones/` (`prompt-marca.md`) e a integração inline no cabeçalho fica para a construção, sem alterar o layout.
 - **Datalist:** as sugestões usam o menu nativo do navegador; não há como estilizá-lo sem substituir o elemento e o comportamento atual.
 - **Tela de carregamento:** não existe; o app é local e síncrono, e os estados de erro/armazenamento usam os avisos definidos.
 
