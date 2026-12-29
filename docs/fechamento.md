@@ -156,3 +156,12 @@ Arquivo temporário de trabalho; removido na Fase 6.
 - **Verificado sem divergência:** RF-01, RF-02, RF-03, RF-04 (código + teste de pressão/cancelamento e confirmação nativa), RF-05, RF-06, RF-07, RF-08 (casos de domínio), RF-09, RF-10, RF-11, RF-12, RF-13, RF-14, RF-15, RF-16, RF-17 (SVG/ícones/manifest), RF-18 (URL única/rel/rodapé), RF-19 (manifest/SW/offline/botão condicional), RF-20 (correspondência visual e tokens); RNF-01 a RNF-09; CS-01 a CS-09 conforme cobertura acima; segurança estática, CSP, build determinístico e `file://`.
 - **Aviso (pré-checagem):** o botão "Instalar app" visível no primeiro carregamento local foi confirmado como comportamento esperado (`beforeinstallprompt` do Chrome); não é divergência.
 - **Aviso de versão:** `package.json` `0.1.0` (ver I-15).
+
+## Fase 3 — decisões
+
+- **Tipo 1 (I-01 a I-05):** aceitas as resoluções propostas, sem veto; serão aplicadas na cristalização (Fase 5).
+- **Tipo 2:** I-06 = B (contrato/documentação ajustados ao comportamento do app: falha de leitura do `localStorage` exibe o aviso de restauração); I-07 = B (substituir as 12 capturas por capturas reais do app, dados sintéticos, mesmos nomes, e ajustar §5/§8.1); I-08 = B (contrato passa a dizer 7 rem em `<30rem`); I-09 = B (esclarecer documentos vivos; sem alterar código); I-10 = B (remover intermediários do designer mantendo `docs/design/referencia/`); I-11 = B (remover prompts/roteiro de marco e atualizar ponteiros); I-12 = B (remover marcas de histórico); I-13 = B (aceitar a sincronização do toolkit e registrar, sem ação em `.agents/`); I-14 = B (consolidar em `regressao.md`, mantendo os itens não executáveis como limitações conhecidas); I-15 = B (atualizar documento com a versão `0.1.0` do manifesto, sem alterar `package.json` — confirmar leitura).
+- **Ideias:** `docs/ideias.md` tem 10 itens em Futuro, Nice to have sem itens e Descartadas vazia, consistente com a avaliação da Fase 1; nenhuma pendência.
+- **Correções pendentes (opção A):** nenhuma.
+- **Ideias "ciclo agora":** nenhuma.
+- **Ações de cristalização previstas:** todas as decisões acima são apenas documentação e capturas; nenhuma alteração de código, teste, configuração ou `.agents/`.
