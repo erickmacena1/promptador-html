@@ -2,7 +2,7 @@
 
 - **Versão:** 1.4
 - **Data:** 2026-12-29
-- **Status:** em revisão
+- **Status:** aprovada
 - **Referências:** `docs/01-especificacao.md` v1.6; `docs/02-interfaces.md` v2.0; `docs/design/estilo-base.md` v2.0; ADR-006 e ADR-007
 
 ## 1. Visão geral

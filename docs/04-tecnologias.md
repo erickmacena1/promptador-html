@@ -2,7 +2,7 @@
 
 - **Versão:** 1.3
 - **Data:** 2026-12-29
-- **Status:** em revisão
+- **Status:** aprovada
 - **Referências:** `docs/01-especificacao.md` v1.6, `docs/02-interfaces.md` v2.0, `docs/03-arquitetura.md` v1.4, ADR-006 e ADR-007
 
 ## 1. Stack recomendada
